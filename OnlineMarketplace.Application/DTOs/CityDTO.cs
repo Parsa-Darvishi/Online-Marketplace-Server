@@ -1,6 +1,6 @@
 ﻿namespace OnlineMarketplace.Application.DTOs;
 
-public class CityDTO
+public class CityDTO : BaseDTO
 {
     public virtual ProvinceDTO Province { get; set; } = default!;
     public int ProvinceId { get; set; }

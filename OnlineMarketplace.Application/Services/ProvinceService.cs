@@ -1,35 +1,59 @@
-﻿using OnlineMarketplace.Application.DTOs;
+﻿using AutoMapper;
+using AutoMapper.QueryableExtensions;
+using Microsoft.EntityFrameworkCore;
+using OnlineMarketplace.Application.DTOs;
 using OnlineMarketplace.Application.Inputs;
 using OnlineMarketplace.Application.Interfaces;
 using OnlineMarketplace.DataAccess.Interfaces;
 using OnlineMarketplace.Domain.DBModels;
+using OnlineMarketplace.Helpers.Errors;
 
 namespace OnlineMarketplace.Application.Services;
 
-public class ProvinceService(IGenericRepository<Province> provinceRepository) : IProvinceService
+public class ProvinceService(
+    IGenericRepository<Province> provinceRepository,
+    IMapper mapper) : IProvinceService
 {
-    public Task AddAsync(CreateNewProvinceInput input, CancellationToken ct)
+    public async Task AddAsync(CreateNewProvinceInput input, CancellationToken ct)
     {
-        throw new NotImplementedException();
+        var dto = mapper.Map<ProvinceDTO>(input);
+        var entity = mapper.Map<Province>(dto);
+        await provinceRepository.AddAsync(entity, ct);
+        await provinceRepository.SaveChangesAsync(ct);
     }
 
-    public Task<int> DeleteAsync(int id, CancellationToken ct)
-    {
-        throw new NotImplementedException();
-    }
 
     public IQueryable<ProvinceDTO> GetAll()
-    {
-        throw new NotImplementedException();
-    }
+        => provinceRepository.GetAll<ProvinceDTO>();
 
     public IQueryable<ProvinceDTO> GetById(int id)
-    {
-        throw new NotImplementedException();
-    }
+        => provinceRepository.GetAll()
+        .Where(x => x.Id == id)
+        .ProjectTo<ProvinceDTO>(mapper.ConfigurationProvider);
 
-    public Task<int> UpdateAsync(UpdateProvinceInput input, CancellationToken ct)
+    public async Task<int> UpdateAsync(UpdateProvinceInput input, CancellationToken ct)
     {
-        throw new NotImplementedException();
+        var entity = await provinceRepository.GetAll()
+                    .Where(x => x.Id == input.Id)
+                    .FirstOrDefaultAsync(ct);
+
+        if (entity is null)
+            throw new NotFoundException(nameof(City), input.Id);
+
+        var dto = mapper.Map<ProvinceDTO>(input);
+        entity = mapper.Map<Province>(dto);
+        provinceRepository.Update(entity);
+        await provinceRepository.SaveChangesAsync(ct);
+
+        return input.Id;
+    }
+    public async Task<int> DeleteAsync(int id, CancellationToken ct)
+    {
+        var province = provinceRepository.GetAll().Where(x => x.Id == id).FirstOrDefault();
+        if (province is null)
+            throw new NotFoundException(nameof(City), id);
+        provinceRepository.Delete(province);
+        await provinceRepository.SaveChangesAsync(ct);
+        return id;
     }
 }

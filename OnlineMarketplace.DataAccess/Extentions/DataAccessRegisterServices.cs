@@ -2,7 +2,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using OnlineMarketplace.DataAccess.Context;
 using OnlineMarketplace.DataAccess.Interfaces;
-using PersonnelCheckInOut.DataAccess.Repositories;
+using OnlineMarketplace.DataAccess.Repositories;
 
 namespace OnlineMarketplace.DataAccess.Extentions;
 

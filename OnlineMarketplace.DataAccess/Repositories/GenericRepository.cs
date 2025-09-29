@@ -5,7 +5,7 @@ using OnlineMarketplace.DataAccess.Context;
 using OnlineMarketplace.DataAccess.Interfaces;
 using OnlineMarketplace.Domain.DBModels;
 
-namespace PersonnelCheckInOut.DataAccess.Repositories;
+namespace OnlineMarketplace.DataAccess.Repositories;
 
 public class GenericRepository<TEntity>(
     ApplicationDbContext context, IMapper mapper) : IGenericRepository<TEntity>
