@@ -4,7 +4,7 @@ using OnlineMarketplace.Application.Inputs;
 namespace OnlineMarketplace.Application.Interfaces;
 
 public interface IProvinceService
-{
+{   
     Task AddAsync(CreateNewProvinceInput input, CancellationToken ct);
     IQueryable<ProvinceDTO> GetAll();
     IQueryable<ProvinceDTO> GetById(int id);

@@ -1,5 +1,4 @@
-﻿
-using OnlineMarketplace.Domain.Enums;
+﻿using OnlineMarketplace.Domain.Enums;
 
 namespace OnlineMarketplace.Domain.DBModels;
 
