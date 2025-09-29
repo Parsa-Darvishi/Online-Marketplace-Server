@@ -11,4 +11,15 @@
     <PackageReference Include="HotChocolate" Version="15.1.10" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Interfaces\" />
+    <Folder Include="Inputs\" />
+    <Folder Include="Services\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OnlineMarketplace.DataAccess\OnlineMarketplace.DataAccess.csproj" />
+    <ProjectReference Include="..\OnlineMarketplace.Domain\OnlineMarketplace.Domain.csproj" />
+  </ItemGroup>
+
 </Project>
