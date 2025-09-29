@@ -8,6 +8,10 @@ public class ApplicationDbContext(
 {
     public DbSet<City> Cities { get; set; }
     public DbSet<Province> Provinces { get; set; }
+    public DbSet<Tag> Tags { get; set; }
+    public DbSet<Color> Colors { get; set; }
+    public DbSet<Unit> Units { get; set; }
+
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
