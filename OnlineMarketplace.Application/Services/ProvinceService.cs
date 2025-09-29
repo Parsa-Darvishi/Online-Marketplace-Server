@@ -49,7 +49,8 @@ public class ProvinceService(
     }
     public async Task<int> DeleteAsync(int id, CancellationToken ct)
     {
-        var province = provinceRepository.GetAll().Where(x => x.Id == id).FirstOrDefault();
+        var province = await provinceRepository.GetAll()
+            .FirstOrDefaultAsync(x => x.Id == id, ct);
         if (province is null)
             throw new NotFoundException(nameof(City), id);
         provinceRepository.Delete(province);

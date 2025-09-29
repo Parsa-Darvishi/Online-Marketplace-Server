@@ -46,7 +46,7 @@ public static class ProvinceMutations
         CancellationToken ct)
     {
         try
-        {
+        { await service.UpdateAsync(input, ct);
             await service.UpdateAsync(input, ct);
             return new ResultIdPayload(input.Id);
         }

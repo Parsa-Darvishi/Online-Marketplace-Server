@@ -7,7 +7,7 @@ public interface IColorService
 {
     Task AddAsync(CreateNewColorInput input, CancellationToken ct);
     IQueryable<ColorDTO> GetAll();
-    IQueryable<ColorDTO> GetById(int id, CancellationToken ct);
+    IQueryable<ColorDTO> GetById(int id);
     Task<int> DeleteAsync (int id, CancellationToken ct);
-    Task<ColorDTO> UpdateAsync(UpdateColorInput input, CancellationToken ct);
+    Task<int> UpdateAsync(UpdateColorInput input, CancellationToken ct);
 }

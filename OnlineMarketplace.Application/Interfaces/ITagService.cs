@@ -9,5 +9,5 @@ public interface ITagService
     IQueryable<TagDTO> GetAll();
     IQueryable<TagDTO> GetById(int id);
     Task<int> DeleteAsync (int id, CancellationToken ct);
-    Task<TagDTO> UpdateAsync(UpdateTagInput inpute, CancellationToken ct);
+    Task<int> UpdateAsync(UpdateTagInput inpute, CancellationToken ct);
 }
