@@ -1,23 +1,17 @@
+using OnlineMarketplace.Application.Extentions;
+using OnlineMarketplace.DataAccess.Extentions;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+var server = builder.Configuration.GetConnectionString("Server");
+var database = builder.Configuration.GetConnectionString("Database");
 
-builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+var connectionString = $"Server={server};Database={database};User Id=cios;Password=Notrika@developer;TrustServerCertificate=True";
+
+builder.Services
+    .RegisterApplicationLayer()
+    .RegisterDataAccessLayer(connectionString);
 
 var app = builder.Build();
-
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-}
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
-
-app.MapControllers();
 
 app.Run();

@@ -11,5 +11,7 @@ public class ProvinceConfiguration : IEntityTypeConfiguration<Province>
         builder.HasMany(x => x.Cities)
             .WithOne(x => x.Province)
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasIndex(x => x.Name).IsUnique();
     }
 }
