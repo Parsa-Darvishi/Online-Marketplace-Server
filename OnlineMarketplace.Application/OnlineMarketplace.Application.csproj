@@ -12,15 +12,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Interfaces\" />
-    <Folder Include="Inputs\" />
-    <Folder Include="Services\" />
-    <Folder Include="Services\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\OnlineMarketplace.DataAccess\OnlineMarketplace.DataAccess.csproj" />
     <ProjectReference Include="..\OnlineMarketplace.Domain\OnlineMarketplace.Domain.csproj" />
+    <ProjectReference Include="..\OnlineMarketplace.Helpers\OnlineMarketplace.Helpers.csproj" />
   </ItemGroup>
 
 </Project>
