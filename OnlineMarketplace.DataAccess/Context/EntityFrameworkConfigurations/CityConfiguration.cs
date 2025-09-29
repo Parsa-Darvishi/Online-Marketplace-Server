@@ -11,5 +11,9 @@ public class CityConfiguration : IEntityTypeConfiguration<City>
         builder.HasMany(x => x.Vendors)
              .WithOne(x => x.City)
              .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasIndex(x => x.Name);
+
+        builder.HasIndex(x => x.PrefixNumber).IsUnique();
     }
 }

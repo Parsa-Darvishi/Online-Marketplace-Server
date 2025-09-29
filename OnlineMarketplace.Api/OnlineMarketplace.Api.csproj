@@ -30,4 +30,16 @@
 		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.9" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <ProjectReference Include="..\OnlineMarketplace.Application\OnlineMarketplace.Application.csproj" />
+	  <ProjectReference Include="..\OnlineMarketplace.DataAccess\OnlineMarketplace.DataAccess.csproj" />
+	  <ProjectReference Include="..\OnlineMarketplace.Domain\OnlineMarketplace.Domain.csproj" />
+	  <ProjectReference Include="..\OnlineMarketplace.Helpers\OnlineMarketplace.Helpers.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="GraphQL\" />
+	  <Folder Include="Extentions\" />
+	</ItemGroup>
+
 </Project>
