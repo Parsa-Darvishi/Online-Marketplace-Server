@@ -1,6 +1,10 @@
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
 using OnlineMarketplace.Api.AutoMapperProfiles;
+using OnlineMarketplace.Api.Extentions;
 using OnlineMarketplace.Application.Extentions;
 using OnlineMarketplace.DataAccess.Extentions;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +20,50 @@ builder.Services
     .RegisterApplicationLayer()
     .RegisterDataAccessLayer(connectionString);
 
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(
+        option =>
+            option.TokenValidationParameters = new TokenValidationParameters
+            {
+                ValidateIssuer = false,
+                ValidateAudience = false,
+                ValidateLifetime = false,
+                IssuerSigningKey = new SymmetricSecurityKey(
+                    Encoding.UTF8.GetBytes(builder.Configuration["jwt:key"] ?? "")
+                ),
+                //ClockSkew = TimeSpan.Zero
+            }
+    );
+
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddAuthorization();
+
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowFrontend", policy =>
+    {
+        policy.AllowAnyOrigin()
+          .AllowAnyHeader()
+          .AllowAnyMethod();
+
+    });
+});
+
+builder.Services
+    .AddGraphQLServer()
+    .AddAuthorization()
+    .RegisterGraphQlConventionns()
+    .AddHttpRequestInterceptor<HttpRequestInterceptor>();
+
 var app = builder.Build();
+
+app.UseCors("AllowFrontend");
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapGraphQL();
 
 app.Run();

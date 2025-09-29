@@ -1,7 +1,7 @@
 ﻿namespace OnlineMarketplace.Application.DTOs;
 
-public class ProvinceDTO
+public class ProvinceDTO : BaseDTO
 {
-    public string Name { get; set; } = string.Empty;
+    public string Name { get; set; } = default!;
     public virtual ICollection<CityDTO> Cities { get; set; } = default!;
 }
