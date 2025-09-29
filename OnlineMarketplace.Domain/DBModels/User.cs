@@ -31,6 +31,5 @@ public class User : BaseModel
     public DateOnly? DateOfBirth { get; set; }
     public virtual ICollection<Role> UserRoles { get; set; } = default!;
     public virtual Vendor? Vendor { get; set; } = default!;
-    [ID(nameof(Vendor))]
     public int? VendorId { get; set; }
 }
