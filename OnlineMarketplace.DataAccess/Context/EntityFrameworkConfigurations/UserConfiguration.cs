@@ -18,7 +18,7 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
                 AccessFailedCount = 0,
                 IsActive = true,
                 UserName = "admin",
-                Password = "1234"
+                Password = Helpers.Security.HashHelper.ComputeHmac("1234")
             }
             );
     }

@@ -28,6 +28,9 @@ public class AutoMapperProfile : Profile
         CreateMap<UserDTO, User>()
             .ReverseMap();
 
+        CreateMap<VendorDTO, Vendor>()
+            .ReverseMap();
+
         CreateMap<CreateNewProvinceInput, ProvinceDTO>();
         CreateMap<UpdateProvinceInput, ProvinceDTO>();
 

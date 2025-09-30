@@ -9,11 +9,14 @@ public class ApplicationDbContext : DbContext
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
         : base(options) { }
 
-    public DbSet<City> Cities { get; set; } = null!;
-    public DbSet<Province> Provinces { get; set; } = null!;
-    public DbSet<Tag> Tags { get; set; } = null!;
-    public DbSet<Color> Colors { get; set; } = null!;
-    public DbSet<Unit> Units { get; set; } = null!;
+    public DbSet<City> Cities { get; set; } 
+    public DbSet<Province> Provinces { get; set; }
+    public DbSet<Tag> Tags { get; set; }
+    public DbSet<Color> Colors { get; set; }
+    public DbSet<Unit> Units { get; set; }
+    public DbSet<Role> Roles { get; set; }
+    public DbSet<User> Users { get; set; }
+    public DbSet<Vendor> Vendors { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

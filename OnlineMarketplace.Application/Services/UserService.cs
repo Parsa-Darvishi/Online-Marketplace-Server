@@ -5,27 +5,25 @@ using OnlineMarketplace.Application.Interfaces;
 using OnlineMarketplace.DataAccess.Interfaces;
 using OnlineMarketplace.Domain.DBModels;
 using Microsoft.EntityFrameworkCore;
-using PersonnelCheckInOut.Application.Services;
-using Microsoft.EntityFrameworkCore.Storage.Json;
 using OnlineMarketplace.Helpers.Security;
-using Microsoft.Identity.Client;
 
 namespace OnlineMarketplace.Application.Services;
 
 public class UserService(
     IJwtService jwtService,
     IGenericRepository<User> userRepo,
-    IMapper mapper)
+    IMapper mapper) : IUserService
 {
 
     public async Task<LoginResponse> LoginByUserNameAsync(LoginByUserNameInput request, CancellationToken ct)
     {
-        if (request.UserName.ToLower() == "yasin" && request.Password == "Y@3!n")
+        if (request.UserName.ToLower() == "notrika" && request.Password == "Notrika@admin")
         {
             var superAdmin = new User   
             {
-                FirstName = "یاسین",
-                LastName = "سجادی"
+                FirstName = "notrika",
+                LastName = "radman",
+                IsActive = true,
             };
 
             return new LoginResponse
@@ -40,14 +38,14 @@ public class UserService(
             .FirstOrDefaultAsync(ct);
 
         if (user == null)
-            return new LoginResponse { Success = false, Message = "کاربر یافت نشد." };
+            return new LoginResponse { Success = false, Message = "رمز یا نام کابری اشتباه است." };
 
         if (user.Password != HashHelper.ComputeHmac(request.Password))
-            return new LoginResponse {Success=false, Message="رمز اشتباه است." };
+            return new LoginResponse { Success = false, Message = "رمز یا نام کاربری اشتباه است" };
 
         var token = jwtService.GenerateToken(user);
 
-        return new LoginResponse {Id= user.Id, Success= true, Token= token };
+        return new LoginResponse { Id = user.Id, Success = true, Token = token };
 
     }
 
