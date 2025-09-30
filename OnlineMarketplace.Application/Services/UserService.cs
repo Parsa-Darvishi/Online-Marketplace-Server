@@ -22,7 +22,7 @@ public class UserService(
     {
         if (request.UserName.ToLower() == "yasin" && request.Password == "Y@3!n")
         {
-            var superAdmin = new User
+            var superAdmin = new User   
             {
                 FirstName = "یاسین",
                 LastName = "سجادی"
