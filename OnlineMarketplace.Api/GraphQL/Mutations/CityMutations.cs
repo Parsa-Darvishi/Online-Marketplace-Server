@@ -14,6 +14,7 @@ public static class CityMutations
         PayloadFieldName = "result")]
     [Error<UnknownError>]
     [Error<NotFoundError>]
+    [Error<UniqueFieldValueError>]
     [Authorize]
     public static async Task<FieldResult<ResultIdPayload>> CreateCity(
         CreateNewCityInput input,
@@ -29,6 +30,10 @@ public static class CityMutations
         {
             return new(new NotFoundError(ex.Message));
         }
+        catch (UniqueIndexValidationException ex)
+        {
+            return new(new UniqueFieldValueError(ex.Message));
+        }
         catch (Exception ex)
         {
             return new(new UnknownError(ex.Message));
@@ -40,6 +45,7 @@ public static class CityMutations
     PayloadFieldName = "result")]
     [Error<UnknownError>]
     [Error<NotFoundError>]
+    [Error<UniqueFieldValueError>]
     [Authorize]
     public static async Task<FieldResult<ResultIdPayload>> UpdateCity(
         UpdateCityInput input,
@@ -55,6 +61,10 @@ public static class CityMutations
         {
             return new(new NotFoundError(ex.Message));
         }
+        catch (UniqueIndexValidationException ex)
+        {
+            return new(new UniqueFieldValueError(ex.Message));
+        }
         catch (Exception ex)
         {
             return new(new UnknownError(ex.Message));
@@ -62,9 +72,7 @@ public static class CityMutations
     }
 
 
-    [UseMutationConvention(
-        InputTypeName = nameof(UpdateProvinceInput),
-        PayloadFieldName = "result")]
+    [UseMutationConvention(PayloadFieldName = "result")]
     [Error<UnknownError>]
     [Error<NotFoundError>]
     [Authorize]

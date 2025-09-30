@@ -16,6 +16,14 @@ public static class ProvinceQueries
         [Service] IProvinceService service)
         => service.GetAll();
 
+    [UseProjection]
+    [UseFiltering]
+    [UseSorting]
+    [Authorize]
+    public static IQueryable<ProvinceDTO> GetAllProvincesNoPage(
+        [Service] IProvinceService service)
+        => service.GetAll();
+
     [UseFirstOrDefault]
     [UseProjection]
     [UseFiltering]
