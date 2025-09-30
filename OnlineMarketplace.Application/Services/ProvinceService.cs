@@ -21,7 +21,25 @@ public class ProvinceService(
         var dto = mapper.Map<ProvinceDTO>(input);
         var entity = mapper.Map<Province>(dto);
         await provinceRepository.AddAsync(entity, ct);
-        await provinceRepository.SaveChangesAsync(ct);
+        try
+        {
+            await provinceRepository.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx &&
+        (sqlEx.Number == 2601 || sqlEx.Number == 2627))
+        {
+            var message = sqlEx.Message;
+            var match = Regex.Match(message, @"with unique index '(.+?)'");
+
+            var indexName = match.Success ? match.Groups[1].Value : "UnknownIndex";
+
+            if (indexName.Contains("Name"))
+                indexName = "Name";
+            else
+                indexName = "Unknown";
+
+            throw new UniqueIndexValidationException(nameof(ProvinceDTO), indexName);
+        }
     }
 
 
@@ -45,6 +63,7 @@ public class ProvinceService(
         var dto = mapper.Map<ProvinceDTO>(input);
         entity = mapper.Map<Province>(dto);
         provinceRepository.Update(entity);
+
         try
         {
             await provinceRepository.SaveChangesAsync(ct);

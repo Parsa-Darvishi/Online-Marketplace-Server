@@ -13,7 +13,7 @@ public static class ProvinceMutations
         InputTypeName = nameof(CreateNewProvinceInput),
         PayloadFieldName = "result")]
     [Error<UnknownError>]
-    [Error<NotFoundError>]
+    [Error<UniqueFieldValueError>]
     [Authorize]
     public static async Task<FieldResult<ResultIdPayload>> CreateProvince(
         CreateNewProvinceInput input,
@@ -24,13 +24,13 @@ public static class ProvinceMutations
         {
             await service.AddAsync(input, ct);
             return new ResultIdPayload(0);
-        }
-        catch (DependedObjectsNotFound ex)
+        }                                       
+        catch (UniqueIndexValidationException ex)
         {
-            return new(new NotFoundError(ex.Message));
+            return new(new UniqueFieldValueError(ex.Message));
         }
         catch (Exception ex)
-        {
+        {                           
             return new(new UnknownError(ex.Message));
         }
     }
@@ -46,13 +46,18 @@ public static class ProvinceMutations
         CancellationToken ct)
     {
         try
-        { await service.UpdateAsync(input, ct);
+        {
+            await service.UpdateAsync(input, ct);
             await service.UpdateAsync(input, ct);
             return new ResultIdPayload(input.Id);
         }
         catch (DependedObjectsNotFound ex)
         {
             return new(new NotFoundError(ex.Message));
+        }
+        catch (UniqueIndexValidationException ex)
+        {
+            return new(new UniqueFieldValueError(ex.Message));
         }
         catch (Exception ex)
         {
@@ -62,7 +67,6 @@ public static class ProvinceMutations
 
 
     [UseMutationConvention(
-        InputTypeName = nameof(UpdateProvinceInput),
         PayloadFieldName = "result")]
     [Error<UnknownError>]
     [Error<NotFoundError>]

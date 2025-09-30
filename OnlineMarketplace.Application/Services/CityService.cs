@@ -38,6 +38,21 @@ public class CityService(
         {
             throw new DependedObjectsNotFound(nameof(CityDTO), nameof(ProvinceDTO));
         }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx &&
+        (sqlEx.Number == 2601 || sqlEx.Number == 2627))
+        {
+            var message = sqlEx.Message;
+            var match = Regex.Match(message, @"with unique index '(.+?)'");
+
+            var indexName = match.Success ? match.Groups[1].Value : "UnknownIndex";
+
+            if (indexName.Contains("PrefixNumber"))
+                indexName = "PrefixNumber";
+            else
+                indexName = "Unknown";
+
+            throw new UniqueIndexValidationException(nameof(CityDTO), indexName);
+        }
     }
 
     /// <summary>
@@ -72,7 +87,7 @@ public class CityService(
             .FirstOrDefaultAsync(ct);
 
         if (entity is null)
-            throw new NotFoundException(nameof(City), input.Id);
+            throw new NotFoundException(nameof(CityDTO), input.Id);
 
         var dto = mapper.Map<CityDTO>(input);
         entity = mapper.Map<City>(dto);
@@ -81,6 +96,10 @@ public class CityService(
         try
         {
             await cityRepository.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx && sqlEx.Number == 547)
+        {
+            throw new DependedObjectsNotFound(nameof(CityDTO), nameof(ProvinceDTO));
         }
         catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx &&
         (sqlEx.Number == 2601 || sqlEx.Number == 2627))
