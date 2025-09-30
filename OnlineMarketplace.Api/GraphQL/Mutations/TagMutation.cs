@@ -63,7 +63,6 @@ public static class TagMutation
     }
 
     [UseMutationConvention(
-        InputTypeName = nameof(UpdateTagInput),
         PayloadFieldName = "result")]
     [Error<UnknownError>]
     [Error<NotFoundError>]

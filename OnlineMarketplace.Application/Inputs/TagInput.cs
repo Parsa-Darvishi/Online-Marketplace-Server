@@ -10,6 +10,7 @@ public class CreateNewTagInput
     public ActiveStatus Status { get; set; } = ActiveStatus.Active;
 }
 
+[InputObjectType]
 public class UpdateTagInput
 {
     public int Id { get; set; }

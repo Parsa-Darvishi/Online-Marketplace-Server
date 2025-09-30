@@ -31,7 +31,7 @@ public class UnitService(
                                         (sqlEx.Number == 2601 || sqlEx.Number == 2627))
         {
             var userMessage = SqlExceptionHelper.ParseUniqueIndexError(sqlEx);
-            throw new UniqueIndexViolationException(entityName: nameof(TagDTO), propertyName: userMessage);
+            throw new UniqueIndexValidationException(entityName: nameof(TagDTO), propertyName: userMessage);
         }
     }
 
@@ -75,7 +75,9 @@ public class UnitService(
         if (entity == null)
             throw new NotFoundException(entityName: nameof(Tag), entityId: input.Id);
 
-        mapper.Map(input, entity);
+        var dto = mapper.Map<UnitDTO>(input);
+        entity =  mapper.Map<Unit>(dto);
+
         unitRepository.Update(entity);
 
         try
@@ -87,7 +89,7 @@ public class UnitService(
         {
             var userMessage = SqlExceptionHelper.ParseUniqueIndexError(sqlEx);
 
-            throw new UniqueIndexViolationException(entityName: nameof(TagDTO), propertyName: userMessage);
+            throw new UniqueIndexValidationException(entityName: nameof(TagDTO), propertyName: userMessage);
         }
 
         return input.Id;
