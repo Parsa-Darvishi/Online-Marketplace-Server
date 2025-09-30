@@ -14,7 +14,7 @@ builder.Services.AddAutoMapper(cfg => { }
 var server = builder.Configuration.GetConnectionString("Server");
 var database = builder.Configuration.GetConnectionString("Database");
 
-var connectionString = $"Server={server};Database={database};User Id=cios;Password=Notrika@developer;TrustServerCertificate=True";
+var connectionString = $"Server={server};Database={database};User Id=oms;Password=Notrika@developer;TrustServerCertificate=True";
 
 builder.Services
     .RegisterApplicationLayer()
