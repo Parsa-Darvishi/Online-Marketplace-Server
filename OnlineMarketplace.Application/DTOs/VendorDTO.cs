@@ -3,7 +3,7 @@ using OnlineMarketplace.Domain.Enums;
 
 namespace OnlineMarketplace.Application.DTOs;
 
-public class VendorDTO
+public class VendorDTO 
 {
     public string VendorName { get; set; } = default!;
     public Personality Personality { get; set; }

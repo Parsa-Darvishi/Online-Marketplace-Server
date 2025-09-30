@@ -16,13 +16,21 @@ public static class TagQuery
      [Service] ITagService service)
      => service.GetAll();
 
+    [UseProjection]
+    [UseFiltering]
+    [UseSorting]
+    [Authorize]
+    public static IQueryable<TagDTO> GetAllTagsNoPage(
+     [Service] ITagService service)
+      => service.GetAll();
+
     [UseFirstOrDefault]
     [UseProjection]
     [UseFiltering]
     [UseSorting]
     [Authorize]
     public static IQueryable<TagDTO> GetTagById(
-        [ID] int id,
+         int id,
         [Service] ITagService service)
         => service.GetById(id);
 

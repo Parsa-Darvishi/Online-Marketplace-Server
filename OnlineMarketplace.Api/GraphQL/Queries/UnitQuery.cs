@@ -22,7 +22,7 @@ public static class UnitQuery
     [UseSorting]
     [Authorize]
     public static IQueryable<TagDTO> GetUnitById(
-       [ID] int id,
+        int id,
         [Service] ITagService service)
         => service.GetById(id);
 }

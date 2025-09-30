@@ -7,6 +7,7 @@ namespace OnlineMarketplace.Api.GraphQL.Queries;
 [QueryType]
 public static class ColorQuery
 {
+    [UsePaging]
     [UseProjection]
     [UseFiltering]
     [UseSorting]
@@ -15,13 +16,21 @@ public static class ColorQuery
         [Service] IColorService service)
         => service.GetAll();
 
+    [UseProjection]
+    [UseFiltering]
+    [UseSorting]
+    [Authorize]
+    public static IQueryable<ColorDTO> GetAllColorsNoPage(
+    [Service] IColorService service)
+    => service.GetAll();
+
     [UseFirstOrDefault]
     [UseProjection]
     [UseFiltering]
     [UseSorting]
     [Authorize]
     public static IQueryable<ColorDTO> GetColorById(
-        [ID] int id,
+        int id,
         [Service] IColorService service)
         => service.GetById(id);
 
