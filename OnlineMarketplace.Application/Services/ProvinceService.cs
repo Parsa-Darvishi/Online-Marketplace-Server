@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using AutoMapper.QueryableExtensions;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using OnlineMarketplace.Application.DTOs;
 using OnlineMarketplace.Application.Inputs;
@@ -7,6 +8,7 @@ using OnlineMarketplace.Application.Interfaces;
 using OnlineMarketplace.DataAccess.Interfaces;
 using OnlineMarketplace.Domain.DBModels;
 using OnlineMarketplace.Helpers.Errors;
+using System.Text.RegularExpressions;
 
 namespace OnlineMarketplace.Application.Services;
 
@@ -43,7 +45,25 @@ public class ProvinceService(
         var dto = mapper.Map<ProvinceDTO>(input);
         entity = mapper.Map<Province>(dto);
         provinceRepository.Update(entity);
-        await provinceRepository.SaveChangesAsync(ct);
+        try
+        {
+            await provinceRepository.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx &&
+        (sqlEx.Number == 2601 || sqlEx.Number == 2627))
+        {
+            var message = sqlEx.Message;
+            var match = Regex.Match(message, @"with unique index '(.+?)'");
+
+            var indexName = match.Success ? match.Groups[1].Value : "UnknownIndex";
+
+            if (indexName.Contains("Name"))
+                indexName = "Name";
+            else
+                indexName = "Unknown";
+
+            throw new UniqueIndexValidationException(nameof(ProvinceDTO), indexName);
+        }
 
         return input.Id;
     }
@@ -54,7 +74,17 @@ public class ProvinceService(
         if (province is null)
             throw new NotFoundException(nameof(City), id);
         provinceRepository.Delete(province);
-        await provinceRepository.SaveChangesAsync(ct);
+
+        try
+        {
+            await provinceRepository.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx
+                                           && sqlEx.Number == 547)
+        {
+            throw new RestrictedDeleteException(nameof(ProvinceDTO), nameof(CityDTO));
+        }
+
         return id;
     }
 }

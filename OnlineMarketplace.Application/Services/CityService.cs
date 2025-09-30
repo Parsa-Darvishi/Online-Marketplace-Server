@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using AutoMapper.QueryableExtensions;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using OnlineMarketplace.Application.DTOs;
 using OnlineMarketplace.Application.Inputs;
@@ -7,6 +8,7 @@ using OnlineMarketplace.Application.Interfaces;
 using OnlineMarketplace.DataAccess.Interfaces;
 using OnlineMarketplace.Domain.DBModels;
 using OnlineMarketplace.Helpers.Errors;
+using System.Text.RegularExpressions;
 
 namespace OnlineMarketplace.Application.Services;
 
@@ -22,12 +24,20 @@ public class CityService(
     /// <param name="input">داده ی ورودی که از طریق لایه ی گراف کیو ال می‌آید.</param>
     /// <param name="ct">برای کنسل کردن پروسه</param>
     /// <returns></returns>
+    /// <exception cref="DependedObjectsNotFound">زمانی که استان یافت نشود.</exception>
     public async Task AddAsync(CreateNewCityInput input, CancellationToken ct)
     {
         var dto = mapper.Map<CityDTO>(input);
         var entity = mapper.Map<City>(dto);
         await cityRepository.AddAsync(entity, ct);
-        await cityRepository.SaveChangesAsync(ct);
+        try
+        {
+            await cityRepository.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx && sqlEx.Number == 547)
+        {
+            throw new DependedObjectsNotFound(nameof(CityDTO), nameof(ProvinceDTO));
+        }
     }
 
     /// <summary>
@@ -54,6 +64,7 @@ public class CityService(
     /// <param name="ct">برای کنسل کردن پردازش</param>
     /// <returns>ایدی شهر مورد نظر</returns>
     /// <exception cref="NotFoundException">در صورت پیدا نشدن شهر</exception>
+    /// <exception cref="UniqueIndexValidationException">در صورت یکتا نبودن مقدار مورد نظر</exception>
     public async Task<int> UpdateAsync(UpdateCityInput input, CancellationToken ct)
     {
         var entity = await cityRepository.GetAll()
@@ -66,7 +77,26 @@ public class CityService(
         var dto = mapper.Map<CityDTO>(input);
         entity = mapper.Map<City>(dto);
         cityRepository.Update(entity);
-        await cityRepository.SaveChangesAsync(ct);
+
+        try
+        {
+            await cityRepository.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx &&
+        (sqlEx.Number == 2601 || sqlEx.Number == 2627))
+        {
+            var message = sqlEx.Message;
+            var match = Regex.Match(message, @"with unique index '(.+?)'");
+
+            var indexName = match.Success ? match.Groups[1].Value : "UnknownIndex";
+
+            if (indexName.Contains("PrefixNumber"))
+                indexName = "PrefixNumber";
+            else
+                indexName = "Unknown";
+
+            throw new UniqueIndexValidationException(nameof(CityDTO), indexName);
+        }
 
         return input.Id;
     }
@@ -78,13 +108,22 @@ public class CityService(
     /// <param name="ct">برای کنسل کردن پردازش</param>
     /// <returns>ایدی شهر حذف شده</returns>
     /// <exception cref="NotFoundException">در صورت پیدا نشدن شهر با ایدی مد نظر</exception>
+    /// <exception cref="RestrictedDeleteException"></exception>
     public async Task<int> DeleteAsync(int id, CancellationToken ct)
     {
         var city = cityRepository.GetAll().Where(x => x.Id == id).FirstOrDefault();
         if (city is null)
             throw new NotFoundException(nameof(City), id);
         cityRepository.Delete(city);
-        await cityRepository.SaveChangesAsync(ct);
+        try
+        {
+            await cityRepository.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx
+                                           && sqlEx.Number == 547)
+        {
+            throw new RestrictedDeleteException(nameof(CityDTO), nameof(VendorDTO));
+        }
         return id;
     }
 
