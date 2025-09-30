@@ -3,15 +3,17 @@ using OnlineMarketplace.Domain.DBModels;
 
 namespace OnlineMarketplace.DataAccess.Context;
 
-public class ApplicationDbContext(
-    DbContextOptions<ApplicationDbContext> options) : DbContext(options)
-{
-    public DbSet<City> Cities { get; set; }
-    public DbSet<Province> Provinces { get; set; }
-    public DbSet<Tag> Tags { get; set; }
-    public DbSet<Color> Colors { get; set; }
-    public DbSet<Unit> Units { get; set; }
 
+public class ApplicationDbContext : DbContext
+{
+    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+        : base(options) { }
+
+    public DbSet<City> Cities { get; set; } = null!;
+    public DbSet<Province> Provinces { get; set; } = null!;
+    public DbSet<Tag> Tags { get; set; } = null!;
+    public DbSet<Color> Colors { get; set; } = null!;
+    public DbSet<Unit> Units { get; set; } = null!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -22,34 +24,25 @@ public class ApplicationDbContext(
     public override int SaveChanges()
     {
         SetDates();
-
         return base.SaveChanges();
     }
 
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
         SetDates();
-
         return base.SaveChangesAsync(cancellationToken);
     }
 
     private void SetDates()
     {
-        var entries = ChangeTracker
-            .Entries()
-            .Where(e =>
-                e.Entity is BaseModel
-                && (e.State == EntityState.Added || e.State == EntityState.Modified)
-            );
+        var entries = ChangeTracker.Entries<BaseModel>()
+            .Where(e => e.State == EntityState.Added || e.State == EntityState.Modified);
 
-        foreach (var entityEntry in entries)
+        foreach (var entry in entries)
         {
-            ((BaseModel)entityEntry.Entity).ModifiedDate = DateTime.Now;
-
-            if (entityEntry.State == EntityState.Added)
-            {
-                ((BaseModel)entityEntry.Entity).CreatedDate = DateTime.Now;
-            }
+            entry.Entity.ModifiedDate = DateTime.Now;
+            if (entry.State == EntityState.Added)
+                entry.Entity.CreatedDate = DateTime.Now;
         }
     }
 }

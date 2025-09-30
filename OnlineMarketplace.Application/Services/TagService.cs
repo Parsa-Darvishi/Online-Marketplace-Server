@@ -47,6 +47,16 @@ public class TagService(
             .ProjectTo<TagDTO>(mapper.ConfigurationProvider);
     }
 
+    public async Task<IEnumerable<TagDTO>> GetByIdsAsync(IEnumerable<int> ids, CancellationToken ct)
+    {
+        var idList = ids.Distinct().ToList();
+
+        return await tagRepository.GetAll()
+            .Where(t => idList.Contains(t.Id))
+            .ProjectTo<TagDTO>(mapper.ConfigurationProvider)
+            .ToListAsync(ct);
+    }
+
     public async Task<int> UpdateAsync(UpdateTagInput input, CancellationToken ct)
     {
         var entity = await tagRepository.GetAll()

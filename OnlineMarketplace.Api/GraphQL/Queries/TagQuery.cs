@@ -21,8 +21,9 @@ public class TagQuery
     [UseFiltering]
     [UseSorting]
     [Authorize]
-    public static IQueryable<TagDTO> GetProvinceById(
-        int id,
+    public static IQueryable<TagDTO> GetTagById(
+        [ID] int id,
         [Service] ITagService service)
         => service.GetById(id);
+
 }
