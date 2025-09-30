@@ -1,6 +1,9 @@
 ﻿using AutoMapper;
+using AutoMapper.QueryableExtensions;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using OnlineMarketplace.Application.DTOs;
+using OnlineMarketplace.Application.Helper;
 using OnlineMarketplace.Application.Inputs;
 using OnlineMarketplace.Application.Interfaces;
 using OnlineMarketplace.DataAccess.Interfaces;
@@ -20,7 +23,16 @@ public class UnitService(
         var entity = mapper.Map<Color>(dto);
         // var entity = mapper.Map<Color>(input);
         await unitRepository.AddAsync(entity, ct);
-        await unitRepository.SaveChangesAsync(ct);
+        try
+        {
+            await unitRepository.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx &&
+                                        (sqlEx.Number == 2601 || sqlEx.Number == 2627))
+        {
+            var userMessage = SqlExceptionHelper.ParseUniqueIndexError(sqlEx);
+            throw new UniqueIndexViolationException(entityName: nameof(TagDTO), propertyName: userMessage);
+        }
     }
 
     public async Task<int> DeleteAsync(int id, CancellationToken ct)
@@ -30,23 +42,54 @@ public class UnitService(
         if (entity is null)
             throw new NotFoundException(entityName: nameof(Unit), entityId: id);
         unitRepository.Delete(entity);
-        await unitRepository.SaveChangesAsync(ct);
+        try
+        {
+            await unitRepository.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx && sqlEx.Number == 547)
+        {
+            throw new DeleteConflictException(entityName: nameof(Tag), entityId: id);
+        }
 
         return id;
     }
 
     public IQueryable<UnitDTO> GetAll()
     {
-        throw new NotImplementedException();
+        return unitRepository.GetAll()
+            .ProjectTo<UnitDTO>(mapper.ConfigurationProvider);
     }
 
     public IQueryable<UnitDTO> GetById(int id)
     {
-        throw new NotImplementedException();
+        return unitRepository.GetAll()
+            .Where(c => c.Id == id)
+            .ProjectTo<UnitDTO>(mapper.ConfigurationProvider);
     }
 
-    public Task<int> UpdateAsync(UpdateUnitInput input, CancellationToken ct)
+    public async Task<int> UpdateAsync(UpdateUnitInput input, CancellationToken ct)
     {
-        throw new NotImplementedException();
+        var entity = await unitRepository.GetAll()
+          .FirstOrDefaultAsync(x => x.Id == input.Id, ct);
+
+        if (entity == null)
+            throw new NotFoundException(entityName: nameof(Tag), entityId: input.Id);
+
+        mapper.Map(input, entity);
+        unitRepository.Update(entity);
+
+        try
+        {
+            await unitRepository.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx &&
+                                          (sqlEx.Number == 2601 || sqlEx.Number == 2627))
+        {
+            var userMessage = SqlExceptionHelper.ParseUniqueIndexError(sqlEx);
+
+            throw new UniqueIndexViolationException(entityName: nameof(TagDTO), propertyName: userMessage);
+        }
+
+        return input.Id;
     }
 }

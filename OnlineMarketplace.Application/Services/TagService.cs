@@ -1,7 +1,9 @@
 ﻿using AutoMapper;
 using AutoMapper.QueryableExtensions;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using OnlineMarketplace.Application.DTOs;
+using OnlineMarketplace.Application.Helper;
 using OnlineMarketplace.Application.Inputs;
 using OnlineMarketplace.Application.Interfaces;
 using OnlineMarketplace.DataAccess.Interfaces;
@@ -20,7 +22,17 @@ public class TagService(
         var dto = mapper.Map<TagDTO>(input);
         var tag = mapper.Map<Tag>(dto);
         await tagRepository.AddAsync(tag);
-        await tagRepository.SaveChangesAsync(ct);
+        try
+        {
+            await tagRepository.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx &&
+                                        (sqlEx.Number == 2601 || sqlEx.Number == 2627))
+        {
+            var userMessage = SqlExceptionHelper.ParseUniqueIndexError(sqlEx);
+            throw new UniqueIndexViolationException(entityName: nameof(TagDTO), propertyName: userMessage);
+        }   
+
     }
 
     public async Task<int> DeleteAsync(int id, CancellationToken ct)
@@ -30,7 +42,15 @@ public class TagService(
         if (tag is null)
             throw new NotFoundException(entityName: nameof(Tag), entityId: id);
         tagRepository.Delete(tag);
-        await tagRepository.SaveChangesAsync(ct);
+
+        try
+        {
+            await tagRepository.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx && sqlEx.Number == 547)
+        {
+            throw new DeleteConflictException(entityName: nameof(Tag), entityId: id);
+        }
         return id;
     }
 
@@ -62,13 +82,23 @@ public class TagService(
         var entity = await tagRepository.GetAll()
             .FirstOrDefaultAsync(x => x.Id == input.Id, ct);
 
-        if (entity is null)
-            throw new NotFoundException(nameof(Tag), input.Id);
+        if (entity == null)
+            throw new NotFoundException(entityName: nameof(Tag), entityId: input.Id);
 
-        var dto = mapper.Map<TagDTO>(input);
-        entity = mapper.Map<Tag>(dto);
+        mapper.Map(input,entity);
         tagRepository.Update(entity);
-        await tagRepository.SaveChangesAsync(ct);
+
+        try
+        {
+            await tagRepository.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx &&
+                                          (sqlEx.Number == 2601 || sqlEx.Number == 2627))
+        {
+            var userMessage = SqlExceptionHelper.ParseUniqueIndexError(sqlEx);
+          
+            throw new UniqueIndexViolationException(entityName: nameof(TagDTO),propertyName:userMessage);
+        }
 
         return input.Id;
     }

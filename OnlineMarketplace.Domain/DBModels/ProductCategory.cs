@@ -17,7 +17,7 @@ namespace OnlineMarketplace.Domain.DBModels
 
         [ForeignKey(nameof(ParentId))]
         public virtual ProductCategory? Parent { get; set; }
-
+        [ForeignKey(nameof(ParentId))]
         public virtual ICollection<ProductCategory> Children { get; set; } = [];
 
     }

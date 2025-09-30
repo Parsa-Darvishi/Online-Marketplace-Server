@@ -19,7 +19,7 @@ public class UserService(
     {
         if (request.UserName.ToLower() == "notrika" && request.Password == "Notrika@admin")
         {
-            var superAdmin = new User
+            var superAdmin = new User   
             {
                 FirstName = "notrika",
                 LastName = "radman",
