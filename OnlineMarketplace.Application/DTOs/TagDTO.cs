@@ -2,7 +2,7 @@
 
 namespace OnlineMarketplace.Application.DTOs;
 
-public class TagDTO
+public class TagDTO : BaseDTO
 {
     public string Name { get; set; } = default!;
     public ActiveStatus Status { get; set; } = ActiveStatus.Active;
