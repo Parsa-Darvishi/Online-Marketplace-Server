@@ -31,7 +31,7 @@ public class UnitService(
                                         (sqlEx.Number == 2601 || sqlEx.Number == 2627))
         {
             var userMessage = SqlExceptionHelper.ParseUniqueIndexError(sqlEx);
-            throw new UniqueIndexViolationException(entityName: nameof(TagDTO), propertyName: userMessage);
+            throw new UniqueIndexValidationException(entityName: nameof(TagDTO), propertyName: userMessage);
         }
     }
 
@@ -87,7 +87,7 @@ public class UnitService(
         {
             var userMessage = SqlExceptionHelper.ParseUniqueIndexError(sqlEx);
 
-            throw new UniqueIndexViolationException(entityName: nameof(TagDTO), propertyName: userMessage);
+            throw new UniqueIndexValidationException(entityName: nameof(TagDTO), propertyName: userMessage);
         }
 
         return input.Id;

@@ -1,7 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using OnlineMarketplace.Application.Interfaces;
 using OnlineMarketplace.Application.Services;
-using PersonnelCheckInOut.Application.Services;
 
 namespace OnlineMarketplace.Application.Extentions;
 

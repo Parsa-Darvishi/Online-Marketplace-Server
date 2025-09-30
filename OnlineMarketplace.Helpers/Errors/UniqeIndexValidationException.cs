@@ -19,7 +19,7 @@ public class UniqueIndexValidationException(
             
             var property = TranslateDictionary
                 .EntityNameTranslations
-                .GetValueOrDefault(PropertyName, PropertyName);
+                .GetValueOrDefault(PropertyName, PropertyName); 
 
             return $"برای {entity} مقدار {property} باید یکتا باشد. ";
         }
