@@ -7,7 +7,7 @@ using OnlineMarketplace.Helpers.Errors;
 namespace OnlineMarketplace.Api.GraphQL.Mutations;
 
 [MutationType]
-public class ColorMutation
+public static class ColorMutation
 {
     [UseMutationConvention(
       InputTypeName = nameof(CreateNewColorInput),

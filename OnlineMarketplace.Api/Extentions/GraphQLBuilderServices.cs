@@ -9,7 +9,7 @@ public static class GraphQLBuilderServices
     {
         builder
 
-            .InitializeOnStartup()
+            //.InitializeOnStartup()
 
 
             //.InitializeOnStartup()

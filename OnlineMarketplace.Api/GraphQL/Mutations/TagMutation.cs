@@ -7,7 +7,7 @@ using OnlineMarketplace.Helpers.Errors;
 namespace OnlineMarketplace.Api.GraphQL.Mutations;
 
 [MutationType]
-public class TagMutation
+public static class TagMutation
 {
 
     [UseMutationConvention(

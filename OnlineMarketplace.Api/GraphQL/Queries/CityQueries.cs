@@ -16,6 +16,14 @@ public static class CityQueries
         [Service] ICityService service)
         => service.GetAll();
 
+    [UseProjection]
+    [UseFiltering]
+    [UseSorting]
+    [Authorize]
+    public static IQueryable<CityDTO> GetAllCitiesNoPage(
+        [Service] ICityService service)
+        => service.GetAll();
+
     [UseFirstOrDefault]
     [UseProjection]
     [UseFiltering]

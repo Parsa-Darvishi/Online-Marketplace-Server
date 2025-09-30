@@ -8,7 +8,7 @@ using System.Reflection.Metadata;
 namespace OnlineMarketplace.Api.GraphQL.Mutations;
 
 [MutationType]
-public class UnitMutation
+public static class UnitMutation
 {
 
     [UseMutationConvention(

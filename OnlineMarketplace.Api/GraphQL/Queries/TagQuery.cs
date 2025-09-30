@@ -5,14 +5,14 @@ using OnlineMarketplace.Application.Interfaces;
 namespace OnlineMarketplace.Api.GraphQL.Queries;
 
 [QueryType]
-public class TagQuery
+public static class TagQuery
 {
     [UsePaging]
     [UseProjection]
     [UseFiltering]
     [UseSorting]
     [Authorize]
-    public static IQueryable<TagDTO> GetAllProvinces(
+    public static IQueryable<TagDTO> GetAllTags(
      [Service] ITagService service)
      => service.GetAll();
 

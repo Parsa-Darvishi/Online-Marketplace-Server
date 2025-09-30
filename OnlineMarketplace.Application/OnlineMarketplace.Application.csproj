@@ -12,25 +12,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Inputs\" />
-  </ItemGroup>
-
-  <ItemGroup>
-  </ItemGroup>
-
-  <ItemGroup>
-  </ItemGroup>
-
-  <ItemGroup>
-  </ItemGroup>
-
-  <ItemGroup>
-  </ItemGroup>
-
-  <ItemGroup>
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\OnlineMarketplace.DataAccess\OnlineMarketplace.DataAccess.csproj" />
     <ProjectReference Include="..\OnlineMarketplace.Domain\OnlineMarketplace.Domain.csproj" />
     <ProjectReference Include="..\OnlineMarketplace.Helpers\OnlineMarketplace.Helpers.csproj" />

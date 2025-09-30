@@ -5,23 +5,23 @@ using OnlineMarketplace.Application.Interfaces;
 namespace OnlineMarketplace.Api.GraphQL.Queries;
 
 [QueryType]
-public class UnitQuery
+public static class UnitQuery
 {
     [UsePaging]
     [UseProjection]
     [UseFiltering]
     [UseSorting]
     [Authorize]
-    public static IQueryable<TagDTO> GetAllProvinces(
- [Service] ITagService service)
- => service.GetAll();
+    public static IQueryable<TagDTO> GetAllUnits(
+     [Service] ITagService service)
+     => service.GetAll();
 
     [UseFirstOrDefault]
     [UseProjection]
     [UseFiltering]
     [UseSorting]
     [Authorize]
-    public static IQueryable<TagDTO> GetProvinceById(
+    public static IQueryable<TagDTO> GetUnitById(
        [ID] int id,
         [Service] ITagService service)
         => service.GetById(id);
