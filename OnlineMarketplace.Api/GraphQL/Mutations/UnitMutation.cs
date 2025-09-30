@@ -3,7 +3,6 @@ using OnlineMarketplace.Api.GraphQL.Commons;
 using OnlineMarketplace.Application.Inputs;
 using OnlineMarketplace.Application.Interfaces;
 using OnlineMarketplace.Helpers.Errors;
-using System.Reflection.Metadata;
 
 namespace OnlineMarketplace.Api.GraphQL.Mutations;
 
