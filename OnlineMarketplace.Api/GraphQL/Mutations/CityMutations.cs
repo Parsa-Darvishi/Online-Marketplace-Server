@@ -34,6 +34,7 @@ public static class CityMutations
             return new(new UnknownError(ex.Message));
         }
     }
+
     [UseMutationConvention(
     InputTypeName = nameof(UpdateProvinceInput),
     PayloadFieldName = "result")]

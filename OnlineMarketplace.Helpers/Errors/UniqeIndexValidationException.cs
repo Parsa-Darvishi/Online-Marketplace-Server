@@ -2,7 +2,7 @@ using OnlineMarketplace.Helpers.Source;
 
 namespace OnlineMarketplace.Helpers.Errors;
 
-public class UniqueIndexViolationException(
+public class UniqueIndexValidationException(
     string entityName,
     string propertyName) : Exception
 {
