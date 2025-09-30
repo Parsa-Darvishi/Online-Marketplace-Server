@@ -2,7 +2,7 @@
 
 public static class TranslateDictionary
 {
-    public static IReadOnlyDictionary<string, string> EntityNameTranslations { get; }
+    public static IReadOnlyDictionary<string, string> EntityNameTranslations { get; set; }
         = new Dictionary<string, string>()
         {
             { "CityDTO", "شهر" },
@@ -33,10 +33,11 @@ public static class TranslateDictionary
             {"MobilePhone","شماره همراه"},
             {"NationalCode","کد ملی"},
             {"UserName","نام کاربری"},
-            {"UserName","رمز"},
+            {"Password","رمز"},
             {"RoleName","نام نفش"},
             {"PhoneNumber","شماره تلفن"},
             {"Name", "نام" },
+            {"PrefixNumber", "پیش شماره" },
             {"Unknown", "ناشناخته" },
             {"UnknownIndex", "شاخص نا‌آشنا"}
         };

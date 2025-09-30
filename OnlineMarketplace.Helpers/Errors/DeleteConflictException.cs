@@ -14,5 +14,5 @@ public class DeleteConflictException : Exception
     }
 
     public override string Message =>
-        $"{TranslateDictionary.EntityNameTranslations[EntityName]} با شناسه {EntityId} نمی‌تواند حذف شود زیرا در جایی دیگر استفاده شده است.";
+        $"{TranslateDictionary.EntityNameTranslations.GetValueOrDefault(EntityName)} با شناسه {EntityId} نمی‌تواند حذف شود زیرا در جایی دیگر استفاده شده است.";
 }

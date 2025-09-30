@@ -6,7 +6,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 
-namespace PersonnelCheckInOut.Application.Services;
+namespace OnlineMarketplace.Application.Services;
 
 public class JwtService : IJwtService
 {

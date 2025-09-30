@@ -10,7 +10,7 @@ public static class UserMutations
     [UseMutationConvention(
         InputTypeName = nameof(LoginByUserNameInput),
         PayloadFieldName = "result")]
-    public static async Task<LoginResponse> LoginUser(
+    public static async Task<LoginResponse> LoginByUserName(
         LoginByUserNameInput input,
         [Service] IUserService service,
         CancellationToken ct)
