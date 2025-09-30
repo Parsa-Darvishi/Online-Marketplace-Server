@@ -1,12 +1,14 @@
 ﻿using AutoMapper;
 using AutoMapper.QueryableExtensions;
+using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
 using OnlineMarketplace.Application.DTOs;
+using OnlineMarketplace.Application.Helper;
 using OnlineMarketplace.Application.Inputs;
 using OnlineMarketplace.Application.Interfaces;
 using OnlineMarketplace.DataAccess.Interfaces;
 using OnlineMarketplace.Domain.DBModels;
 using OnlineMarketplace.Helpers.Errors;
-using Microsoft.EntityFrameworkCore;
 
 namespace OnlineMarketplace.Application.Services;
 
@@ -20,7 +22,16 @@ public class ColorService(
         var dto = mapper.Map<ColorDTO>(input);
         var entity = mapper.Map<Color>(dto);
         await colorRepository.AddAsync(entity, ct);
-        await colorRepository.SaveChangesAsync(ct);
+        try
+        {
+            await colorRepository.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx &&
+                                        (sqlEx.Number == 2601 || sqlEx.Number == 2627))
+        {
+            var userMessage = SqlExceptionHelper.ParseUniqueIndexError(sqlEx);
+            throw new UniqueIndexViolationException(entityName: nameof(TagDTO), propertyName: userMessage);
+        }
     }
 
     public async Task<int> DeleteAsync(int id, CancellationToken ct)
@@ -30,13 +41,21 @@ public class ColorService(
         if (color is null)
             throw new NotFoundException(entityName: nameof(Color), entityId: id);
         colorRepository.Delete(color);
-        await colorRepository.SaveChangesAsync(ct);
+        try
+        {
+            await colorRepository.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx && sqlEx.Number == 547)
+        {
+            throw new DeleteConflictException(entityName: nameof(Tag), entityId: id);
+        }
         return id;
     }
 
     public IQueryable<ColorDTO> GetAll()
     {
-       return colorRepository.GetAll<ColorDTO>();
+        return colorRepository.GetAll()
+             .ProjectTo<ColorDTO>(mapper.ConfigurationProvider);
     }
 
     public IQueryable<ColorDTO> GetById(int id)
@@ -58,7 +77,18 @@ public class ColorService(
         var dto = mapper.Map<ColorDTO>(input);
         entity = mapper.Map<Color>(dto);
         colorRepository.Update(entity);
-        await colorRepository.SaveChangesAsync(ct);
+
+        try
+        {
+            await colorRepository.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx &&
+                                          (sqlEx.Number == 2601 || sqlEx.Number == 2627))
+        {
+            var userMessage = SqlExceptionHelper.ParseUniqueIndexError(sqlEx);
+
+            throw new UniqueIndexViolationException(entityName: nameof(TagDTO), propertyName: userMessage);
+        }
 
         return input.Id;
     }

@@ -5,6 +5,39 @@ public static class TranslateDictionary
     public static IReadOnlyDictionary<string, string> EntityNameTranslations { get; }
         = new Dictionary<string, string>()
         {
+            { "CityDTO", "شهر" },
+            { "ColorDTO", "رنگ" },
+            { "LoginDTO", "ورود" },
+            { "LoginResponse", "درخواست ورود" },
+            { "ProvinceDTO", "استان" },
+            { "TagDTO", "برچسب" },
+            { "UnitDTO", "واحد" },
+            { "UserDTO", "کاربر" },
+            { "VendorDTO", "فروشنده" },
 
+            { "City", "شهر" },
+            { "Color", "رنگ" },
+            { "ProductCategory", "دسته بندی محصول" },
+            { "Province", "استان" },
+            { "Role", "نقش" },
+            { "Tag", "برچسب" },
+            { "Unit", "واحد" },
+            { "User", "کاربر" },
+            { "Vendor", "فروشنده" },
+
+            { "ColorCode", "کد رنگ" },
+            {"Email","ایمیل"},
+            {"FirstName","نام"},
+            {"LastName","نام خانوادگی"},
+            {"Gender","جنسیت"},
+            {"MobilePhone","شماره همراه"},
+            {"NationalCode","کد ملی"},
+            {"UserName","نام کاربری"},
+            {"UserName","رمز"},
+            {"RoleName","نام نفش"},
+            {"PhoneNumber","شماره تلفن"},
+            {"Name", "نام" },
+            {"Unknown", "ناشناخته" },
+            {"UnknownIndex", "شاخص نا‌آشنا"}
         };
 }
