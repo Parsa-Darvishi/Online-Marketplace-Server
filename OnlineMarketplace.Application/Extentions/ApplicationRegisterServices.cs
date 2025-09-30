@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using OnlineMarketplace.Application.Interfaces;
 using OnlineMarketplace.Application.Services;
+using PersonnelCheckInOut.Application.Services;
 
 namespace OnlineMarketplace.Application.Extentions;
 
@@ -10,7 +11,12 @@ public static class ApplicationRegisterServices
         this IServiceCollection services)
     {
         services
+            .AddScoped<ITagService, TagService>()
+            .AddScoped<IJwtService, JwtService>()
             .AddScoped<ICityService, CityService>()
+            .AddScoped<IUserService, UserService>()
+            .AddScoped<IUnitService, UnitService>()
+            .AddScoped<IColorService, ColorService>()
             .AddScoped<IProvinceService, ProvinceService>();
 
         return services;
