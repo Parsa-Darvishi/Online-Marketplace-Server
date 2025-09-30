@@ -29,7 +29,7 @@ public class User : BaseModel
     public bool IsActive { get; set; } = true;
     public bool RequiredChangePassword { get; set; } = true;
     public DateOnly? DateOfBirth { get; set; }
-    public virtual ICollection<Role> UserRoles { get; set; } = default!;
+    public virtual ICollection<Role> UserRoles { get; set; } = [];
     public virtual Vendor? Vendor { get; set; } = default!;
     public int? VendorId { get; set; }
 }

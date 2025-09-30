@@ -16,24 +16,30 @@ public class AutoMapperProfile : Profile
         CreateMap<ProvinceDTO, Province>()
             .ReverseMap();
 
+        CreateMap<TagDTO, Model.Tag>()
+            .ReverseMap();
+
+        CreateMap<ColorDTO, Color>()
+            .ReverseMap();
+
+        CreateMap<UnitDTO, Unit>()
+            .ReverseMap();
+
+        CreateMap<UserDTO, User>()
+            .ReverseMap();
+
         CreateMap<CreateNewProvinceInput, ProvinceDTO>();
         CreateMap<UpdateProvinceInput, ProvinceDTO>();
 
         CreateMap<CreateNewCityInput, CityDTO>();
         CreateMap<UpdateCityInput, CityDTO>();
 
-        CreateMap<ColorDTO, Color>()
-            .ReverseMap();
         CreateMap<CreateNewColorInput, ColorDTO>();
         CreateMap<UpdateColorInput, ColorDTO>();
 
-        CreateMap<UnitDTO, Unit>()
-    .ReverseMap();
         CreateMap<CreateNewUnitInput, UnitDTO>();
         CreateMap<UpdateUnitInput, UnitDTO>();
 
-        CreateMap<TagDTO, Model.Tag>()
-.ReverseMap();
         CreateMap<CreateNewTagInput, TagDTO>();
         CreateMap<UpdateTagInput, TagDTO>();
 
