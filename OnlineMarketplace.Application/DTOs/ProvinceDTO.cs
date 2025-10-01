@@ -1,5 +1,8 @@
-﻿namespace OnlineMarketplace.Application.DTOs;
+﻿using HotChocolate.Types;
 
+namespace OnlineMarketplace.Application.DTOs;
+
+[ObjectType]
 public class ProvinceDTO : BaseDTO
 {
     public string Name { get; set; } = default!;

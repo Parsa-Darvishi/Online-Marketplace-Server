@@ -1,4 +1,5 @@
 ﻿using HotChocolate.Execution.Configuration;
+using HotChocolate.Data;
 
 namespace OnlineMarketplace.Api.Extentions;
 
@@ -13,7 +14,6 @@ public static class GraphQLBuilderServices
             .AddSorting()
             .AddProjections()
             .AddApiTypes()
-
 
 
             .ModifyPagingOptions(opt =>

@@ -12,7 +12,7 @@ public static class DataAccessRegisterServices
         this IServiceCollection services, string connectionString)
     {
         services.AddDbContext<ApplicationDbContext>(options =>
-            options.UseSqlServer(connectionString));
+            options.UseSqlServer(connectionString, o => o.UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)));
 
         services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 

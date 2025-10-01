@@ -1,7 +1,8 @@
-﻿using OnlineMarketplace.Domain.DBModels;
+﻿using HotChocolate.Types;
 
 namespace OnlineMarketplace.Application.DTOs;
 
+[ObjectType]
 public class ProductCategoryDTO : BaseDTO
 {
     public string Name { get; set; } = default!;
@@ -14,6 +15,6 @@ public class ProductCategoryDTO : BaseDTO
 
     public int? ParentId { get; set; }
 
-    public virtual ProductCategoryDTO? Parent { get; set; }
-    public virtual ICollection<ProductCategoryDTO> Children { get; set; } = [];
+    public ProductCategoryDTO? Parent { get; set; } 
+    public ICollection<ProductCategoryDTO> Children { get; set; } = [];
 }

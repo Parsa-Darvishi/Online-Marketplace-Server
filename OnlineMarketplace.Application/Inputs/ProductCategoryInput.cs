@@ -13,7 +13,7 @@ public class CreateNewProductCategoryInput
 }
 
 [InputObjectType]
-public class UpdateProductCategory
+public class UpdateProductCategoryInput
 {
     public int Id { get; set; }
 

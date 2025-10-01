@@ -1,3 +1,4 @@
+using AutoMapper.Extensions.ExpressionMapping;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using OnlineMarketplace.Api.AutoMapperProfiles;
@@ -9,7 +10,10 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddAutoMapper(cfg => { }
+builder.Services.AddAutoMapper(cfg =>
+{
+    cfg.AddExpressionMapping();
+}
     , typeof(AutoMapperProfile).Assembly);
 
 var server = builder.Configuration.GetConnectionString("Server");

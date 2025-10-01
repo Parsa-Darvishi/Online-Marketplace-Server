@@ -1,9 +1,11 @@
-﻿using OnlineMarketplace.Domain.DBModels;
+﻿using HotChocolate.Types;
+using OnlineMarketplace.Domain.DBModels;
 using OnlineMarketplace.Domain.Enums;
 using System.ComponentModel.DataAnnotations;
 
 namespace OnlineMarketplace.Application.DTOs;
 
+[ObjectType]
 public class UserDTO : BaseDTO
 {
     public UserTypeEnum UserType { get; set; }
