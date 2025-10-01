@@ -8,11 +8,7 @@ public static class GraphQLBuilderServices
         this IRequestExecutorBuilder builder)
     {
         builder
-
-            //.InitializeOnStartup()
-
-
-            //.InitializeOnStartup()
+            .InitializeOnStartup()
             .AddFiltering()
             .AddSorting()
             .AddProjections()

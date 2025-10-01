@@ -30,7 +30,7 @@ public class ColorService(
                                         (sqlEx.Number == 2601 || sqlEx.Number == 2627))
         {
             var userMessage = SqlExceptionHelper.ParseUniqueIndexError(sqlEx);
-            throw new UniqueIndexValidationException(entityName: nameof(TagDTO), propertyName: userMessage);
+            throw new UniqueIndexValidationException(entityName: nameof(Color), propertyName: userMessage);
         }
     }
 
@@ -47,7 +47,7 @@ public class ColorService(
         }
         catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx && sqlEx.Number == 547)
         {
-            throw new DeleteConflictException(entityName: nameof(Tag), entityId: id);
+            throw new DeleteConflictException(entityName: nameof(Color), entityId: id);
         }
         return id;
     }
@@ -72,7 +72,7 @@ public class ColorService(
             .FirstOrDefaultAsync(ct);
 
         if (entity is null)
-            throw new NotFoundException(nameof(City), input.Id);
+            throw new NotFoundException(nameof(Color), input.Id);
 
         var dto = mapper.Map<ColorDTO>(input);
         entity = mapper.Map<Color>(dto);
@@ -88,7 +88,7 @@ public class ColorService(
         {
             var userMessage = SqlExceptionHelper.ParseUniqueIndexError(sqlEx);
 
-            throw new UniqueIndexValidationException(entityName: nameof(TagDTO), propertyName: userMessage);
+            throw new UniqueIndexValidationException(entityName: nameof(Color), propertyName: userMessage);
         }
 
         return input.Id;

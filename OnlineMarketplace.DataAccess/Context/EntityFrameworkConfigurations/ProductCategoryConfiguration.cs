@@ -1,0 +1,18 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using OnlineMarketplace.Domain.DBModels;
+
+namespace OnlineMarketplace.DataAccess.Context.EntityFrameworkConfigurations;
+
+public class ProductCategoryConfiguration : IEntityTypeConfiguration<ProductCategory>
+{
+    public void Configure(EntityTypeBuilder<ProductCategory> builder)
+    {
+        builder.HasMany(x => x.Children)
+            .WithOne(x => x.Parent)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasIndex(x => new { x.Name, x.ParentId }).IsUnique();
+        builder.HasIndex(x => new { x.Slug, x.ParentId }).IsUnique();
+    }
+}

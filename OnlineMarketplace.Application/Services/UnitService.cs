@@ -31,7 +31,7 @@ public class UnitService(
                                         (sqlEx.Number == 2601 || sqlEx.Number == 2627))
         {
             var userMessage = SqlExceptionHelper.ParseUniqueIndexError(sqlEx);
-            throw new UniqueIndexValidationException(entityName: nameof(TagDTO), propertyName: userMessage);
+            throw new UniqueIndexValidationException(entityName: nameof(Unit), propertyName: userMessage);
         }
     }
 
@@ -48,7 +48,7 @@ public class UnitService(
         }
         catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx && sqlEx.Number == 547)
         {
-            throw new DeleteConflictException(entityName: nameof(Tag), entityId: id);
+            throw new DeleteConflictException(entityName: nameof(Unit), entityId: id);
         }
 
         return id;
@@ -73,7 +73,7 @@ public class UnitService(
           .FirstOrDefaultAsync(x => x.Id == input.Id, ct);
 
         if (entity == null)
-            throw new NotFoundException(entityName: nameof(Tag), entityId: input.Id);
+            throw new NotFoundException(entityName: nameof(Unit), entityId: input.Id);
 
         var dto = mapper.Map<UnitDTO>(input);
         entity =  mapper.Map<Unit>(dto);
@@ -89,7 +89,7 @@ public class UnitService(
         {
             var userMessage = SqlExceptionHelper.ParseUniqueIndexError(sqlEx);
 
-            throw new UniqueIndexValidationException(entityName: nameof(TagDTO), propertyName: userMessage);
+            throw new UniqueIndexValidationException(entityName: nameof(Unit), propertyName: userMessage);
         }
 
         return input.Id;

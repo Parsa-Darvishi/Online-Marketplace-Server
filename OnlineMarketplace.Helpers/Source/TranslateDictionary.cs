@@ -14,6 +14,7 @@ public static class TranslateDictionary
             { "UnitDTO", "واحد" },
             { "UserDTO", "کاربر" },
             { "VendorDTO", "فروشنده" },
+            { "ProductCategoryDTO", "دسته بندی محصول" },
 
             { "City", "شهر" },
             { "Color", "رنگ" },
@@ -24,6 +25,8 @@ public static class TranslateDictionary
             { "Unit", "واحد" },
             { "User", "کاربر" },
             { "Vendor", "فروشنده" },
+            { "ProductCategory", "دسته بندی محصول" },
+
 
             { "ColorCode", "کد رنگ" },
             {"Email","ایمیل"},
@@ -39,6 +42,7 @@ public static class TranslateDictionary
             {"Name", "نام" },
             {"PrefixNumber", "پیش شماره" },
             {"Unknown", "ناشناخته" },
-            {"UnknownIndex", "شاخص نا‌آشنا"}
+            {"UnknownIndex", "شاخص نا‌آشنا"},
+            { "Slug", "اسلاگ" }
         };
 }
