@@ -9,6 +9,8 @@
   <ItemGroup>
     <PackageReference Include="AutoMapper" Version="15.0.1" />
     <PackageReference Include="HotChocolate" Version="15.1.10" />
+    <PackageReference Include="HotChocolate.Data.AutoMapper" Version="15.1.10" />
+    <PackageReference Include="HotChocolate.Data.EntityFramework" Version="15.1.10" />
   </ItemGroup>
 
   <ItemGroup>

@@ -50,7 +50,7 @@ public class AutoMapperProfile : Profile
         CreateMap<UpdateTagInput, TagDTO>();
 
         CreateMap<CreateNewProductCategoryInput, ProductCategoryDTO>();
-        CreateMap<UpdateProductCategory, ProductCategoryDTO>();
+        CreateMap<UpdateProductCategoryInput, ProductCategoryDTO>();
 
     }
 }

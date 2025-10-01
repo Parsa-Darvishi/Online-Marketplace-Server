@@ -39,7 +39,7 @@ public interface IProductCategoryService
     /// <exception cref="NotFoundException">در صورت پیدا نشدن ورودی با ایدی مورد نظر در دیتابیس</exception>
     /// <exception cref="InvalidNameException">در صورت خالی یا پوچ بودن نام</exception>
     /// <exception cref="UniqueIndexValidationException">در صورت تکراری بودن نام یا اسلاگ در طبقه ی مد نظر داخل دیتابیس</exception>
-    Task<int> UpdateAsync(UpdateProductCategory input, CancellationToken ct);
+    Task<int> UpdateAsync(UpdateProductCategoryInput input, CancellationToken ct);
 
     /// <summary>
     /// طبقه بندی محصول را حذف میکند

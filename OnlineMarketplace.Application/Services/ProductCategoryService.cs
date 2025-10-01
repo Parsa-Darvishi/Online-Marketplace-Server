@@ -105,7 +105,7 @@ public class ProductCategoryService(
     /// <exception cref="NotFoundException">در صورت پیدا نشدن ورودی با ایدی مورد نظر در دیتابیس</exception>
     /// <exception cref="InvalidNameException">در صورت خالی یا پوچ بودن نام</exception>
     /// <exception cref="UniqueIndexValidationException">در صورت تکراری بودن نام یا اسلاگ در طبقه ی مد نظر داخل دیتابیس</exception>
-    public async Task<int> UpdateAsync(UpdateProductCategory input, CancellationToken ct)
+    public async Task<int> UpdateAsync(UpdateProductCategoryInput input, CancellationToken ct)
     {
         if (!await productCategoryRepository.GetAll()
             .Where(x => x.Id == input.Id)

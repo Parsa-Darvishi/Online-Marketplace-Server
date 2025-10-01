@@ -7,19 +7,19 @@ namespace OnlineMarketplace.Api.GraphQL.Queries;
 [QueryType]
 public static class CityQueries
 {
+    [Authorize]
     [UsePaging]
     [UseProjection]
     [UseFiltering]
     [UseSorting]
-    [Authorize]
     public static IQueryable<CityDTO> GetAllCities(
         [Service] ICityService service)
         => service.GetAll();
 
+    [Authorize]
     [UseProjection]
     [UseFiltering]
     [UseSorting]
-    [Authorize]
     public static IQueryable<CityDTO> GetAllCitiesNoPage(
         [Service] ICityService service)
         => service.GetAll();

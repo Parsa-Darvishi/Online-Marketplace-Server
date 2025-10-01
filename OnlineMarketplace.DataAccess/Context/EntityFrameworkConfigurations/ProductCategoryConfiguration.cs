@@ -10,6 +10,7 @@ public class ProductCategoryConfiguration : IEntityTypeConfiguration<ProductCate
     {
         builder.HasMany(x => x.Children)
             .WithOne(x => x.Parent)
+            .HasForeignKey(x => x.ParentId)
             .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasIndex(x => new { x.Name, x.ParentId }).IsUnique();
