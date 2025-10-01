@@ -1,7 +1,8 @@
-﻿using OnlineMarketplace.Domain.DBModels;
+﻿using HotChocolate.Types;
 
 namespace OnlineMarketplace.Application.DTOs;
 
+[ObjectType]
 public class ProductCategoryDTO : BaseDTO
 {
     public string Name { get; set; } = default!;

@@ -16,6 +16,9 @@ public class AutoMapperProfile : Profile
         CreateMap<ProvinceDTO, Province>()
             .ReverseMap();
 
+        CreateMap<VendorDTO, Vendor>()
+            .ReverseMap();
+
         CreateMap<TagDTO, Model.Tag>()
             .ReverseMap();
 
@@ -28,8 +31,6 @@ public class AutoMapperProfile : Profile
         CreateMap<UserDTO, User>()
             .ReverseMap();
 
-        CreateMap<VendorDTO, Vendor>()
-            .ReverseMap();
 
         CreateMap<ProductCategoryDTO, ProductCategory>()
             .ReverseMap();

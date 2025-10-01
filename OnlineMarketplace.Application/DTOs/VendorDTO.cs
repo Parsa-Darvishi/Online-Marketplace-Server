@@ -1,8 +1,10 @@
-﻿using OnlineMarketplace.Domain.DBModels;
+﻿using HotChocolate.Types;
+using OnlineMarketplace.Domain.DBModels;
 using OnlineMarketplace.Domain.Enums;
 
 namespace OnlineMarketplace.Application.DTOs;
 
+[ObjectType]
 public class VendorDTO : BaseDTO
 {
     public string VendorName { get; set; } = default!;

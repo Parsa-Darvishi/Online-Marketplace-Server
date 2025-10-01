@@ -19,6 +19,7 @@ public interface ICityService
     /// برای دریافت تمام شهر ها از سامانه
     /// </summary>
     /// <returns>یک آی کوئریبل دارای دی تی او ها.</returns>
+    [UseProjection]
     IQueryable<CityDTO> GetAll();
 
     /// <summary>
@@ -26,6 +27,7 @@ public interface ICityService
     /// </summary>
     /// <param name="id">ایدی کاربر که داخل دیتابیس ذخیره شده است.</param>
     /// <returns>یک کوئریبل شامل شهر مورد نظر یا پوچ</returns>
+    [UseProjection]
     IQueryable<CityDTO> GetById(int id);
 
     /// <summary>

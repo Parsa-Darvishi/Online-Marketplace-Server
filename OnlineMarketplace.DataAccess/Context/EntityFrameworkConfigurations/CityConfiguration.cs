@@ -12,6 +12,10 @@ public class CityConfiguration : IEntityTypeConfiguration<City>
              .WithOne(x => x.City)
              .OnDelete(DeleteBehavior.Restrict);
 
+        builder.HasOne(x => x.Province)
+            .WithMany(x => x.Cities)
+            .OnDelete(DeleteBehavior.Restrict);
+
         builder.HasIndex(x => x.Name);
     }
 }

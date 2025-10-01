@@ -11,5 +11,9 @@ public class VendorConfiguration : IEntityTypeConfiguration<Vendor>
         builder.HasMany(x => x.Users)
             .WithOne(x => x.Vendor)
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasOne(x => x.City)
+            .WithMany(x => x.Vendors)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }
