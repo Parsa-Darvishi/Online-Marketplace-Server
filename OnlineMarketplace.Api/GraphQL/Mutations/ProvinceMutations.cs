@@ -39,6 +39,7 @@ public static class ProvinceMutations
     PayloadFieldName = "result")]
     [Error<UnknownError>]
     [Error<NotFoundError>]
+    [Error<UniqueFieldValueError>]
     [Authorize]
     public static async Task<FieldResult<ResultIdPayload>> UpdateProvince(
         UpdateProvinceInput input,
@@ -47,7 +48,6 @@ public static class ProvinceMutations
     {
         try
         {
-            await service.UpdateAsync(input, ct);
             await service.UpdateAsync(input, ct);
             return new ResultIdPayload(input.Id);
         }
@@ -70,6 +70,7 @@ public static class ProvinceMutations
         PayloadFieldName = "result")]
     [Error<UnknownError>]
     [Error<NotFoundError>]
+    [Error<RestrictedChangeError>]
     [Authorize]
     public static async Task<FieldResult<ResultIdPayload>> DeleteProvince(
         int id,

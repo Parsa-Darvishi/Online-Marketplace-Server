@@ -79,7 +79,6 @@ public class CityService(
     /// <param name="ct">برای کنسل کردن پردازش</param>
     /// <returns>ایدی شهر مورد نظر</returns>
     /// <exception cref="NotFoundException">در صورت پیدا نشدن شهر</exception>
-    /// <exception cref="UniqueIndexValidationException">در صورت یکتا نبودن مقدار مورد نظر</exception>
     public async Task<int> UpdateAsync(UpdateCityInput input, CancellationToken ct)
     {
         var entity = await cityRepository.GetAll()
@@ -91,31 +90,8 @@ public class CityService(
 
         var dto = mapper.Map<CityDTO>(input);
         entity = mapper.Map<City>(dto);
-        cityRepository.Update(entity);
 
-        try
-        {
-            await cityRepository.SaveChangesAsync(ct);
-        }
-        catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx && sqlEx.Number == 547)
-        {
-            throw new DependedObjectsNotFound(nameof(CityDTO), nameof(ProvinceDTO));
-        }
-        catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx &&
-        (sqlEx.Number == 2601 || sqlEx.Number == 2627))
-        {
-            var message = sqlEx.Message;
-            var match = Regex.Match(message, @"with unique index '(.+?)'");
-
-            var indexName = match.Success ? match.Groups[1].Value : "UnknownIndex";
-
-            if (indexName.Contains("PrefixNumber"))
-                indexName = "PrefixNumber";
-            else
-                indexName = "Unknown";
-
-            throw new UniqueIndexValidationException(nameof(CityDTO), indexName);
-        }
+        await cityRepository.SaveChangesAsync(ct);
 
         return input.Id;
     }
