@@ -81,7 +81,7 @@ public static class ProvinceMutations
             await service.DeleteAsync(id, ct);
             return new ResultIdPayload(id);
         }
-        catch (NotFoundException ex)
+        catch (NotFoundException ex)    
         {
             return new(new NotFoundError(ex.Message));
         }
