@@ -13,7 +13,5 @@ public class CityConfiguration : IEntityTypeConfiguration<City>
              .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasIndex(x => x.Name);
-
-        builder.HasIndex(x => x.PrefixNumber).IsUnique();
     }
 }

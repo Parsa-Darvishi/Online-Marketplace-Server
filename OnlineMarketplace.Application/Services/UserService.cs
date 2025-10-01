@@ -46,7 +46,6 @@ public class UserService(
         var token = jwtService.GenerateToken(user);
 
         return new LoginResponse { Id = user.Id, Success = true, Token = token };
-
     }
 
 }

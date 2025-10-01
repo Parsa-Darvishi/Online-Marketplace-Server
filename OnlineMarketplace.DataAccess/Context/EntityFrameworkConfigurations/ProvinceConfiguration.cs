@@ -13,5 +13,6 @@ public class ProvinceConfiguration : IEntityTypeConfiguration<Province>
             .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasIndex(x => x.Name).IsUnique();
+        builder.HasIndex(x => x.PrefixNumber).IsUnique();
     }
 }
