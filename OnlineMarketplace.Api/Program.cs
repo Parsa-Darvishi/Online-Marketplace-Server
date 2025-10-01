@@ -4,6 +4,7 @@ using OnlineMarketplace.Api.AutoMapperProfiles;
 using OnlineMarketplace.Api.Extentions;
 using OnlineMarketplace.Application.Extentions;
 using OnlineMarketplace.DataAccess.Extentions;
+using OnlineMarketplace.Helpers.Errors;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -55,6 +56,7 @@ builder.Services
     .AddGraphQLServer()
     .AddAuthorization()
     .RegisterGraphQlConventionns()
+    .AddErrorFilter<GraphQLErrorFilter>()
     .AddHttpRequestInterceptor<HttpRequestInterceptor>();
 
 var app = builder.Build();
