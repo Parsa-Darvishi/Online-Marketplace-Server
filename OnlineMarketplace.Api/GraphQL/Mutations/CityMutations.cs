@@ -55,6 +55,10 @@ public static class CityMutations
         {
             return new(new NotFoundError(ex.Message));
         }
+        catch (NotFoundException ex)
+        {
+            return new(new NotFoundError(ex.Message));
+        }
         catch (Exception ex)
         {
             return new(new UnknownError(ex.Message));

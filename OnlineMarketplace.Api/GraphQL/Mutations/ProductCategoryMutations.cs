@@ -65,6 +65,7 @@ public static class ProductCategoryMutations
     [UseMutationConvention(PayloadFieldName = "result")]
     [Error<UnknownError>]
     [Error<NotFoundError>]
+    [Error<RestrictedChangeError>]
     [Authorize]
     public static async Task<FieldResult<ResultIdPayload>> DeleteProductCategory(
         int id,

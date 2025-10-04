@@ -25,10 +25,8 @@ public static class TranslateDictionary
             { "Unit", "واحد" },
             { "User", "کاربر" },
             { "Vendor", "فروشنده" },
-            { "ProductCategory", "دسته بندی محصول" },
 
-
-            { "ColorCode", "کد رنگ" },
+            {"ColorCode", "کد رنگ" },
             {"Email","ایمیل"},
             {"FirstName","نام"},
             {"LastName","نام خانوادگی"},

@@ -1,3 +1,3 @@
 ﻿namespace OnlineMarketplace.Api.GraphQL.Commons;
 
-public record ResultIdPayload([property: ID]int Id);
+public record ResultIdPayload(int Id);
