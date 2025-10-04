@@ -24,6 +24,15 @@ public static class ProductCategoryQueries
         [Service] IProductCategoryService service)
         => service.GetAll();
 
+    [UseProjection]
+    [UseFiltering]
+    [UseSorting]
+    [Authorize]
+    public static async Task<List<ProductCategoryTreeDTO>> GetAllProductCategoryTree(
+        [Service] IProductCategoryService service,
+        CancellationToken ct)
+        => await service.GetAllTreeAsync(ct);
+
     [UseFirstOrDefault]
     [UseProjection]
     [UseFiltering]

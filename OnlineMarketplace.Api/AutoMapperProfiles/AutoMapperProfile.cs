@@ -32,7 +32,18 @@ public class AutoMapperProfile : Profile
             .ReverseMap();
 
 
-        CreateMap<ProductCategoryDTO, ProductCategory>()
+        CreateMap<ProductCategory, ProductCategoryDTO>()
+            .ForMember(d => d.Parent, opt => opt.MapFrom(s => s.Parent))
+            .ReverseMap();
+
+        CreateMap<ProductCategory, ProductCategoryTreeDTO>()
+            .IncludeBase<ProductCategory, ProductCategoryDTO>()
+            .ForMember(d => d.Children, opt => opt.MapFrom(s => s.Children))
+            .ReverseMap();
+
+
+        CreateMap<ProductCategory, ProductCategoryTreeDTO>()
+            .IncludeBase<ProductCategory, ProductCategoryDTO>()
             .ReverseMap();
 
         CreateMap<CreateNewProvinceInput, ProvinceDTO>();

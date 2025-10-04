@@ -32,6 +32,8 @@ public interface IProductCategoryService
     /// <returns>An IQueryable containing the ProductCategoryDTO object representing the product category, or null if not found.</returns>
     IQueryable<ProductCategoryDTO> GetById(int id);
 
+    Task<List<ProductCategoryTreeDTO>> GetAllTreeAsync(CancellationToken ct);
+
     /// <summary>
     /// Updates the properties of an existing product category in the system.
     /// </summary>

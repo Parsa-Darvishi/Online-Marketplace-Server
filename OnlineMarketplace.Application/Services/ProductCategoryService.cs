@@ -10,6 +10,8 @@ using OnlineMarketplace.Domain.DBModels;
 using OnlineMarketplace.Helpers.Errors;
 using OnlineMarketplace.Helpers.Source;
 using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace OnlineMarketplace.Application.Services;
 
@@ -87,8 +89,27 @@ public class ProductCategoryService(
     /// Retrieves all product categories from the system.
     /// </summary>
     /// <returns>An IQueryable containing ProductCategoryDTO objects representing all product categories.</returns>
-    public IQueryable<ProductCategoryDTO> GetAll()
-        => productCategoryRepository.GetAll<ProductCategoryDTO>();
+    public IQueryable<ProductCategoryDTO> GetAll() =>
+         productCategoryRepository.GetAll()
+         .Include(x => x.Parent)
+         .ProjectTo<ProductCategoryDTO>(mapper.ConfigurationProvider);
+
+
+    public async Task<List<ProductCategoryTreeDTO>> GetAllTreeAsync(CancellationToken ct)
+    {
+        var items = await productCategoryRepository.GetAll()
+                        //.Select(c => new  { c.Id, c.Name, c.ParentId, c.Level, c.Slug })
+                        .OrderBy(c => c.Level).ThenBy(c => c.Name)
+                        .ToListAsync(ct);
+
+        var dict = items.ToDictionary(i => i.Id, mapper.Map<ProductCategoryTreeDTO>);
+
+        foreach (var it in dict.Values)
+            if (it.ParentId != null && dict.TryGetValue(it.ParentId.Value, out var p))
+                p.Children.Add(it);
+
+        return [.. dict.Values.Where(x => x.ParentId == null).OrderBy(x => x.Name)];
+    }
 
     /// <summary>
     /// Retrieves a product category from the system by its ID.
@@ -98,6 +119,7 @@ public class ProductCategoryService(
     public IQueryable<ProductCategoryDTO> GetById(int id)
         => productCategoryRepository.GetAll()
         .Where(x => x.Id == id)
+        .Include(x => x.Parent)
         .ProjectTo<ProductCategoryDTO>(mapper.ConfigurationProvider);
 
     /// <summary>
