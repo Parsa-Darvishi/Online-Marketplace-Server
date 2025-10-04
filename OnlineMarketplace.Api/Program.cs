@@ -1,11 +1,11 @@
 using AutoMapper.Extensions.ExpressionMapping;
+using HotChocolate.AspNetCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using OnlineMarketplace.Api.AutoMapperProfiles;
 using OnlineMarketplace.Api.Extentions;
 using OnlineMarketplace.Application.Extentions;
 using OnlineMarketplace.DataAccess.Extentions;
-using OnlineMarketplace.Helpers.Errors;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -60,8 +60,11 @@ builder.Services
     .AddGraphQLServer()
     .AddAuthorization()
     .RegisterGraphQlConventionns()
-    .AddErrorFilter<GraphQLErrorFilter>()
-    .AddHttpRequestInterceptor<HttpRequestInterceptor>();
+    .AddHttpRequestInterceptor<HttpRequestInterceptor>()
+#if !DEBUG
+    .DisableIntrospection(builder.Environment.IsProduction())
+#endif
+    ;
 
 var app = builder.Build();
 
@@ -70,6 +73,10 @@ app.UseCors("AllowFrontend");
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapGraphQL();
+app.MapGraphQL()
+#if !DEBUG
+    .WithOptions(new GraphQLServerOptions { Tool = { Enable = builder.Environment.IsDevelopment() } })
+#endif
+    ;
 
-app.Run(/*"http://0.0.0.0:5000"*/);
+app.Run();
