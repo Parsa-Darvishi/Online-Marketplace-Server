@@ -18,14 +18,16 @@ public class ProductCategoryService(
     IMapper mapper) : IProductCategoryService
 {
     /// <summary>
-    /// برای اضافه کردن دسته بندی محصول به دیتابیس
+    /// Adds a new product category to the system.
     /// </summary>
-    /// <param name="input">ورودی از لایه های بالاتر</param>
-    /// <param name="ct">برای متوقف کردن پروسه</param>
-    /// <returns></returns>
-    /// <exception cref="InvalidNameException">زمانی که نام دریافت شده از ورودی، خالی یا پوچ باشد</exception>
-    /// <exception cref="DependedObjectsNotFound">زمانی که طبقه ی پدر را از ورودی دریافت کند اما آنرا داخل دیتابیس پیدا نکند</exception>
-    /// <exception cref="UniqueIndexValidationException">زمانی که اسلاگ یا نام وارد شده در دسته بندی خودش، تکراری باشد.</exception>
+    /// <param name="input">The input data for creating a new product category, received from the GraphQL layer.</param>
+    /// <param name="ct">A cancellation token to cancel the operation.</param>
+    /// <returns>A task representing the asynchronous operation.</returns>
+    /// <exception cref="InvalidNameException">Thrown when the provided category name is null or consists only of whitespace.</exception>
+    /// <exception cref="DependedObjectsNotFound">Thrown when the associated parent category is not found in the database.</exception>
+    /// <exception cref="UniqueIndexValidationException">
+    /// Thrown when a unique constraint violation occurs, such as attempting to add a category with a duplicate name or slug.
+    /// </exception>
     public async Task AddAsync(CreateNewProductCategoryInput input, CancellationToken ct)
     {
         if (string.IsNullOrWhiteSpace(input.Name))
@@ -82,31 +84,33 @@ public class ProductCategoryService(
     }
 
     /// <summary>
-    /// تمام دسته بندی محصولات را برمیگرداند.
+    /// Retrieves all product categories from the system.
     /// </summary>
-    /// <returns>تمام دسته بندی محصولات</returns>
+    /// <returns>An IQueryable containing ProductCategoryDTO objects representing all product categories.</returns>
     public IQueryable<ProductCategoryDTO> GetAll()
         => productCategoryRepository.GetAll<ProductCategoryDTO>();
 
     /// <summary>
-    /// بر اساس ایدی طبقه بندی را برمیگرداند
+    /// Retrieves a product category from the system by its ID.
     /// </summary>
-    /// <param name="id">ایدی طبقه بندی</param>
-    /// <returns>یک کوئریبل که یا خالی یا دارای مقدار مد نظر است.</returns>
+    /// <param name="id">The ID of the product category stored in the database.</param>
+    /// <returns>An IQueryable containing the ProductCategoryDTO object representing the product category, or null if not found.</returns>
     public IQueryable<ProductCategoryDTO> GetById(int id)
         => productCategoryRepository.GetAll()
         .Where(x => x.Id == id)
         .ProjectTo<ProductCategoryDTO>(mapper.ConfigurationProvider);
 
     /// <summary>
-    /// دسته بندی وارد شده را ویرایش میکند.
+    /// Updates the properties of an existing product category in the system.
     /// </summary>
-    /// <param name="input">ورودی از طرف لایه ی بالاتر</param>
-    /// <param name="ct">برای متوقف کردن پروسه</param>
-    /// <returns>ایدی طبقه بندی ویرایش شده</returns>
-    /// <exception cref="NotFoundException">در صورت پیدا نشدن ورودی با ایدی مورد نظر در دیتابیس</exception>
-    /// <exception cref="InvalidNameException">در صورت خالی یا پوچ بودن نام</exception>
-    /// <exception cref="UniqueIndexValidationException">در صورت تکراری بودن نام یا اسلاگ در طبقه ی مد نظر داخل دیتابیس</exception>
+    /// <param name="input">The input data for updating the product category, received from the GraphQL layer.</param>
+    /// <param name="ct">A cancellation token to cancel the operation.</param>
+    /// <returns>A task representing the asynchronous operation, returning the ID of the updated product category.</returns>
+    /// <exception cref="NotFoundException">Thrown when the product category with the specified ID is not found.</exception>
+    /// <exception cref="InvalidNameException">Thrown when the provided category name is null or consists only of whitespace.</exception>
+    /// <exception cref="UniqueIndexValidationException">
+    /// Thrown when a unique constraint violation occurs, such as attempting to update a category with a duplicate name or slug.
+    /// </exception>
     public async Task<int> UpdateAsync(UpdateProductCategoryInput input, CancellationToken ct)
     {
         if (!await productCategoryRepository.GetAll()
@@ -163,13 +167,15 @@ public class ProductCategoryService(
     }
 
     /// <summary>
-    /// طبقه بندی محصول را حذف میکند
+    /// Deletes a product category from the system by its ID.
     /// </summary>
-    /// <param name="id">ایدی طبقه ی محصول</param>
-    /// <param name="ct">برای متوقف کردن پروسه</param>
-    /// <returns>ایدی طبقه بندی حذف شده</returns>
-    /// <exception cref="NotFoundException">در صورت پدا نشدن طبقه بندی مورد نظر</exception>
-    /// <exception cref="RestrictedDeleteException">در صورت وجود طبقه بندی های دیگر داخل طبقه ی مورد نظر.</exception>
+    /// <param name="id">The ID of the product category stored in the database.</param>
+    /// <param name="ct">A cancellation token to cancel the operation.</param>
+    /// <returns>A task representing the asynchronous operation, returning the ID of the deleted product category.</returns>
+    /// <exception cref="NotFoundException">Thrown when the product category with the specified ID is not found.</exception>
+    /// <exception cref="RestrictedDeleteException">
+    /// Thrown when the product category cannot be deleted due to existing dependencies, such as associated subcategories or products.
+    /// </exception>
     public async Task<int> DeleteAsync(int id, CancellationToken ct)
     {
         var productCategory = await productCategoryRepository.GetAll()

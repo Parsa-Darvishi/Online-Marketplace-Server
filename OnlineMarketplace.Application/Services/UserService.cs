@@ -11,8 +11,7 @@ namespace OnlineMarketplace.Application.Services;
 
 public class UserService(
     IJwtService jwtService,
-    IGenericRepository<User> userRepo,
-    IMapper mapper) : IUserService
+    IGenericRepository<User> userRepo) : IUserService
 {
 
     public async Task<LoginResponse> LoginByUserNameAsync(LoginByUserNameInput request, CancellationToken ct)

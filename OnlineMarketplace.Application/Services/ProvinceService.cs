@@ -20,12 +20,14 @@ public class ProvinceService(
 
 
     /// <summary>
-    /// استان مورد نظر را ایجاد می‌نماید
+    /// Adds a new province to the system.
     /// </summary>
-    /// <param name="input">داده ای که لازم هست از لایه های بالاتر دریافت کند</param>
-    /// <param name="ct">برای کنسل کردن پروسه</param>
-    /// <returns></returns>
-    /// <exception cref="UniqueIndexValidationException">در صورت وجود اسمی تکراری از استان داخل دیتابیس</exception>
+    /// <param name="input">The input data for creating a new province, received from the GraphQL layer.</param>
+    /// <param name="ct">A cancellation token to cancel the operation.</param>
+    /// <returns>A task representing the asynchronous operation.</returns>
+    /// <exception cref="UniqueIndexValidationException">
+    /// Thrown when a unique constraint violation occurs, such as attempting to add a province with a duplicate name.
+    /// </exception>
     public async Task AddAsync(CreateNewProvinceInput input, CancellationToken ct)
     {
         var dto = mapper.Map<ProvinceDTO>(input);
@@ -56,30 +58,32 @@ public class ProvinceService(
     }
 
     /// <summary>
-    /// تمام استان هارا برمیگرداند.
+    /// Retrieves all provinces from the system.
     /// </summary>
-    /// <returns>از جنس ای کوئریبل به دلیل پرفورمنس بهتر</returns>
+    /// <returns>An IQueryable containing ProvinceDTO objects representing all provinces.</returns>
     public IQueryable<ProvinceDTO> GetAll()
         => provinceRepository.GetAll<ProvinceDTO>();
 
     /// <summary>
-    /// استان مربوط به ایدی مد نظر را برمیگرداند
+    /// Retrieves a province from the system by its ID.
     /// </summary>
-    /// <param name="id">ایدی استان مد نظر</param>
-    /// <returns>یک کوئریبل که یا شامل یک استان است یا خالی.</returns>
+    /// <param name="id">The ID of the province stored in the database.</param>
+    /// <returns>An IQueryable containing the ProvinceDTO object representing the province, or null if not found.</returns>
     public IQueryable<ProvinceDTO> GetById(int id)
         => provinceRepository.GetAll()
         .Where(x => x.Id == id)
         .ProjectTo<ProvinceDTO>(mapper.ConfigurationProvider);
 
     /// <summary>
-    /// استان مد نظر را تغییر میدهد.
+    /// Updates the properties of an existing province in the system.
     /// </summary>
-    /// <param name="input">ورودی دریافتی از لایه های بالاتر</param>
-    /// <param name="ct">برای کنسل کردن پروسه</param>
-    /// <returns>ایدی استان تغییر یافته</returns>
-    /// <exception cref="NotFoundException">در صورت پیدا نشدن استان با ایدی مد نظر</exception>
-    /// <exception cref="UniqueIndexValidationException">در صورت تداخل نام جدید با نام هایی که داخل دیتابیس وجود دارد.</exception>
+    /// <param name="input">The input data for updating the province, received from the GraphQL layer.</param>
+    /// <param name="ct">A cancellation token to cancel the operation.</param>
+    /// <returns>A task representing the asynchronous operation, returning the ID of the updated province.</returns>
+    /// <exception cref="NotFoundException">Thrown when the province with the specified ID is not found.</exception>
+    /// <exception cref="UniqueIndexValidationException">
+    /// Thrown when a unique constraint violation occurs, such as attempting to update a province with a duplicate name or prefix number.
+    /// </exception>
     public async Task<int> UpdateAsync(UpdateProvinceInput input, CancellationToken ct)
     {
         var entity = await provinceRepository.GetAll()
@@ -119,13 +123,15 @@ public class ProvinceService(
     }
 
     /// <summary>
-    /// استان مد نظر را پاک میکند
+    /// Deletes a province from the system by its ID.
     /// </summary>
-    /// <param name="id">ایدی استان مورد نظر</param>
-    /// <param name="ct">برای کنسل کردن پروسه</param>
-    /// <returns>ایدی استان پاک شده</returns>
-    /// <exception cref="NotFoundException">در صورت عدم وجود استان داخل دیتابیس</exception>
-    /// <exception cref="RestrictedDeleteException">در صورت وجود شهر زیرمجموعه</exception>
+    /// <param name="id">The ID of the province stored in the database.</param>
+    /// <param name="ct">A cancellation token to cancel the operation.</param>
+    /// <returns>A task representing the asynchronous operation, returning the ID of the deleted province.</returns>
+    /// <exception cref="NotFoundException">Thrown when the province with the specified ID is not found.</exception>
+    /// <exception cref="RestrictedDeleteException">
+    /// Thrown when the province cannot be deleted due to existing dependencies, such as associated cities.
+    /// </exception>
     public async Task<int> DeleteAsync(int id, CancellationToken ct)
     {
         var province = await provinceRepository.GetAll()
