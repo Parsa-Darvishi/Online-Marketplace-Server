@@ -36,13 +36,15 @@ public class ProductCategoryService(
         dto.Name = input.Name.Trim();
         dto.Slug = SlugHelper.GenerateSlug(name: input.Name);
 
-        if (dto.ParentId.HasValue)
+        if (input.ParentId.HasValue)
         {
             var level = await productCategoryRepository.GetAll()
                 .Where(x => x.Id == dto.ParentId)
                 .Select(x => x.Level)
                 .FirstOrDefaultAsync(ct);
-            dto.Level = level++;
+
+            Console.WriteLine($"level is {level}");
+            dto.Level = ++level;
         }
         else
         {
@@ -119,20 +121,20 @@ public class ProductCategoryService(
         var dto = mapper.Map<ProductCategoryDTO>(input);
         dto.Slug = SlugHelper.GenerateSlug(dto.Name);
 
-        if (dto.ParentId.HasValue)
+        if (input.ParentId.HasValue)
         {
             var level = await productCategoryRepository.GetAll()
                 .Where(x => x.Id == dto.ParentId)
                 .Select(x => x.Level)
                 .FirstOrDefaultAsync(ct);
 
-            dto.Level = level++;
+            dto.Level = ++level;
         }
         else
         {
             dto.Level = 0;
         }
-
+        Console.WriteLine(dto.Level);
         var entity = mapper.Map<ProductCategory>(dto);
         productCategoryRepository.Update(entity);
 

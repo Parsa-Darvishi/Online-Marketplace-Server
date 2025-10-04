@@ -92,6 +92,7 @@ public class CityService(
         var dto = mapper.Map<CityDTO>(input);
         entity = mapper.Map<City>(dto);
 
+        cityRepository.Update(entity);
         await cityRepository.SaveChangesAsync(ct);
 
         return input.Id;
