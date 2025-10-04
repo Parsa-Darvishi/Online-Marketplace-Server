@@ -19,5 +19,5 @@ public class VendorDTO : BaseDTO
     public string? EconomicCode { get; set; }
     public string? RegistrationNumber { get; set; }
     public string? PostalCode { get; set; }
-    public virtual ICollection<User> Users { get; set; } = [];
+    public virtual ICollection<UserDTO> Users { get; set; } = [];
 }
