@@ -5,5 +5,5 @@ public class InvalidStringTypeException(
 {
     public readonly string TypeName = typeName;
 
-    public override string Message => $"{TypeName} وارد شده معتبر نمیباشد.";
+    public override string Message => $"'{TypeName}' وارد شده معتبر نمیباشد.";
 }

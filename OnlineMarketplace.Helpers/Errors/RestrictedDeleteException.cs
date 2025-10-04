@@ -18,7 +18,7 @@ public class RestrictedDeleteException : Exception
         {
             var fieldName = TranslateDictionary.EntityNameTranslations.GetValueOrDefault(FieldName);
             var entityName = TranslateDictionary.EntityNameTranslations.GetValueOrDefault(_entityName);
-            return $"برای حذف {entityName} ابتدا باید {fieldName} را حذف نمایید.";
+            return $"برای حذف '{entityName}' ابتدا باید '{fieldName}' را حذف نمایید.";
         }
     }
 }

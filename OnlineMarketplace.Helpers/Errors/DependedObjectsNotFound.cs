@@ -19,7 +19,7 @@ public class DependedObjectsNotFound(
             var dependedEntity = TranslateDictionary.EntityNameTranslations
                 .GetValueOrDefault(DependedEntityName, DependedEntityName);
 
-            return $"{entity} به دلیل وابستگی به {dependedEntity} پیدا نشد.";
+            return $"'{entity}' به دلیل وابستگی به '{dependedEntity}' پیدا نشد.";
         }
     }
 }

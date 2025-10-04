@@ -46,8 +46,8 @@ public class TagService : ITagService
         catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx &&
                                         (sqlEx.Number == 2601 || sqlEx.Number == 2627))
         {
-            var userMessage = SqlExceptionHelper.ParseUniqueIndexError(sqlEx);
-            throw new UniqueIndexValidationException(entityName: nameof(TagDTO), propertyName: userMessage);
+            var userFriendlyMessage = SqlExceptionHelper.ParseUniqueIndexError(sqlEx);
+            throw new UniqueIndexValidationException(entityName: nameof(TagDTO), propertyName: userFriendlyMessage);
         }
     }
 

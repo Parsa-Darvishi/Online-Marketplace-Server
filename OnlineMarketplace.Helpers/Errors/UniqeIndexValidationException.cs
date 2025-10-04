@@ -21,7 +21,7 @@ public class UniqueIndexValidationException(
                 .EntityNameTranslations
                 .GetValueOrDefault(PropertyName, PropertyName); 
 
-            return $"برای {entity} مقدار {property} باید یکتا باشد. ";
+            return $"برای '{entity}' مقدار {property} باید یکتا باشد. ";
         }
 
     }

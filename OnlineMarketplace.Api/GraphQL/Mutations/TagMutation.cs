@@ -23,7 +23,7 @@ public static class TagMutation
     {
         try
         {
-            await service.AddAsync(input, ct);
+          await service.AddAsync(input, ct);
             return new ResultIdPayload(0);
         }
         catch (DependedObjectsNotFound ex)

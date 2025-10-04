@@ -36,6 +36,6 @@ public static class SqlExceptionHelper
         else
             fieldName = "ستون ناشناخته";
 
-        return $"رکوردی با همین {fieldName} قبلاً ثبت شده است.";
+        return $"رکوردی با همین '{fieldName}' قبلا در دیتابیس ثبت شده،";
     }
 }
