@@ -10,5 +10,4 @@ public record InvalidNameError(string Message) { }
 public record RestrictedChangeError(string Message);
 
 public record UniqueFieldValueError(string Message);
-
 public record NotExistRecordError(string Message);

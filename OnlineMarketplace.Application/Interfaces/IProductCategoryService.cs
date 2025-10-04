@@ -26,12 +26,29 @@ public interface IProductCategoryService
     IQueryable<ProductCategoryDTO> GetAll();
 
     /// <summary>
+    /// Retrieves all product categories from the system as a flat list.
+    /// </summary>
+    /// <returns>
+    /// A task representing the asynchronous operation, returning a list of <see cref="ProductCategoryDTO"/> objects.
+    /// Each object represents a single product category without hierarchical children.
+    /// </returns>
+    Task<List<ProductCategoryDTO>> GetAllAsync();
+
+    /// <summary>
     /// Retrieves a product category from the system by its ID.
     /// </summary>
     /// <param name="id">The ID of the product category stored in the database.</param>
     /// <returns>An IQueryable containing the ProductCategoryDTO object representing the product category, or null if not found.</returns>
     IQueryable<ProductCategoryDTO> GetById(int id);
 
+    /// <summary>
+    /// Retrieves all product categories from the system and organizes them into a hierarchical tree structure.
+    /// </summary>
+    /// <param name="ct">A cancellation token to cancel the operation.</param>
+    /// <returns>
+    /// A task representing the asynchronous operation, returning a list of root <see cref="ProductCategoryTreeDTO"/> objects.
+    /// Each object contains its children categories recursively.
+    /// </returns>
     Task<List<ProductCategoryTreeDTO>> GetAllTreeAsync(CancellationToken ct);
 
     /// <summary>

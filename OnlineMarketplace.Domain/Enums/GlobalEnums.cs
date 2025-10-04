@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace OnlineMarketplace.Domain.Enums;
+﻿namespace OnlineMarketplace.Domain.Enums;
 
 public enum UserTypeEnum : byte
 {

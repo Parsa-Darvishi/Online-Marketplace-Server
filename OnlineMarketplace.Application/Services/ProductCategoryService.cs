@@ -10,8 +10,6 @@ using OnlineMarketplace.Domain.DBModels;
 using OnlineMarketplace.Helpers.Errors;
 using OnlineMarketplace.Helpers.Source;
 using System.Text.RegularExpressions;
-using System.Threading;
-using System.Threading.Tasks;
 
 namespace OnlineMarketplace.Application.Services;
 
@@ -19,6 +17,7 @@ public class ProductCategoryService(
     IGenericRepository<ProductCategory> productCategoryRepository,
     IMapper mapper) : IProductCategoryService
 {
+
     /// <summary>
     /// Adds a new product category to the system.
     /// </summary>
@@ -89,26 +88,59 @@ public class ProductCategoryService(
     /// Retrieves all product categories from the system.
     /// </summary>
     /// <returns>An IQueryable containing ProductCategoryDTO objects representing all product categories.</returns>
-    public IQueryable<ProductCategoryDTO> GetAll() =>
-         productCategoryRepository.GetAll()
-         .Include(x => x.Parent)
-         .ProjectTo<ProductCategoryDTO>(mapper.ConfigurationProvider);
+    public IQueryable<ProductCategoryDTO> GetAll()
+    {
+        return productCategoryRepository.GetAll()
+                .AsNoTracking()
+                .ProjectTo<ProductCategoryDTO>(mapper.ConfigurationProvider);
+    }
 
-
+    /// <summary>
+    /// Retrieves all product categories from the system.
+    /// </summary>
+    /// <returns>An IQueryable containing ProductCategoryDTO objects representing all product categories.</returns>
     public async Task<List<ProductCategoryTreeDTO>> GetAllTreeAsync(CancellationToken ct)
     {
-        var items = await productCategoryRepository.GetAll()
-                        //.Select(c => new  { c.Id, c.Name, c.ParentId, c.Level, c.Slug })
-                        .OrderBy(c => c.Level).ThenBy(c => c.Name)
-                        .ToListAsync(ct);
+        var entities = await productCategoryRepository.GetAll()
+            .AsNoTracking()
+            .OrderBy(c => c.Level)
+            .ThenBy(c => c.Name)
+            .ToListAsync(ct);
 
-        var dict = items.ToDictionary(i => i.Id, mapper.Map<ProductCategoryTreeDTO>);
+        var flatDtos = mapper.Map<List<ProductCategoryTreeDTO>>(entities);
 
-        foreach (var it in dict.Values)
-            if (it.ParentId != null && dict.TryGetValue(it.ParentId.Value, out var p))
-                p.Children.Add(it);
+        var dict = flatDtos.ToDictionary(d => d.Id);
 
-        return [.. dict.Values.Where(x => x.ParentId == null).OrderBy(x => x.Name)];
+        foreach (var node in flatDtos)
+        {
+            if (node.ParentId.HasValue && dict.TryGetValue(node.ParentId.Value, out var parent))
+            {
+                parent.Children.Add(node);
+            }
+        }
+
+        var roots = dict.Values
+            .Where(x => x.ParentId == null)
+            .OrderBy(x => x.Name)
+            .ToList();
+
+        return roots;
+    }
+
+    /// <summary>
+    /// Retrieves all product categories from the system as a flat list.
+    /// </summary>
+    /// <returns>
+    /// A task representing the asynchronous operation, returning a list of <see cref="ProductCategoryDTO"/> objects.
+    /// Each object represents a single product category without hierarchical children.
+    /// </returns>
+    public async Task<List<ProductCategoryDTO>> GetAllAsync()
+    {
+        return await productCategoryRepository
+            .GetAll()
+            .AsNoTracking()
+            .ProjectTo<ProductCategoryDTO>(mapper.ConfigurationProvider)
+            .ToListAsync();
     }
 
     /// <summary>
