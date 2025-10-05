@@ -18,6 +18,9 @@ namespace OnlineMarketplace.DataAccess.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasAnnotation("ProductVersion", "9.0.9")
+                .HasAnnotation("Proxies:ChangeTracking", false)
+                .HasAnnotation("Proxies:CheckEquality", false)
+                .HasAnnotation("Proxies:LazyLoading", true)
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -49,7 +52,7 @@ namespace OnlineMarketplace.DataAccess.Migrations
 
                     b.HasIndex("ProvinceId");
 
-                    b.ToTable("Cities", (string)null);
+                    b.ToTable("Cities");
                 });
 
             modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.Color", b =>
@@ -82,7 +85,7 @@ namespace OnlineMarketplace.DataAccess.Migrations
                     b.HasIndex("ColorName")
                         .IsUnique();
 
-                    b.ToTable("Colors", (string)null);
+                    b.ToTable("Colors");
                 });
 
             modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.ProductCategory", b =>
@@ -128,7 +131,7 @@ namespace OnlineMarketplace.DataAccess.Migrations
                         .IsUnique()
                         .HasFilter("[ParentId] IS NOT NULL");
 
-                    b.ToTable("ProductCategories", (string)null);
+                    b.ToTable("ProductCategories");
                 });
 
             modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.Province", b =>
@@ -161,7 +164,7 @@ namespace OnlineMarketplace.DataAccess.Migrations
                     b.HasIndex("PrefixNumber")
                         .IsUnique();
 
-                    b.ToTable("Provinces", (string)null);
+                    b.ToTable("Provinces");
                 });
 
             modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.Role", b =>
@@ -190,7 +193,7 @@ namespace OnlineMarketplace.DataAccess.Migrations
                     b.HasIndex("RoleName")
                         .IsUnique();
 
-                    b.ToTable("Roles", (string)null);
+                    b.ToTable("Roles");
                 });
 
             modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.Tag", b =>
@@ -220,7 +223,7 @@ namespace OnlineMarketplace.DataAccess.Migrations
                     b.HasIndex("Name")
                         .IsUnique();
 
-                    b.ToTable("Tags", (string)null);
+                    b.ToTable("Tags");
                 });
 
             modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.Unit", b =>
@@ -245,7 +248,7 @@ namespace OnlineMarketplace.DataAccess.Migrations
 
                     b.HasIndex("UnitName");
 
-                    b.ToTable("Units", (string)null);
+                    b.ToTable("Units");
                 });
 
             modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.User", b =>
@@ -323,7 +326,7 @@ namespace OnlineMarketplace.DataAccess.Migrations
 
                     b.HasIndex("VendorId");
 
-                    b.ToTable("Users", (string)null);
+                    b.ToTable("Users");
 
                     b.HasData(
                         new
@@ -395,7 +398,7 @@ namespace OnlineMarketplace.DataAccess.Migrations
 
                     b.HasIndex("CityId");
 
-                    b.ToTable("Vendors", (string)null);
+                    b.ToTable("Vendors");
                 });
 
             modelBuilder.Entity("RoleUser", b =>
@@ -410,7 +413,7 @@ namespace OnlineMarketplace.DataAccess.Migrations
 
                     b.HasIndex("UsersInRolesId");
 
-                    b.ToTable("RoleUser", (string)null);
+                    b.ToTable("RoleUser");
                 });
 
             modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.City", b =>

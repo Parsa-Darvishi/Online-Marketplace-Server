@@ -48,7 +48,7 @@ public interface IProductCategoryService
     /// A task representing the asynchronous operation, returning a list of root <see cref="ProductCategoryTreeDTO"/> objects.
     /// Each object contains its children categories recursively.
     /// </returns>
-    IQueryable<ProductCategoryTreeDTO> GetAllTree();
+    Task<List<ProductCategoryTreeDTO>> GetAllTreeAsync(CancellationToken ct);
 
     /// <summary>
     /// Updates the properties of an existing product category in the system.

@@ -10,6 +10,7 @@ using OnlineMarketplace.Domain.DBModels;
 using OnlineMarketplace.Helpers.Errors;
 using OnlineMarketplace.Helpers.Source;
 using System.Text.RegularExpressions;
+using System.Threading;
 
 namespace OnlineMarketplace.Application.Services;
 
@@ -17,6 +18,25 @@ public class ProductCategoryService(
     IGenericRepository<ProductCategory> productCategoryRepository,
     IMapper mapper) : IProductCategoryService
 {
+
+    private async Task EnsureNoCycleAsync(int categoryId, int? newParentId, CancellationToken cancellationToken)
+    {
+        if (newParentId == null) return;
+        if (categoryId == newParentId) throw new InvalidOperationException("Cannot set itself as parent.");
+
+        var current = await productCategoryRepository
+            .GetAll().Where(x => x.Id == newParentId.Value)
+            .FirstOrDefaultAsync(cancellationToken);
+        while (current != null)
+        {
+            if (current.Id == categoryId)
+                throw new InvalidOperationException("Cycle detected.");
+            if (current.ParentId == null) break;
+            current = await productCategoryRepository.GetAll()
+                .Where(x => x.Id == current.ParentId.Value)
+                .FirstOrDefaultAsync(cancellationToken);
+        }
+    }
 
     /// <summary>
     /// Adds a new product category to the system.
@@ -99,11 +119,12 @@ public class ProductCategoryService(
     /// Retrieves all product categories from the system.
     /// </summary>
     /// <returns>An IQueryable containing ProductCategoryDTO objects representing all product categories.</returns>
-    public IQueryable<ProductCategoryTreeDTO> GetAllTree()
+    public async Task<List<ProductCategoryTreeDTO>> GetAllTreeAsync(CancellationToken ct)
     {
-        return productCategoryRepository.GetAll()
+        return await productCategoryRepository.GetAll()
             .Where(x => !x.ParentId.HasValue)
-            .ProjectTo<ProductCategoryTreeDTO>(mapper.ConfigurationProvider);
+            .ProjectTo<ProductCategoryTreeDTO>(mapper.ConfigurationProvider)
+            .ToListAsync(ct);
     }
 
     /// <summary>
@@ -160,6 +181,7 @@ public class ProductCategoryService(
 
         if (input.ParentId.HasValue)
         {
+            await EnsureNoCycleAsync(input.Id, input.ParentId, ct);
             var level = await productCategoryRepository.GetAll()
                 .Where(x => x.Id == dto.ParentId)
                 .Select(x => x.Level)

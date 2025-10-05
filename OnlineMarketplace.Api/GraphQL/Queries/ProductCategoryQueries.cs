@@ -28,14 +28,13 @@ public static class ProductCategoryQueries
     [UseFiltering]
     [UseSorting]
     [Authorize]
-    public static IQueryable<ProductCategoryTreeDTO> GetAllProductCategoryTree(
-        [Service] IProductCategoryService service)
-        => service.GetAllTree();
+    public static async Task<List<ProductCategoryTreeDTO>> GetAllProductCategoryTree(
+        [Service] IProductCategoryService service,
+        CancellationToken ct)
+        => await service.GetAllTreeAsync(ct);
 
     [UseFirstOrDefault]
     [UseProjection]
-    [UseFiltering]
-    [UseSorting]
     [Authorize]
     public static IQueryable<ProductCategoryDTO> GetProductCategoryById(
         int id,
