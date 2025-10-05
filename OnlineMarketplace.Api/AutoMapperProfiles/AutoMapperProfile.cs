@@ -34,9 +34,8 @@ public class AutoMapperProfile : Profile
         CreateMap<ProductCategory, ProductCategorySimpleDTO>();
 
         CreateMap<ProductCategory, ProductCategoryDTO>()
-            .ForMember(d => d.Parent, opt => opt.MapFrom(s => s.Parent));
-
-        CreateMap<ProductCategoryDTO, ProductCategory>()
+            .ForMember(dest => dest.ParentName, opt => opt.MapFrom(x => x.Parent != null ? x.Parent.Name : null))
+            .ReverseMap()
             .ForMember(d => d.Parent, opt => opt.Ignore())
             .ForMember(d => d.Children, opt => opt.Ignore());
 

@@ -15,13 +15,15 @@ public class ProductCategoryDTO : BaseDTO
 
     public int? ParentId { get; set; }
 
+    public string? ParentName { get; set; }
+
     public ProductCategorySimpleDTO? Parent { get; set; }   
 }
 
 [ObjectType]
 public class ProductCategoryTreeDTO : ProductCategoryDTO
 {
-    public ICollection<ProductCategoryDTO> Children { get; set; } = new List<ProductCategoryDTO>();
+    public ICollection<ProductCategoryTreeDTO> Children { get; set; } = [];
 }
 
 [ObjectType]

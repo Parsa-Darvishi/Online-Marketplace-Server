@@ -44,12 +44,11 @@ public interface IProductCategoryService
     /// <summary>
     /// Retrieves all product categories from the system and organizes them into a hierarchical tree structure.
     /// </summary>
-    /// <param name="ct">A cancellation token to cancel the operation.</param>
     /// <returns>
     /// A task representing the asynchronous operation, returning a list of root <see cref="ProductCategoryTreeDTO"/> objects.
     /// Each object contains its children categories recursively.
     /// </returns>
-    Task<List<ProductCategoryTreeDTO>> GetAllTreeAsync(CancellationToken ct);
+    IQueryable<ProductCategoryTreeDTO> GetAllTree();
 
     /// <summary>
     /// Updates the properties of an existing product category in the system.
