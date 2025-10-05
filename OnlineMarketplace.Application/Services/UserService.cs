@@ -37,10 +37,10 @@ public class UserService(
             .FirstOrDefaultAsync(ct);
 
         if (user == null)
-            return new LoginResponse { Success = false, Message = "رمز یا نام کابری اشتباه است." };
+            return new LoginResponse { Success = false, Message = ".کلمه عبور یا نام کاربری اشتباه است" };
 
         if (user.Password != HashHelper.ComputeHmac(request.Password))
-            return new LoginResponse { Success = false, Message = "رمز یا نام کاربری اشتباه است" };
+            return new LoginResponse { Success = false, Message = ".کلمه عبور یا نام کاربری اشتباه است" };
 
         var token = jwtService.GenerateToken(user);
 
