@@ -14,6 +14,7 @@ public static class ProductCategoryMutations
         PayloadFieldName = "result")]
     [Error<UnknownError>]
     [Error<NotFoundError>]
+    [Error<UniqueFieldValueError>]
     [Authorize]
     public static async Task<FieldResult<ResultIdPayload>> CreateProductCategory(
         CreateNewProductCategoryInput input,
@@ -29,6 +30,10 @@ public static class ProductCategoryMutations
         {
             return new(new NotFoundError(ex.Message));
         }
+        catch (UniqueIndexValidationException ex)
+        {
+            return new(new UniqueFieldValueError(ex.Message));
+        }
         catch (Exception ex)
         {
             return new(new UnknownError(ex.Message));
@@ -40,6 +45,9 @@ public static class ProductCategoryMutations
     PayloadFieldName = "result")]
     [Error<UnknownError>]
     [Error<NotFoundError>]
+    [Error<InvalidNameError>]
+    [Error<RestrictedChangeError>]
+    [Error<UniqueFieldValueError>]
     [Authorize]
     public static async Task<FieldResult<ResultIdPayload>> UpdateProductCategory(
         UpdateProductCategoryInput input,
@@ -54,6 +62,18 @@ public static class ProductCategoryMutations
         catch (DependedObjectsNotFound ex)
         {
             return new(new NotFoundError(ex.Message));
+        }
+        catch (InvalidNameException ex)
+        {
+            return new(new InvalidNameError(ex.Message));
+        }
+        catch (RestrictedUpdateException ex)
+        {
+            return new(new RestrictedChangeError(ex.Message));
+        }
+        catch (UniqueIndexValidationException ex)
+        {
+            return new(new UniqueFieldValueError(ex.Message));
         }
         catch (Exception ex)
         {

@@ -61,6 +61,7 @@ public interface IProductCategoryService
     /// <exception cref="UniqueIndexValidationException">
     /// Thrown when a unique constraint violation occurs, such as attempting to update a category with a duplicate name or slug.
     /// </exception>
+    /// <exception cref="RestrictedUpdateException">Thrown when there is possiblity of cycle join in database.</exception>
     Task<int> UpdateAsync(UpdateProductCategoryInput input, CancellationToken ct);
 
     /// <summary>

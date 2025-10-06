@@ -30,7 +30,7 @@ public class ProductCategoryService(
         while (current != null)
         {
             if (current.Id == categoryId)
-                throw new InvalidOperationException("Cycle detected.");
+                throw new RestrictedUpdateException(RestrictedUpdateReason.CycleJoin);
             if (current.ParentId == null) break;
             current = await productCategoryRepository.GetAll()
                 .Where(x => x.Id == current.ParentId.Value)
@@ -185,6 +185,7 @@ public class ProductCategoryService(
     /// <exception cref="UniqueIndexValidationException">
     /// Thrown when a unique constraint violation occurs, such as attempting to update a category with a duplicate name or slug.
     /// </exception>
+    /// <exception cref="RestrictedUpdateException">Thrown when there is possiblity of cycle join in database.</exception>
     public async Task<int> UpdateAsync(UpdateProductCategoryInput input, CancellationToken ct)
     {
         if (!await productCategoryRepository.GetAll()

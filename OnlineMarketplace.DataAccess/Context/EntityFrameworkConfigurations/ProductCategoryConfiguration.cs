@@ -17,7 +17,16 @@ public class ProductCategoryConfiguration : IEntityTypeConfiguration<ProductCate
             .WithMany(x => x.Children)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(x => new { x.Name, x.ParentId }).IsUnique();
-        builder.HasIndex(x => new { x.Slug, x.ParentId }).IsUnique();
+        builder.HasIndex(x => new { x.Name, x.ParentId }).IsUnique()
+            .HasFilter("[ParentId] IS NOT NULL");
+
+        builder.HasIndex(x => x.Name).IsUnique()
+               .HasFilter("[ParentId] IS NULL");
+
+        builder.HasIndex(x => new { x.Slug, x.ParentId }).IsUnique()
+            .HasFilter("[ParentId] IS NOT NULL");
+
+        builder.HasIndex(x => x.Slug).IsUnique()
+               .HasFilter("[ParentId] IS NULL");
     }
 }
