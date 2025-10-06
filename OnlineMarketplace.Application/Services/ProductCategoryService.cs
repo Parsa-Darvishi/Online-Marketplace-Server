@@ -121,10 +121,30 @@ public class ProductCategoryService(
     /// <returns>An IQueryable containing ProductCategoryDTO objects representing all product categories.</returns>
     public async Task<List<ProductCategoryTreeDTO>> GetAllTreeAsync(CancellationToken ct)
     {
-        return await productCategoryRepository.GetAll()
-            .Where(x => !x.ParentId.HasValue)
-            .ProjectTo<ProductCategoryTreeDTO>(mapper.ConfigurationProvider)
+        var entities = await productCategoryRepository.GetAll()
+            .AsNoTracking()
+            .OrderBy(c => c.Level)
+            .ThenBy(c => c.Name)
             .ToListAsync(ct);
+
+        var flatDtos = mapper.Map<List<ProductCategoryTreeDTO>>(entities);
+
+        var dict = flatDtos.ToDictionary(d => d.Id);
+
+        //foreach (var node in flatDtos)
+        //{
+        //    if (node.ParentId.HasValue && dict.TryGetValue(node.ParentId.Value, out var parent))
+        //    {
+        //        parent.Children.Add(node);
+        //    }
+        //}
+
+        var roots = dict.Values
+            .Where(x => x.ParentId == null)
+            .OrderBy(x => x.Name)
+            .ToList();
+
+        return roots;
     }
 
     /// <summary>
