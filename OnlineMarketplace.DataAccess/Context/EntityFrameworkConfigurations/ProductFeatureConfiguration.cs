@@ -9,7 +9,5 @@ public class ProductFeatureConfiguration : IEntityTypeConfiguration<ProductFeatu
     public void Configure(EntityTypeBuilder<ProductFeature> builder)
     {
         builder.HasIndex(x => x.Name).IsUnique();
-        builder.HasIndex(x => new { x.Name, x.Value }).IsUnique();
-        //TODO: ask for best options for this
     }
 }

@@ -26,16 +26,24 @@ public class ProductService(
             throw new InvalidStringTypeException(input.Title);
 
         var dto = mapper.Map<ProductDTO>(input);
-        dto.Tags = await tagRepository.GetAll().Where(x => input.TagIds.Contains(x.Id))
-            .ProjectTo<TagDTO>(mapper.ConfigurationProvider).ToListAsync(ct);
-
-        if (dto.Tags.Count < input.TagIds.Count)
-            throw new DependedObjectsNotFound(nameof(Product), nameof(Tag));
 
         dto.Slug = SlugHelper.GenerateSlug(name: dto.Title);
 
         var entity = mapper.Map<Product>(dto);
+
+        var tags = await tagRepository.GetAll()
+            .AsTracking()
+            .Where(x => input.TagIds.Contains(x.Id))
+            .ToListAsync(ct);
+
+
+        entity.Tags = tags;
+
+        if (entity.Tags.Count < input.TagIds.Count)
+            throw new DependedObjectsNotFound(nameof(Product), nameof(Tag));
+
         await productRepository.AddAsync(entity, ct);
+
 
         try
         {
@@ -93,12 +101,18 @@ public class ProductService(
             throw new NotFoundException(nameof(Product), input.Id);
 
         var dto = mapper.Map<ProductDTO>(input);
-        dto.Tags = await tagRepository.GetAll().Where(x => input.TagIds.Contains(x.Id))
-            .ProjectTo<TagDTO>(mapper.ConfigurationProvider).ToListAsync(ct);
 
         dto.Slug = SlugHelper.GenerateSlug(name: dto.Title);
 
+        var tags = await tagRepository.GetAll()
+            .AsTracking()
+            .Where(x => input.TagIds.Contains(x.Id))
+            .ToListAsync(ct);
+
         var entity = mapper.Map<Product>(dto);
+
+        entity.Tags = tags;
+
         productRepository.Update(entity);
 
         try
@@ -122,20 +136,22 @@ public class ProductService(
         (sqlEx.Number == 2601 || sqlEx.Number == 2627))
         {
             var message = sqlEx.Message;
+
+            Console.WriteLine(message);
             var match = Regex.Match(message, @"with unique index '(.+?)'");
 
             var indexName = match.Success ? match.Groups[1].Value : "UnknownIndex";
 
+            Console.WriteLine(indexName);
+
             if (indexName.Contains("Title"))
                 indexName = "Title";
-            else if (indexName.Contains("Description"))
-                indexName = "Description";
             else if (indexName.Contains("Slug"))
                 indexName = "Slug";
             else
                 indexName = "Unknown";
 
-            throw new UniqueIndexValidationException(nameof(CityDTO), indexName);
+            throw new UniqueIndexValidationException(nameof(Product), indexName);
         }
     }
 

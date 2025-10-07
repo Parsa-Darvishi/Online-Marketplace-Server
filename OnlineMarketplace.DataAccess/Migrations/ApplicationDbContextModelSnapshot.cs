@@ -107,7 +107,7 @@ namespace OnlineMarketplace.DataAccess.Migrations
 
                     b.Property<string>("Description")
                         .IsRequired()
-                        .HasColumnType("nvarchar(450)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("ModifiedDate")
                         .HasColumnType("datetime2");
@@ -128,9 +128,6 @@ namespace OnlineMarketplace.DataAccess.Migrations
                     b.HasIndex("CategoryId");
 
                     b.HasIndex("ColorId");
-
-                    b.HasIndex("Description")
-                        .IsUnique();
 
                     b.HasIndex("Slug")
                         .IsUnique();
@@ -220,7 +217,7 @@ namespace OnlineMarketplace.DataAccess.Migrations
 
                     b.Property<string>("Value")
                         .IsRequired()
-                        .HasColumnType("nvarchar(450)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -228,9 +225,6 @@ namespace OnlineMarketplace.DataAccess.Migrations
                         .IsUnique();
 
                     b.HasIndex("ProductId");
-
-                    b.HasIndex("Name", "Value")
-                        .IsUnique();
 
                     b.ToTable("ProductFeatures");
                 });

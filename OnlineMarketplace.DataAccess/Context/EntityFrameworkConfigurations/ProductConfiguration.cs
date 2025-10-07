@@ -29,6 +29,5 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
 
         builder.HasIndex(x => x.Title).IsUnique();
         builder.HasIndex(x => x.Slug).IsUnique();
-        builder.HasIndex(x => x.Description).IsUnique(); //TODO: ask for this.
     }
 }

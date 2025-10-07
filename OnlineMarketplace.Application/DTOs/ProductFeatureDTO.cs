@@ -1,8 +1,6 @@
-﻿using OnlineMarketplace.Domain.DBModels;
+﻿namespace OnlineMarketplace.Application.DTOs;
 
-namespace OnlineMarketplace.Application.DTOs;
-
-public class ProductFeatureDTO
+public class ProductFeatureDTO : BaseDTO
 {
     public int ProductId { get; set; }
     public ProductDTO Product { get; set; } = default!;
