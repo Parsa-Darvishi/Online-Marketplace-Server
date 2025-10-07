@@ -18,4 +18,5 @@ public class ProductDTO : BaseDTO
     public virtual UnitDTO Unit { get; set; } = default!;
 
     public virtual ICollection<TagDTO> Tags { get; set; } = default!;
+    public ICollection<string> ImageAdresses { get; set; } = [];
 }

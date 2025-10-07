@@ -1,8 +1,11 @@
 ﻿using eShop.Catalog.Services.Errors;
+using OnlineMarketplace.Application.Interfaces;
+using OnlineMarketplace.Domain.DBModels;
+using System.Net.Http;
 
 namespace OnlineMarketplace.Application.Services;
 
-public class ImageStorageService
+public class ImageStorageService : IImageStorageService
 {
     private readonly string _imageDirectory =
         Path.Combine(Directory.GetCurrentDirectory(), "Images");
