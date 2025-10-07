@@ -1,8 +1,19 @@
-﻿namespace OnlineMarketplace.Api.Extentions;
+﻿ namespace OnlineMarketplace.Api.Extentions;
 
-public class CurrentUser(int userId, string fullName, List<string> claims)
+public class CurrentUser
 {
-    public int UserId { get; } = userId;
-    public string? FullName { get; set; } = fullName;
-    public List<string> Claims { get; } = claims;
-}
+    public int UserId { get; set; }
+    public string? FullName { get; set; }
+    public List<string> Claims { get; set; } = new();
+
+    public CurrentUser()
+    {
+    }
+
+    public CurrentUser(int userId, string fullName, List<string> claims)
+    {
+        UserId = userId;
+        FullName = fullName;
+        Claims = claims;
+    }
+} 

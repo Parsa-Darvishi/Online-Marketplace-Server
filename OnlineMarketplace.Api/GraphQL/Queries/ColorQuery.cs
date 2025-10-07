@@ -1,4 +1,6 @@
 ﻿using HotChocolate.Authorization;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion.Internal;
+using OnlineMarketplace.Api.Extentions;
 using OnlineMarketplace.Application.DTOs;
 using OnlineMarketplace.Application.Interfaces;
 
@@ -12,10 +14,11 @@ public static class ColorQuery
     [UseFiltering]
     [UseSorting]
     [Authorize]
-    public static IQueryable<ColorDTO> GetAllColors(
-        [Service] IColorService service)
+    public static IQueryable<ColorDTO> GetAllColors(    
+        [Service] IColorService service,
+        [CurrentUserGlobalState] CurrentUser currentUser)    
         => service.GetAll();
-
+    
     [UseProjection]
     [UseFiltering]
     [UseSorting]
