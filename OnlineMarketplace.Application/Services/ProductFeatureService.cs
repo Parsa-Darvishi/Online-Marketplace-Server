@@ -20,7 +20,7 @@ public class ProductFeatureService(
         if (string.IsNullOrWhiteSpace(input.Name))
             throw new InvalidNameException();
         if (string.IsNullOrWhiteSpace(input.Value))
-            throw new InvalidStringTypeException("Value");
+            throw new InvalidStringTypeException(input.Value);
 
         if (!await productRepository.GetAll().Where(x => x.Id == input.ProductId).AnyAsync(ct))
             throw new DependedObjectsNotFound(nameof(ProductFeature), nameof(Product));
@@ -30,7 +30,6 @@ public class ProductFeatureService(
         await productFeatureRepository.AddAsync(entity, ct);
         await productFeatureRepository.SaveChangesAsync(ct);
     }
-
 
     public IQueryable<ProductFeatureDTO> GetAll()
         => productFeatureRepository.GetAll<ProductFeatureDTO>();
@@ -45,7 +44,7 @@ public class ProductFeatureService(
         if (string.IsNullOrWhiteSpace(input.Name))
             throw new InvalidNameException();
         if (string.IsNullOrWhiteSpace(input.Value))
-            throw new InvalidStringTypeException("Value");
+            throw new InvalidStringTypeException(input.Value);
 
         if (!await productFeatureRepository.GetAll()
             .Where(x => x.Id == input.Id).AnyAsync(ct))
@@ -63,6 +62,7 @@ public class ProductFeatureService(
 
         return input.Id;
     }
+
     public async Task<int> DeleteAsync(int id, CancellationToken ct)
     {
         var entity = await productFeatureRepository.GetAll()

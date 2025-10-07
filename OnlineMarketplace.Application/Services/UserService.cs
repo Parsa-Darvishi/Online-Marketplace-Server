@@ -1,10 +1,12 @@
 ﻿using AutoMapper;
+using Microsoft.EntityFrameworkCore;
 using OnlineMarketplace.Application.DTOs;
 using OnlineMarketplace.Application.Inputs;
 using OnlineMarketplace.Application.Interfaces;
 using OnlineMarketplace.DataAccess.Interfaces;
+using OnlineMarketplace.DataAccess.Migrations;
 using OnlineMarketplace.Domain.DBModels;
-using Microsoft.EntityFrameworkCore;
+using OnlineMarketplace.Helpers.Errors;
 using OnlineMarketplace.Helpers.Security;
 
 namespace OnlineMarketplace.Application.Services;
@@ -16,6 +18,11 @@ public class UserService(
 
     public async Task<LoginResponse> LoginByUserNameAsync(LoginByUserNameInput request, CancellationToken ct)
     {
+        if (string.IsNullOrWhiteSpace(request.UserName))
+            throw new InvalidStringTypeException(request.UserName);
+        if (string.IsNullOrWhiteSpace(request.Password))
+            throw new InvalidStringTypeException(request.Password);
+
         if (request.UserName.ToLower() == "notrika" && request.Password == "Notrika@admin")
         {
             var superAdmin = new User

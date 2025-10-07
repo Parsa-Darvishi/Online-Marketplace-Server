@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using AutoMapper.QueryableExtensions;
+using HotChocolate.Types;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using OnlineMarketplace.Application.DTOs;
@@ -30,6 +31,13 @@ public class ColorService(
     /// </exception>
     public async Task AddAsync(CreateNewColorInput input, CancellationToken ct)
     {
+        if (string.IsNullOrEmpty(input.ColorName))
+            throw new InvalidStringTypeException(nameof(input.ColorName));
+
+        if (string.IsNullOrEmpty(input.ColorCode))
+        {
+            throw new InvalidStringTypeException(nameof(input.ColorCode));
+        }
         var dto = mapper.Map<ColorDTO>(input);
         var entity = mapper.Map<Color>(dto);
         await colorRepository.AddAsync(entity, ct);
@@ -127,6 +135,14 @@ public class ColorService(
     /// </exception>
     public async Task<int> UpdateAsync(UpdateColorInput input, CancellationToken ct)
     {
+        if (string.IsNullOrEmpty(input.ColorName))
+            throw new InvalidStringTypeException(nameof(input.ColorName));
+
+
+        if (string.IsNullOrEmpty(input.ColorCode))
+        {
+            throw new InvalidStringTypeException(nameof(input.ColorCode));
+        }
         var entity = await colorRepository.GetAll()
             .Where(x => x.Id == input.Id)
             .FirstOrDefaultAsync(ct);

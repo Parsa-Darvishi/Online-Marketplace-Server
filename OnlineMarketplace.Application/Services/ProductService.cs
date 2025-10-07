@@ -21,9 +21,10 @@ public class ProductService(
     public async Task AddAsync(CreateNewProductInput input, CancellationToken ct)
     {
         if (string.IsNullOrWhiteSpace(input.Title))
-            throw new InvalidStringTypeException("Title");
+            throw new InvalidStringTypeException(input.Title);
         if (string.IsNullOrWhiteSpace(input.Description))
-            throw new InvalidStringTypeException("Description");
+            throw new InvalidStringTypeException(input.Title);
+
         var dto = mapper.Map<ProductDTO>(input);
         dto.Tags = await tagRepository.GetAll().Where(x => input.TagIds.Contains(x.Id))
             .ProjectTo<TagDTO>(mapper.ConfigurationProvider).ToListAsync(ct);
@@ -73,7 +74,6 @@ public class ProductService(
         }
     }
 
-
     public IQueryable<ProductDTO> GetAll()
         => productRepository.GetAll<ProductDTO>();
 
@@ -84,9 +84,9 @@ public class ProductService(
     public async Task<int> UpdateAsync(UpdateProductInput input, CancellationToken ct)
     {
         if (string.IsNullOrWhiteSpace(input.Title))
-            throw new InvalidStringTypeException("Title");
+            throw new InvalidStringTypeException(input.Title);
         if (string.IsNullOrWhiteSpace(input.Description))
-            throw new InvalidStringTypeException("Description");
+            throw new InvalidStringTypeException(input.Title);
 
         if (!await productRepository.GetAll()
             .Where(x => x.Id == input.Id).AnyAsync(ct))
@@ -138,6 +138,7 @@ public class ProductService(
             throw new UniqueIndexValidationException(nameof(CityDTO), indexName);
         }
     }
+
     public async Task<int> DeleteAsync(int id, CancellationToken ct)
     {
         var province = await productRepository.GetAll()

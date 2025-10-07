@@ -36,6 +36,10 @@ public class TagService : ITagService
     /// </exception>
     public async Task AddAsync(CreateNewTagInput input, CancellationToken ct)
     {
+        if (string.IsNullOrEmpty(input.Name))
+            throw new InvalidStringTypeException(nameof(input.Name));
+
+
         var dto = _mapper.Map<TagDTO>(input);
         var tag = _mapper.Map<Tag>(dto);
         await _tagRepository.AddAsync(tag);
@@ -161,6 +165,10 @@ public class TagService : ITagService
     /// </exception>
     public async Task<int> UpdateAsync(UpdateTagInput input, CancellationToken ct)
     {
+        if (string.IsNullOrEmpty(input.Name))
+            throw new InvalidStringTypeException(nameof(input.Name));
+
+
         var entity = await _tagRepository.GetAll()
             .FirstOrDefaultAsync(x => x.Id == input.Id, ct);
 
@@ -187,4 +195,3 @@ public class TagService : ITagService
         return input.Id;
     }
 }
-    

@@ -17,8 +17,6 @@ public class ProvinceService(
     IMapper mapper) : IProvinceService
 {
 
-
-
     /// <summary>
     /// Adds a new province to the system.
     /// </summary>
@@ -30,6 +28,10 @@ public class ProvinceService(
     /// </exception>
     public async Task AddAsync(CreateNewProvinceInput input, CancellationToken ct)
     {
+        if (string.IsNullOrWhiteSpace(input.Name))
+            throw new InvalidStringTypeException(input.Name);
+        if (string.IsNullOrWhiteSpace(input.PrefixNumber))
+            throw new InvalidStringTypeException(input.PrefixNumber);
         var dto = mapper.Map<ProvinceDTO>(input);
         var entity = mapper.Map<Province>(dto);
         await provinceRepository.AddAsync(entity, ct);
@@ -86,6 +88,11 @@ public class ProvinceService(
     /// </exception>
     public async Task<int> UpdateAsync(UpdateProvinceInput input, CancellationToken ct)
     {
+        if (string.IsNullOrWhiteSpace(input.Name))
+            throw new InvalidStringTypeException(input.Name);
+        if (string.IsNullOrWhiteSpace(input.PrefixNumber))
+            throw new InvalidStringTypeException(input.PrefixNumber);
+
         var entity = await provinceRepository.GetAll()
                     .Where(x => x.Id == input.Id)
                     .FirstOrDefaultAsync(ct);

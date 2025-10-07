@@ -30,6 +30,7 @@ public static class TranslateDictionary
             { "Product", "محصول" },
             { "ProductFeature", "ویژگی محصول" },
 
+            {"ColorName", "نام رنگ" },
             {"ColorCode", "کد رنگ" },
             {"Email","ایمیل"},
             {"FirstName","نام"},
@@ -48,6 +49,7 @@ public static class TranslateDictionary
             {"PrefixNumber", "پیش شماره" },
             {"Unknown", "ناشناخته" },
             {"UnknownIndex", "شاخص نا‌آشنا"},
-            { "Slug", "اسلاگ" }
+            { "Slug", "اسلاگ" },
+            { "UnitName", "نام واحد" },
         };
 }

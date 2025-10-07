@@ -32,6 +32,9 @@ public class CityService(
     ///</exception>
     public async Task AddAsync(CreateNewCityInput input, CancellationToken ct)
     {
+        if (string.IsNullOrEmpty(input.Name))
+            throw new InvalidStringTypeException(nameof(input.Name));
+
         var dto = mapper.Map<CityDTO>(input);
         var entity = mapper.Map<City>(dto);
         await cityRepository.AddAsync(entity, ct);
@@ -86,6 +89,9 @@ public class CityService(
     /// <exception cref="NotFoundException">Thrown when the city with the specified ID is not found.</exception>
     public async Task<int> UpdateAsync(UpdateCityInput input, CancellationToken ct)
     {
+        if (string.IsNullOrEmpty(input.Name))
+            throw new InvalidStringTypeException(nameof(input.Name));
+
         var entity = await cityRepository.GetAll()
             .Where(x => x.Id == input.Id)
             .FirstOrDefaultAsync(ct);

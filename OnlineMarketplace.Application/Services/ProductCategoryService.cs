@@ -51,8 +51,8 @@ public class ProductCategoryService(
     /// </exception>
     public async Task AddAsync(CreateNewProductCategoryInput input, CancellationToken ct)
     {
-        if (string.IsNullOrWhiteSpace(input.Name))
-            throw new InvalidNameException();
+        if (string.IsNullOrEmpty(input.Name))
+            throw new InvalidStringTypeException(nameof(input.Name));
 
         var dto = mapper.Map<ProductCategoryDTO>(input);
 
@@ -188,6 +188,9 @@ public class ProductCategoryService(
     /// <exception cref="RestrictedUpdateException">Thrown when there is possiblity of cycle join in database.</exception>
     public async Task<int> UpdateAsync(UpdateProductCategoryInput input, CancellationToken ct)
     {
+        if (string.IsNullOrEmpty(input.Name))
+            throw new InvalidStringTypeException(nameof(input.Name));
+
         if (!await productCategoryRepository.GetAll()
             .Where(x => x.Id == input.Id)
             .AnyAsync(ct))

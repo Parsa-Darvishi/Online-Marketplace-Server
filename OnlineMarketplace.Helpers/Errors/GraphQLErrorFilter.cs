@@ -26,6 +26,10 @@ public class GraphQLErrorFilter : IErrorFilter
         {
             return error.WithMessage(notFoundEx.Message);
         }
+        else if (error.Exception is EmptyOrNullException emptOrNulExep)
+        {
+            return error.WithMessage(emptOrNulExep.Message);
+        }
         else if (error.Exception is InvalidNameException InvEx)
         {
             return error.WithMessage(InvEx.Message);

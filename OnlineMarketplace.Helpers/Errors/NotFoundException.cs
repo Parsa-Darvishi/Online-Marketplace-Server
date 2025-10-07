@@ -9,5 +9,6 @@ public class NotFoundException(
 
     public int EntityId { get; } = entityId;
 
-    public override string Message => $"'{TranslateDictionary.EntityNameTranslations.GetValueOrDefault(EntityName)}' مورد نظر با شناسه '{EntityId}' یافت نشد.";
+    public override string Message => $"{TranslateDictionary.EntityNameTranslations.GetValueOrDefault(EntityName)}مورد نظر با شناسه:'{EntityId}' یافت نشد";
+
 }

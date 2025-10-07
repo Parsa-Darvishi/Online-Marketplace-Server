@@ -10,7 +10,7 @@ public class RestrictedDeleteException : Exception
     {
         _entityName = entityName;
         FieldName = fieldName;
-    }
+    }   
 
     public override string Message
     {
