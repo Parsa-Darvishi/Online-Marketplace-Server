@@ -3,6 +3,7 @@ using AutoMapper.QueryableExtensions;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using OnlineMarketplace.Application.DTOs;
+using OnlineMarketplace.Application.Helper;
 using OnlineMarketplace.Application.Inputs;
 using OnlineMarketplace.Application.Interfaces;
 using OnlineMarketplace.DataAccess.Interfaces;
@@ -88,71 +89,79 @@ public class ProductService(
     public IQueryable<ProductDTO> GetById(int id)
         => productRepository.GetAll().Where(x => x.Id == id)
         .ProjectTo<ProductDTO>(mapper.ConfigurationProvider);
-
     public async Task<int> UpdateAsync(UpdateProductInput input, CancellationToken ct)
     {
         if (string.IsNullOrWhiteSpace(input.Title))
-            throw new InvalidStringTypeException(input.Title);
+            throw new InvalidStringTypeException(nameof(input.Title));
         if (string.IsNullOrWhiteSpace(input.Description))
-            throw new InvalidStringTypeException(input.Title);
+            throw new InvalidStringTypeException(nameof(input.Description));
 
-        if (!await productRepository.GetAll()
-            .Where(x => x.Id == input.Id).AnyAsync(ct))
+        var product = await productRepository.GetAll()
+            .Include(p => p.Tags)
+            .FirstOrDefaultAsync(p => p.Id == input.Id, ct);
+
+        if (product == null)
             throw new NotFoundException(nameof(Product), input.Id);
 
-        var dto = mapper.Map<ProductDTO>(input);
-
-        dto.Slug = SlugHelper.GenerateSlug(name: dto.Title);
-
-        var tags = await tagRepository.GetAll()
-            .AsTracking()
-            .Where(x => input.TagIds.Contains(x.Id))
+        var tagIds = input.TagIds ?? Enumerable.Empty<int>();
+        var tagEntities = await tagRepository.GetAll()
+            .Where(t => tagIds.Contains(t.Id))
             .ToListAsync(ct);
 
-        var entity = mapper.Map<Product>(dto);
+        var missingTagIds = tagIds.Except(tagEntities.Select(t => t.Id)).ToList();
+        if (missingTagIds.Any())
+            throw new DependedObjectsNotFound(nameof(Tag), $"تگ ها پیدا نشدند: {string.Join(",", missingTagIds)}");
 
-        entity.Tags = tags;
+        try
+        {
+            mapper.Map(input, product);
+        }
+        catch (AutoMapperMappingException)
+        {
+            var productDto = mapper.Map<ProductDTO>(input);
+            mapper.Map(productDto, product);
+        }
 
-        productRepository.Update(entity);
+        var baseSlug = SlugHelper.GenerateSlug(product.Title);
+        var slug = baseSlug;
+        int suffix = 1;
+        while (await productRepository.GetAll().AnyAsync(p => p.Slug == slug && p.Id != product.Id, ct))
+        {
+            slug = $"{baseSlug}-{suffix}";
+            suffix++;
+        }
+        product.Slug = slug;
+
+        product.Tags.Clear();
+        foreach (var tag in tagEntities)
+            product.Tags.Add(tag);
+
+        productRepository.Update(product);
 
         try
         {
             await productRepository.SaveChangesAsync(ct);
-            return entity.Id;
+            return product.Id;
         }
-        catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx && sqlEx.Number == 547)
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx)
         {
-            var dependedObject = "Unknown";
-            if (sqlEx.Message.Contains("Unit"))
-                dependedObject = "Unit";
-            else if (sqlEx.Message.Contains("Color"))
-                dependedObject = "Color";
-            else if (sqlEx.Message.Contains("Category"))
-                dependedObject = "ProductCategory";
-            throw new DependedObjectsNotFound(nameof(Product), dependedObject);
+            // FK violation
+            if (sqlEx.Number == 547)
+            {
+                var dependedObject = SqlExceptionHelper.ParseForeignKeyError(sqlEx);
+                throw new DependedObjectsNotFound(nameof(Product), dependedObject);
+            }
 
+            // Unique index violation
+            if (sqlEx.Number == 2601 || sqlEx.Number == 2627)
+            {
+                var fieldName = SqlExceptionHelper.ParseUniqueIndexError(sqlEx);
+                throw new UniqueIndexValidationException(nameof(Product), fieldName);
+            }
+
+            throw;
         }
-        catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx &&
-        (sqlEx.Number == 2601 || sqlEx.Number == 2627))
-        {
-            var message = sqlEx.Message;
 
-            Console.WriteLine(message);
-            var match = Regex.Match(message, @"with unique index '(.+?)'");
-
-            var indexName = match.Success ? match.Groups[1].Value : "UnknownIndex";
-
-            Console.WriteLine(indexName);
-
-            if (indexName.Contains("Title"))
-                indexName = "Title";
-            else if (indexName.Contains("Slug"))
-                indexName = "Slug";
-            else
-                indexName = "Unknown";
-
-            throw new UniqueIndexValidationException(nameof(Product), indexName);
-        }
     }
 
     public async Task<int> DeleteAsync(int id, CancellationToken ct)

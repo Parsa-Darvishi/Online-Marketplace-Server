@@ -42,9 +42,9 @@ public class AutoMapperProfile : Profile
         CreateMap<ProductCategory, ProductCategoryTreeDTO>()
             .IncludeBase<ProductCategory, ProductCategoryDTO>()
             .ForMember(d => d.Children, opt => opt.MapFrom(s => s.Children));
-
         CreateMap<Product, ProductDTO>()
-            .ReverseMap();
+            .ReverseMap()
+            .ForMember(dest => dest.Tags, opt => opt.Ignore());
 
         CreateMap<ProductFeature, ProductFeatureDTO>()
             .ReverseMap();
