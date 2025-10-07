@@ -19,5 +19,6 @@ public class Product : BaseModel
 
     public virtual ICollection<Tag> Tags { get; set; } = default!;
 
-    //public ICollection<string> ImageAdresses = default!;
+    public ICollection<string> ImageAdresses { get; set; } = [];
+
 }
