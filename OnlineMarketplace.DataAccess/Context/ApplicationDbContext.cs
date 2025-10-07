@@ -9,7 +9,7 @@ public class ApplicationDbContext : DbContext
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
         : base(options) { }
 
-    public DbSet<City> Cities { get; set; } 
+    public DbSet<City> Cities { get; set; }
     public DbSet<Province> Provinces { get; set; }
     public DbSet<Tag> Tags { get; set; }
     public DbSet<Color> Colors { get; set; }
@@ -18,6 +18,9 @@ public class ApplicationDbContext : DbContext
     public DbSet<User> Users { get; set; }
     public DbSet<Vendor> Vendors { get; set; }
     public DbSet<ProductCategory> ProductCategories { get; set; }
+    public DbSet<Product> Products { get; set; }
+    public DbSet<ProductFeature> ProductFeatures { get; set; }
+
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

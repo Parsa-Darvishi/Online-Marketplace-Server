@@ -12,8 +12,8 @@ public static class UnitQuery
     [UseFiltering]
     [UseSorting]
     [Authorize]
-    public static IQueryable<TagDTO> GetAllUnits(
-     [Service] ITagService service)
+    public static IQueryable<UnitDTO> GetAllUnits(
+     [Service] IUnitService service)
      => service.GetAll();
 
     [UseFirstOrDefault]
@@ -21,8 +21,8 @@ public static class UnitQuery
     [UseFiltering]
     [UseSorting]
     [Authorize]
-    public static IQueryable<TagDTO> GetUnitById(
+    public static IQueryable<UnitDTO> GetUnitById(
         int id,
-        [Service] ITagService service)
+        [Service] IUnitService service)
         => service.GetById(id);
 }

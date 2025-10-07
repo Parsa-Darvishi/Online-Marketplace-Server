@@ -1,0 +1,26 @@
+﻿using HotChocolate.Types;
+
+namespace OnlineMarketplace.Application.Inputs;
+
+[InputObjectType]
+public class CreateNewProductInput
+{
+    public string Title { get; set; } = default!;
+    public string Description { get; set; } = default!;
+    public int CategoryId { get; set; }
+    public int UnitId { get; set; }
+    public int ColorId { get; set; }
+    public ICollection<int> TagIds { get; set; } = [];
+}
+
+[InputObjectType]
+public class UpdateProductInput
+{
+    public int Id { get; set; }
+    public string Title { get; set; } = default!;
+    public string Description { get; set; } = default!;
+    public int CategoryId { get; set; }
+    public int UnitId { get; set; }
+    public int ColorId { get; set; }
+    public ICollection<int> TagIds { get; set; } = [];
+}

@@ -26,8 +26,6 @@ public static class ProvinceQueries
 
     [UseFirstOrDefault]
     [UseProjection]
-    [UseFiltering]
-    [UseSorting]
     [Authorize]
     public static IQueryable<ProvinceDTO> GetProvinceById(
         int id,

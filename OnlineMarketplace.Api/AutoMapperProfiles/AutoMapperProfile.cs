@@ -43,6 +43,12 @@ public class AutoMapperProfile : Profile
             .IncludeBase<ProductCategory, ProductCategoryDTO>()
             .ForMember(d => d.Children, opt => opt.MapFrom(s => s.Children));
 
+        CreateMap<Product, ProductDTO>()
+            .ReverseMap();
+
+        CreateMap<ProductFeature, ProductFeatureDTO>()
+            .ReverseMap();
+
         CreateMap<CreateNewProvinceInput, ProvinceDTO>();
         CreateMap<UpdateProvinceInput, ProvinceDTO>();
 
@@ -61,5 +67,10 @@ public class AutoMapperProfile : Profile
         CreateMap<CreateNewProductCategoryInput, ProductCategoryDTO>();
         CreateMap<UpdateProductCategoryInput, ProductCategoryDTO>();
 
+        CreateMap<CreateNewProductInput, ProductDTO>();
+        CreateMap<UpdateProductInput, ProductDTO>();
+
+        CreateMap<CreateNewProductFeatureInput, ProductFeatureDTO>();
+        CreateMap<UpdateProductFeatureInput, ProductFeatureDTO>();
     }
 }

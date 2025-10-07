@@ -1,0 +1,23 @@
+﻿using OnlineMarketplace.Domain.DBModels;
+
+namespace OnlineMarketplace.Application.DTOs;
+
+public class ProductDTO
+{
+    public string Title { get; set; } = default!;
+    public string Description { get; set; } = default!;
+    public string Slug { get; set; } = default!;
+
+    public virtual ICollection<ProductFeatureDTO> Features { get; set; } = [];
+
+    public int CategoryId { get; set; }
+    public virtual ProductCategoryDTO Category { get; set; } = default!;
+
+    public int ColorId { get; set; }
+    public virtual ColorDTO Color { get; set; } = default!;
+
+    public int UnitId { get; set; }
+    public virtual UnitDTO Unit { get; set; } = default!;
+
+    public virtual ICollection<TagDTO> Tags { get; set; } = default!;
+}

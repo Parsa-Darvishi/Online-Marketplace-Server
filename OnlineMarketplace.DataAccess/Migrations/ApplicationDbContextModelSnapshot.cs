@@ -88,6 +88,61 @@ namespace OnlineMarketplace.DataAccess.Migrations
                     b.ToTable("Colors");
                 });
 
+            modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.Product", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ColorId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Slug")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("UnitId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CategoryId");
+
+                    b.HasIndex("ColorId");
+
+                    b.HasIndex("Description")
+                        .IsUnique();
+
+                    b.HasIndex("Slug")
+                        .IsUnique();
+
+                    b.HasIndex("Title")
+                        .IsUnique();
+
+                    b.HasIndex("UnitId");
+
+                    b.ToTable("Products");
+                });
+
             modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.ProductCategory", b =>
                 {
                     b.Property<int>("Id")
@@ -121,7 +176,15 @@ namespace OnlineMarketplace.DataAccess.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Name")
+                        .IsUnique()
+                        .HasFilter("[ParentId] IS NULL");
+
                     b.HasIndex("ParentId");
+
+                    b.HasIndex("Slug")
+                        .IsUnique()
+                        .HasFilter("[ParentId] IS NULL");
 
                     b.HasIndex("Name", "ParentId")
                         .IsUnique()
@@ -132,6 +195,44 @@ namespace OnlineMarketplace.DataAccess.Migrations
                         .HasFilter("[ParentId] IS NOT NULL");
 
                     b.ToTable("ProductCategories");
+                });
+
+            modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.ProductFeature", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime?>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("Name", "Value")
+                        .IsUnique();
+
+                    b.ToTable("ProductFeatures");
                 });
 
             modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.Province", b =>
@@ -401,6 +502,21 @@ namespace OnlineMarketplace.DataAccess.Migrations
                     b.ToTable("Vendors");
                 });
 
+            modelBuilder.Entity("ProductTag", b =>
+                {
+                    b.Property<int>("ProductsId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TagsId")
+                        .HasColumnType("int");
+
+                    b.HasKey("ProductsId", "TagsId");
+
+                    b.HasIndex("TagsId");
+
+                    b.ToTable("ProductTag");
+                });
+
             modelBuilder.Entity("RoleUser", b =>
                 {
                     b.Property<int>("UserRolesId")
@@ -427,6 +543,33 @@ namespace OnlineMarketplace.DataAccess.Migrations
                     b.Navigation("Province");
                 });
 
+            modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.Product", b =>
+                {
+                    b.HasOne("OnlineMarketplace.Domain.DBModels.ProductCategory", "Category")
+                        .WithMany("Products")
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("OnlineMarketplace.Domain.DBModels.Color", "Color")
+                        .WithMany("Products")
+                        .HasForeignKey("ColorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("OnlineMarketplace.Domain.DBModels.Unit", "Unit")
+                        .WithMany("Products")
+                        .HasForeignKey("UnitId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Category");
+
+                    b.Navigation("Color");
+
+                    b.Navigation("Unit");
+                });
+
             modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.ProductCategory", b =>
                 {
                     b.HasOne("OnlineMarketplace.Domain.DBModels.ProductCategory", "Parent")
@@ -435,6 +578,17 @@ namespace OnlineMarketplace.DataAccess.Migrations
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Parent");
+                });
+
+            modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.ProductFeature", b =>
+                {
+                    b.HasOne("OnlineMarketplace.Domain.DBModels.Product", "Product")
+                        .WithMany("Features")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Product");
                 });
 
             modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.User", b =>
@@ -458,6 +612,21 @@ namespace OnlineMarketplace.DataAccess.Migrations
                     b.Navigation("City");
                 });
 
+            modelBuilder.Entity("ProductTag", b =>
+                {
+                    b.HasOne("OnlineMarketplace.Domain.DBModels.Product", null)
+                        .WithMany()
+                        .HasForeignKey("ProductsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("OnlineMarketplace.Domain.DBModels.Tag", null)
+                        .WithMany()
+                        .HasForeignKey("TagsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("RoleUser", b =>
                 {
                     b.HasOne("OnlineMarketplace.Domain.DBModels.Role", null)
@@ -478,14 +647,31 @@ namespace OnlineMarketplace.DataAccess.Migrations
                     b.Navigation("Vendors");
                 });
 
+            modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.Color", b =>
+                {
+                    b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.Product", b =>
+                {
+                    b.Navigation("Features");
+                });
+
             modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.ProductCategory", b =>
                 {
                     b.Navigation("Children");
+
+                    b.Navigation("Products");
                 });
 
             modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.Province", b =>
                 {
                     b.Navigation("Cities");
+                });
+
+            modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.Unit", b =>
+                {
+                    b.Navigation("Products");
                 });
 
             modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.Vendor", b =>

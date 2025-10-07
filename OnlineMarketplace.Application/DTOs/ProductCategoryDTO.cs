@@ -17,7 +17,8 @@ public class ProductCategoryDTO : BaseDTO
 
     public string? ParentName { get; set; }
 
-    public ProductCategorySimpleDTO? Parent { get; set; }   
+    public ProductCategorySimpleDTO? Parent { get; set; }
+    public ICollection<ProductDTO> Products { get; set; } = [];
 }
 
 [ObjectType]
