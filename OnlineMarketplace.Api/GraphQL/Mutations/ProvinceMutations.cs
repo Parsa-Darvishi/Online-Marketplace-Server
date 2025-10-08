@@ -51,7 +51,7 @@ public static class ProvinceMutations
             await service.UpdateAsync(input, ct);
             return new ResultIdPayload(input.Id);
         }
-        catch (DependedObjectsNotFound ex)
+        catch (DependedObjectsNotFoundException ex)
         {
             return new(new NotFoundError(ex.Message));
         }

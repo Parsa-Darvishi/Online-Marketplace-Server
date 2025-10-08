@@ -1,18 +1,19 @@
 ﻿using OnlineMarketplace.Helpers.Source;
 
-namespace OnlineMarketplace.Helpers.Errors;
-
-public class DeleteConflictException : Exception
+namespace OnlineMarketplace.Helpers.Errors
 {
-    public string EntityName { get; }
-    public int EntityId { get; }
-
-    public DeleteConflictException(string entityName, int entityId)
+    public class DeleteConflictException : Exception
     {
-        EntityName = entityName;
-        EntityId = entityId;
-    }
+        public string EntityName { get; }
+        public int EntityId { get; }
 
-    public override string Message =>
-        $"{TranslateDictionary.EntityNameTranslations.GetValueOrDefault(EntityName)} با شناسه {EntityId} نمی‌تواند حذف شود زیرا در جایی دیگر استفاده شده است.";
+        public DeleteConflictException(string entityName, int entityId)
+        {
+            EntityName = entityName;
+            EntityId = entityId;
+        }
+
+        public override string Message =>
+            ErrorMessages.DeleteConflict(EntityName, EntityId);
+    }
 }

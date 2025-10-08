@@ -44,7 +44,7 @@ public class CityService(
         }
         catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx && sqlEx.Number == 547)
         {
-            throw new DependedObjectsNotFound(nameof(CityDTO), nameof(ProvinceDTO));
+            throw new DependedObjectsNotFoundException(nameof(CityDTO), nameof(ProvinceDTO));
         }
         catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx &&
         (sqlEx.Number == 2601 || sqlEx.Number == 2627))

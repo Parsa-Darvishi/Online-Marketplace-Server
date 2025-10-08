@@ -13,6 +13,7 @@ public static class GraphQLBuilderServices
             .AddFiltering()
             .AddSorting()
             .AddProjections()
+            .AddType<UploadType>()
             .AddApiTypes()
             
 

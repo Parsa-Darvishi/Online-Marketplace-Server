@@ -8,6 +8,6 @@ public class ProductFeatureConfiguration : IEntityTypeConfiguration<ProductFeatu
 {
     public void Configure(EntityTypeBuilder<ProductFeature> builder)
     {
-        builder.HasIndex(x => x.Name).IsUnique();
+        builder.HasIndex(x => x.Value).IsUnique();
     }
 }

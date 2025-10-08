@@ -23,7 +23,7 @@ public class ProductFeatureService(
             throw new InvalidStringTypeException(input.Value);
 
         if (!await productRepository.GetAll().Where(x => x.Id == input.ProductId).AnyAsync(ct))
-            throw new DependedObjectsNotFound(nameof(ProductFeature), nameof(Product));
+            throw new DependedObjectsNotFoundException(nameof(ProductFeature), nameof(Product));
 
         var dto = mapper.Map<ProductFeatureDTO>(input);
         var entity = mapper.Map<ProductFeature>(dto);
@@ -52,7 +52,7 @@ public class ProductFeatureService(
 
         if (!await productRepository.GetAll()
             .Where(x => x.Id == input.ProductId).AnyAsync(ct))
-            throw new DependedObjectsNotFound(nameof(ProductFeature), nameof(Product));
+            throw new DependedObjectsNotFoundException(nameof(ProductFeature), nameof(Product));
 
         var dto = mapper.Map<ProductFeatureDTO>(input);
         var entity = mapper.Map<ProductFeature>(dto);

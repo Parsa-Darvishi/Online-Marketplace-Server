@@ -9,6 +9,15 @@ public class NotFoundException(
 
     public int EntityId { get; } = entityId;
 
-    public override string Message => $"{TranslateDictionary.EntityNameTranslations.GetValueOrDefault(EntityName)}مورد نظر با شناسه:'{EntityId}' یافت نشد";
+    public override string Message
+    {
+        get 
+        {
+            var entityName = TranslateDictionary.EntityNameTranslations
+                .GetValueOrDefault(EntityName, EntityName);
+
+            return ErrorMessages.NotFound(entityName: entityName, entityId: EntityId);
+        }
+    }
 
 }

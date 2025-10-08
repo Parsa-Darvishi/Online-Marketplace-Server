@@ -1,20 +1,22 @@
 ﻿using OnlineMarketplace.Helpers.Source;
 
-namespace OnlineMarketplace.Helpers.Errors;
-
-public class EmptyOrNullException(
-    string entityName) : Exception
+namespace OnlineMarketplace.Helpers.Errors
 {
-    private readonly string _entityName = entityName;
-
-    public override string Message
+    public class EmptyOrNullException : Exception
     {
-        get
-        {
-                var translatedEntity = TranslateDictionary.EntityNameTranslations
-                    .GetValueOrDefault(_entityName, _entityName);
+        private readonly string _entityName;
 
-            return $"این موجودیت '{translatedEntity}' نمی‌تواند خالی یا نال باشد.";
+        public EmptyOrNullException(string entityName)
+        {
+            _entityName = entityName;
+        }
+
+        public override string Message
+        {
+            get
+            {
+                return ErrorMessages.InvalidStringType(_entityName);
+            }
         }
     }
 }

@@ -83,7 +83,7 @@ public class ProductCategoryService(
         }
         catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx && sqlEx.Number == 547)
         {
-            throw new DependedObjectsNotFound(nameof(ProductCategory), nameof(ProductCategory));
+            throw new DependedObjectsNotFoundException(nameof(ProductCategory), nameof(ProductCategory));
         }
         catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx &&
         (sqlEx.Number == 2601 || sqlEx.Number == 2627))

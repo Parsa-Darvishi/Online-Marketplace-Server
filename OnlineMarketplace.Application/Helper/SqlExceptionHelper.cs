@@ -1,17 +1,19 @@
 ﻿using Microsoft.Data.SqlClient;
+using OnlineMarketplace.Helpers.Source;
 using System.Text.RegularExpressions;
 
 namespace OnlineMarketplace.Application.Helper
 {
     public static class SqlExceptionHelper
     {
+
         public static string ParseUniqueIndexError(SqlException ex)
         {
-            if (ex == null) return "ستون ناشناخته";
-
+            if (ex == null) return TranslateDictionary.EntityNameTranslations.GetValueOrDefault("UnknownIndex", "شاخص ناآشنا");
+         
             var message = ex.Message ?? string.Empty;
-
             string? indexName = null;
+
 
             var patterns = new[]
             {
@@ -36,73 +38,42 @@ namespace OnlineMarketplace.Application.Helper
                 if (alt.Success) indexName = alt.Groups[1].Value;
             }
 
-            indexName ??= "ستون ناشناخته";
+            if (string.IsNullOrWhiteSpace(indexName))
+                return TranslateDictionary.EntityNameTranslations.GetValueOrDefault("UnknownIndex", "شاخص نا‌آشنا");
 
-            var mapping = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
-            {
-                { "Title", "عنوان" },
-                { "Name", "نام" },
-                { "Slug", "اسلاگ" },
-                { "Description", "توضیحات" },
-                { "PhoneNumber", "شماره تلفن" },
-                { "NationalCode", "کد ملی" },
-                { "PersonnelCode", "کد پرسنلی" },
-                { "UnitName", "نام واحد" },
-                { "VendorName", "نام فروشنده" },
-                { "ColorName", "نام رنگ" },
-                { "ColorCode", "کد رنگ"},
-                { "IX_Colors_ColorCode", "کد رنگ" },
-                { "PrefixNumber", "پیش شماره" },
-                { "Email", "ایمیل" },
-                { "Username", "نام کاربری" },
-                { "Code", "کد" },
-                { "Number", "شماره" },
-                { "ProductTitle", "عنوان محصول" },
-                { "ProductName", "نام محصول" },
-                { "CategoryName", "نام دسته‌بندی" }
-            };
-
-            if (mapping.TryGetValue(indexName, out var field))
+            if (TranslateDictionary.EntityNameTranslations.TryGetValue(indexName, out var field))
                 return field;
 
             var parts = indexName.Split(new[] { "__", "_" }, System.StringSplitOptions.RemoveEmptyEntries);
-            field = parts.Select(p => mapping.TryGetValue(p, out var f) ? f : null)
+            field = parts.Select(p => TranslateDictionary.EntityNameTranslations.TryGetValue(p, out var f) ? f : null)
                          .FirstOrDefault(f => f != null);
 
-            return field ?? "ستون ناشناخته";
+            return field ?? TranslateDictionary.EntityNameTranslations.GetValueOrDefault("UnknownIndex", "شاخص نا‌آشنا");
         }
 
         public static string ParseForeignKeyError(SqlException ex)
         {
-            if (ex == null) return "موجودیت ناشناخته";
+            if (ex == null) return TranslateDictionary.EntityNameTranslations.GetValueOrDefault("Unknown", "موجودیت ناشناخته");
 
             var message = ex.Message ?? string.Empty;
 
-            var mapping = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
-            {
-                { "Unit", "واحد" },
-                { "Color", "رنگ" },
-                { "Category", "دسته‌بندی" },
-                { "Tag", "تگ" },
-                { "Product", "محصول" },
-                { "City", "شهر" },
-                { "Province", "استان" }
-            };
-
-            var entity = mapping.Keys
-                .Select(k => message.Contains(k, System.StringComparison.OrdinalIgnoreCase) ? mapping[k] : null)
-                .FirstOrDefault(f => f != null);
+            // جستجو مستقیم در دیکشنری
+            var entity = TranslateDictionary.EntityNameTranslations
+                        .Where(kv => message.Contains(kv.Key, System.StringComparison.OrdinalIgnoreCase))
+                        .Select(kv => kv.Value)
+                        .FirstOrDefault();
 
             if (entity != null) return entity;
 
+            // بررسی بخش‌های پیام خطا
             var parts = Regex.Split(message, @"[_\s]+");
-            entity = parts.Select(p => mapping.TryGetValue(p, out var e) ? e : null)
+            entity = parts.Select(p => TranslateDictionary.EntityNameTranslations.TryGetValue(p, out var e) ? e : null)
                           .FirstOrDefault(e => e != null);
 
-            return entity ?? "موجودیت ناشناخته";
+            return entity ?? TranslateDictionary.EntityNameTranslations.GetValueOrDefault("Unknown", "موجودیت ناشناخته");
         }
-    
-}
+
+    }
 }
 
 

@@ -25,7 +25,7 @@ public static class ColorMutation
             await service.AddAsync(input, ct);
             return new ResultIdPayload(0);
         }
-        catch (DependedObjectsNotFound ex)
+        catch (DependedObjectsNotFoundException ex)
         {
             return new(new NotFoundError(ex.Message));
         }
@@ -34,6 +34,7 @@ public static class ColorMutation
             return new(new UnknownError(ex.Message));
         }
     }
+
     [UseMutationConvention(
     InputTypeName = nameof(UpdateColorInput),
     PayloadFieldName = "result")]
@@ -50,7 +51,7 @@ public static class ColorMutation
             await service.UpdateAsync(input, ct);
             return new ResultIdPayload(input.Id);
         }
-        catch (DependedObjectsNotFound ex)
+        catch (DependedObjectsNotFoundException ex)
         {
             return new(new NotFoundError(ex.Message));
         }

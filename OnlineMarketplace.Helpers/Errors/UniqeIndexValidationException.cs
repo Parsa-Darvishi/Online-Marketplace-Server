@@ -1,28 +1,19 @@
 using OnlineMarketplace.Helpers.Source;
 
-namespace OnlineMarketplace.Helpers.Errors;
-
-public class UniqueIndexValidationException(
-    string entityName,
-    string propertyName) : Exception
+namespace OnlineMarketplace.Helpers.Errors
 {
-    private string EntityName { get; } = entityName;
-    private string PropertyName { get; } = propertyName;
-
-    public override string Message
+    public class UniqueIndexValidationException : Exception
     {
-        get
-        {
-            var entity = TranslateDictionary
-                .EntityNameTranslations
-                .GetValueOrDefault(EntityName, EntityName);
-            
-            var property = TranslateDictionary
-                .EntityNameTranslations
-                .GetValueOrDefault(PropertyName, PropertyName); 
+        public string EntityName { get; }
+        public string PropertyName { get; }
 
-            return $"برای '{entity}' مقدار {property} باید یکتا باشد. ";
+        public UniqueIndexValidationException(string entityName, string propertyName)
+        {
+            EntityName = entityName;
+            PropertyName = propertyName;
         }
 
+        public override string Message =>
+            ErrorMessages.UniqueIndexValidation(EntityName, PropertyName);
     }
 }

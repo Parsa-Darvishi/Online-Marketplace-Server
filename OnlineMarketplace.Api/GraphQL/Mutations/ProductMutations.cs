@@ -32,7 +32,7 @@ public static class ProductMutations
             await service.AddAsync(input, ct);
             return new ResultIdPayload(0);
         }
-        catch (DependedObjectsNotFound ex)
+        catch (DependedObjectsNotFoundException ex)
         {
             return new(new NotFoundError(ex.Message));
         }
@@ -68,7 +68,7 @@ public static class ProductMutations
             await service.UpdateAsync(input, ct);
             return new ResultIdPayload(input.Id);
         }
-        catch (DependedObjectsNotFound ex)
+        catch (DependedObjectsNotFoundException ex)
         {
             return new(new NotFoundError(ex.Message));
         }
@@ -118,7 +118,7 @@ public static class ProductMutations
 
     [Error<FileExtensionNotAllowedException>]
     [Error<NotFoundError>]
-    [Error<uniquefi>]
+    [Error<UnknownError>]
     public static async Task<FieldResult<ResultIdPayload>> UploadProductImageAsync(
         [ID<Product>] int id,
         IFile file,
@@ -138,7 +138,7 @@ public static class ProductMutations
 
             await using var stream = file.OpenReadStream();
             product.ImageAdresses.Add(await imageStorage.SaveImageAsync(file.Name, stream, ct));
-            await productService.UpdateAsync(product, ct);
+           // await productService.UpdateAsync(product, ct);
             return new ResultIdPayload(id);
         }
         catch (UniqueIndexValidationException ex)

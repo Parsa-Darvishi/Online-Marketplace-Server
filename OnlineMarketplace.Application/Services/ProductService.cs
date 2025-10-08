@@ -41,7 +41,7 @@ public class ProductService(
         entity.Tags = tags;
 
         if (entity.Tags.Count < input.TagIds.Count)
-            throw new DependedObjectsNotFound(nameof(Product), nameof(Tag));
+            throw new DependedObjectsNotFoundException(nameof(Product), nameof(Tag));
 
         await productRepository.AddAsync(entity, ct);
 
@@ -59,7 +59,7 @@ public class ProductService(
                 dependedObject = "Color";
             else if (sqlEx.Message.Contains("Category"))
                 dependedObject = "ProductCategory";
-            throw new DependedObjectsNotFound(nameof(Product), dependedObject);
+            throw new DependedObjectsNotFoundException(nameof(Product), dependedObject);
 
         }
         catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx &&
@@ -110,7 +110,7 @@ public class ProductService(
 
         var missingTagIds = tagIds.Except(tagEntities.Select(t => t.Id)).ToList();
         if (missingTagIds.Any())
-            throw new DependedObjectsNotFound(nameof(Tag), $"تگ ها پیدا نشدند: {string.Join(",", missingTagIds)}");
+            throw new DependedObjectsNotFoundException(nameof(Tag), $"تگ ها پیدا نشدند: {string.Join(",", missingTagIds)}");
 
         try
         {
@@ -149,7 +149,7 @@ public class ProductService(
             if (sqlEx.Number == 547)
             {
                 var dependedObject = SqlExceptionHelper.ParseForeignKeyError(sqlEx);
-                throw new DependedObjectsNotFound(nameof(Product), dependedObject);
+                throw new DependedObjectsNotFoundException(nameof(Product), dependedObject);
             }
 
             // Unique index violation

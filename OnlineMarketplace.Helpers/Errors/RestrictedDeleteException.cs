@@ -1,24 +1,19 @@
 ﻿using OnlineMarketplace.Helpers.Source;
 
-namespace OnlineMarketplace.Helpers.Errors;
-
-public class RestrictedDeleteException : Exception
+namespace OnlineMarketplace.Helpers.Errors
 {
-    private readonly string _entityName;
-    private readonly string FieldName;
-    public RestrictedDeleteException(string entityName, string fieldName)
+    public class RestrictedDeleteException : Exception
     {
-        _entityName = entityName;
-        FieldName = fieldName;
-    }   
+        public string EntityName { get; }
+        public string FieldName { get; }
 
-    public override string Message
-    {
-        get
+        public RestrictedDeleteException(string entityName, string fieldName)
         {
-            var fieldName = TranslateDictionary.EntityNameTranslations.GetValueOrDefault(FieldName);
-            var entityName = TranslateDictionary.EntityNameTranslations.GetValueOrDefault(_entityName);
-            return $"برای حذف '{entityName}' ابتدا باید '{fieldName}' را حذف نمایید.";
+            EntityName = entityName;
+            FieldName = fieldName;
         }
+
+        public override string Message =>
+            ErrorMessages.RestrictedDelete(EntityName, FieldName);
     }
 }

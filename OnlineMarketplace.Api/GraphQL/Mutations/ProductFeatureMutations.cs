@@ -28,7 +28,7 @@ public static class ProductFeatureMutations
             await service.AddAsync(input, ct);
             return new ResultIdPayload(0);
         }
-        catch (DependedObjectsNotFound ex)
+        catch (DependedObjectsNotFoundException ex)
         {
             return new(new NotFoundError(ex.Message));
         }
@@ -69,7 +69,7 @@ public static class ProductFeatureMutations
             await service.UpdateAsync(input, ct);
             return new ResultIdPayload(input.Id);
         }
-        catch (DependedObjectsNotFound ex)
+        catch (DependedObjectsNotFoundException ex)
         {
             return new(new NotFoundError(ex.Message));
         }

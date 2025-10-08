@@ -5,6 +5,8 @@ public static class TranslateDictionary
     public static IReadOnlyDictionary<string, string> EntityNameTranslations { get; set; }
         = new Dictionary<string, string>()
         {
+        #region [Translate English To Persian]
+
             { "CityDTO", "شهر" },
             { "ColorDTO", "رنگ" },
             { "LoginDTO", "ورود" },
@@ -29,6 +31,7 @@ public static class TranslateDictionary
             { "Vendor", "فروشنده" },
             { "Product", "محصول" },
             { "ProductFeature", "ویژگی محصول" },
+            {"Id", "آیدی یا شناسه یکتا" },
 
             {"ColorName", "نام رنگ" },
             {"ColorCode", "کد رنگ" },
@@ -51,5 +54,16 @@ public static class TranslateDictionary
             {"UnknownIndex", "شاخص نا‌آشنا"},
             { "Slug", "اسلاگ" },
             { "UnitName", "نام واحد" },
+
+            {"InvalidStringType", "این موجودیت {0} نمی‌تواند خالی یا نال باشد."},
+            {"DeleteConflict", "این موجودیت {0} با این شناسه {1} نمی‌تواند حذف شود زیرا در جای دیگری اضافه شده."},
+            {"NotFound","برای این موجودیت {0} شناسه یکتا با این عدد {1} پیدا نشد." },
+            {"UniqueIndexValidation", "مقدار این موجودیت {0} برای {1} باید یکتا باشد." },
+            {"RestrictedDelete", "برای حذف {0} ابتدا باید {1} حذف شود." },
+            {"DependedObjectNotFound", "این موجودیت {0} به دلیل وابستگی به {1} پیدا نشد." },
+            {"UniqueIndex", "برای {0} مقدار {1} باید یکتا باشد." }
+
+
+#endregion
         };
 }
