@@ -11,6 +11,8 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddHttpContextAccessor();
+
 builder.Services.AddAutoMapper(cfg =>
 {
     cfg.AddExpressionMapping();
@@ -43,7 +45,6 @@ builder.Services
             }
     );
 
-builder.Services.AddHttpContextAccessor();
 builder.Services.AddAuthorization();
 
 
@@ -72,6 +73,8 @@ builder.Services
 var app = builder.Build();
 
 app.UseCors("AllowFrontend");
+
+app.UseStaticFiles();
 
 app.UseAuthentication();
 app.UseAuthorization();

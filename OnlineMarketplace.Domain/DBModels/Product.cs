@@ -21,4 +21,6 @@ public class Product : BaseModel
 
     public ICollection<string> ImageAdresses { get; set; } = [];
 
+    public string ThumbnailAddress { get; set; } = default!;
+
 }

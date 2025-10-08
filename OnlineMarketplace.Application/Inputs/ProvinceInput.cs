@@ -2,7 +2,7 @@
 
 namespace OnlineMarketplace.Application.Inputs;
 
-[InputObjectType]
+//[InputObjectType]
 public class CreateNewProvinceInput
 {
     public string Name { get; set; } = default!;
@@ -10,7 +10,7 @@ public class CreateNewProvinceInput
 
 }
 
-[InputObjectType]
+//[InputObjectType]
 public class UpdateProvinceInput
 {
     public int Id { get; set; }

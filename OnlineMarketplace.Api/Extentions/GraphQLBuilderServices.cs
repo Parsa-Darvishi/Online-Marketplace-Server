@@ -14,6 +14,8 @@ public static class GraphQLBuilderServices
             .AddSorting()
             .AddProjections()
             .AddApiTypes()
+            .AddType<UploadType>()
+            .AddApplicationTypes()
             
 
             .ModifyPagingOptions(opt =>

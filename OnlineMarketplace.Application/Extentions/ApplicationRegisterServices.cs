@@ -18,6 +18,7 @@ public static class ApplicationRegisterServices
             .AddScoped<IColorService, ColorService>()
             .AddScoped<IProductService, ProductService>()
             .AddScoped<IProvinceService, ProvinceService>()
+            .AddScoped<IImageStorageService, ImageStorageService>()
             .AddScoped<IProductFeatureService, ProductFeatureService>()
             .AddScoped<IProductCategoryService, ProductCategoryService>();
 

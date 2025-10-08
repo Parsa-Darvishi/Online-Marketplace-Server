@@ -18,5 +18,13 @@ public class ProductDTO : BaseDTO
     public virtual UnitDTO Unit { get; set; } = default!;
 
     public virtual ICollection<TagDTO> Tags { get; set; } = default!;
-    public ICollection<string> ImageAdresses { get; set; } = [];
+
+    public ICollection<string> ImageAddressses { get; set; } = [];
+
+    public string ThumbnailAdress { get; set; } = default!;
+
+    //public ICollection<Uri> ImageUris =>
+    //    ImageAddresses.Select(address => new Uri($"/images/{address}", UriKind.Absolute)).ToList();
+
+    //public Uri ThumbnailUri => new($"/images/{ThumbnailAddress}", UriKind.Relative);
 }

@@ -12,11 +12,10 @@ public class GenericRepository<TEntity>(
     ApplicationDbContext context, IMapper mapper) : IGenericRepository<TEntity>
     where TEntity : BaseModel
 {
-    public IQueryable<TEntity> GetAll() => context.Set<TEntity>().AsNoTracking();
+    public IQueryable<TEntity> GetAll() => context.Set<TEntity>();
 
     public IQueryable<TDto> GetAll<TDto>() =>
         context.Set<TEntity>()
-            .AsNoTracking()
             .ProjectTo<TDto>(mapper.ConfigurationProvider);
 
     public async Task<TEntity?> GetByIdAsync(int id, CancellationToken cancellationToken = default) =>
@@ -28,7 +27,6 @@ public class GenericRepository<TEntity>(
     )
     {
         return await context.Set<TEntity>()
-            .AsNoTracking()
             .Where(e => e.Id == id)
             .ProjectTo<TDto>(mapper.ConfigurationProvider)
             .FirstOrDefaultAsync(cancellationToken);

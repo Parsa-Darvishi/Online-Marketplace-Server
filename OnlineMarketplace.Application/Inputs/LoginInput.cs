@@ -2,7 +2,7 @@
 
 namespace OnlineMarketplace.Application.Inputs;
 
-[InputObjectType]
+//[InputObjectType]
 public class LoginByUserNameInput
 {
     public string UserName { get; set; } = default!;
