@@ -89,6 +89,7 @@ public class ProductService(
     public IQueryable<ProductDTO> GetById(int id)
         => productRepository.GetAll().Where(x => x.Id == id)
         .ProjectTo<ProductDTO>(mapper.ConfigurationProvider);
+
     public async Task<int> UpdateAsync(UpdateProductInput input, CancellationToken ct)
     {
         if (string.IsNullOrWhiteSpace(input.Title))
@@ -96,45 +97,27 @@ public class ProductService(
         if (string.IsNullOrWhiteSpace(input.Description))
             throw new InvalidStringTypeException(nameof(input.Description));
 
-        var product = await productRepository.GetAll()
-            .Include(p => p.Tags)
-            .FirstOrDefaultAsync(p => p.Id == input.Id, ct);
-
-        if (product == null)
+        if (!await productRepository.GetAll()
+            .Where(x => x.Id == input.Id).AnyAsync(ct))
             throw new NotFoundException(nameof(Product), input.Id);
 
-        var tagIds = input.TagIds ?? Enumerable.Empty<int>();
         var tagEntities = await tagRepository.GetAll()
-            .Where(t => tagIds.Contains(t.Id))
+            .AsTracking()
+            .Where(t => input.TagIds.Contains(t.Id))
             .ToListAsync(ct);
 
-        var missingTagIds = tagIds.Except(tagEntities.Select(t => t.Id)).ToList();
+        var missingTagIds = input.TagIds.Except(tagEntities.Select(t => t.Id)).ToList();
         if (missingTagIds.Any())
             throw new DependedObjectsNotFoundException(nameof(Tag), $"تگ ها پیدا نشدند: {string.Join(",", missingTagIds)}");
 
-        try
-        {
-            mapper.Map(input, product);
-        }
-        catch (AutoMapperMappingException)
-        {
-            var productDto = mapper.Map<ProductDTO>(input);
-            mapper.Map(productDto, product);
-        }
+        var dto = mapper.Map<ProductDTO>(input);
+        var product = mapper.Map<Product>(dto);
 
-        var baseSlug = SlugHelper.GenerateSlug(product.Title);
-        var slug = baseSlug;
-        int suffix = 1;
-        while (await productRepository.GetAll().AnyAsync(p => p.Slug == slug && p.Id != product.Id, ct))
-        {
-            slug = $"{baseSlug}-{suffix}";
-            suffix++;
-        }
-        product.Slug = slug;
+        product.Tags = tagEntities;
 
-        product.Tags.Clear();
-        foreach (var tag in tagEntities)
-            product.Tags.Add(tag);
+        product.Slug = SlugHelper.GenerateSlug(product.Title);
+
+        product.ThumbnailAddress = "";
 
         productRepository.Update(product);
 
@@ -162,6 +145,21 @@ public class ProductService(
             throw;
         }
 
+    }
+
+    public async Task<int> AddImageAsync(string ImageAdress, int id, CancellationToken ct)
+    {
+        var product = await productRepository.GetAll()
+            .Where(x => x.Id == id)
+            .FirstOrDefaultAsync(ct);
+
+        if (product is null)
+            throw new NotFoundException(nameof(Product), id);
+
+        product.ImageAdresses.Add(ImageAdress);
+        productRepository.Update(product);
+        await productRepository.SaveChangesAsync(ct);
+        return id;
     }
 
     public async Task<int> DeleteAsync(int id, CancellationToken ct)

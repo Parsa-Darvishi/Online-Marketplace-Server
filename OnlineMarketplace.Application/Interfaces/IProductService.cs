@@ -10,5 +10,6 @@ public interface IProductService
     IQueryable<ProductDTO> GetAll();
     IQueryable<ProductDTO> GetById(int id);
     Task<int> UpdateAsync(UpdateProductInput input, CancellationToken ct);
+    Task<int> AddImageAsync(string ImageAdress, int id, CancellationToken ct);
     Task<int> DeleteAsync(int id, CancellationToken ct);
 }

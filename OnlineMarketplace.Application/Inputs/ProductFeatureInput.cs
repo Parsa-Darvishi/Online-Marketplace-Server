@@ -3,7 +3,7 @@ using OnlineMarketplace.Application.DTOs;
 
 namespace OnlineMarketplace.Application.Inputs;
 
-[InputObjectType]
+//[InputObjectType]
 public record CreateNewProductFeatureInput
 {
     public int ProductId { get; set; }
@@ -11,7 +11,7 @@ public record CreateNewProductFeatureInput
     public string Value { get; set; } = default!;
 }
 
-[InputObjectType]
+//[InputObjectType]
 public record UpdateProductFeatureInput
 {
     public int Id { get; set; }

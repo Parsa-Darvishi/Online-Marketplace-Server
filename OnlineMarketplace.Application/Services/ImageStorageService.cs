@@ -1,7 +1,5 @@
 ﻿using eShop.Catalog.Services.Errors;
 using OnlineMarketplace.Application.Interfaces;
-using OnlineMarketplace.Domain.DBModels;
-using System.Net.Http;
 
 namespace OnlineMarketplace.Application.Services;
 

@@ -2,14 +2,14 @@
 
 namespace OnlineMarketplace.Application.Inputs;
 
-[InputObjectType]
+//[InputObjectType]
 public class CreateNewCityInput
 {
     public int ProvinceId { get; set; }
     public string Name { get; set; } = default!;
 }
 
-[InputObjectType]
+//[InputObjectType]
 public class UpdateCityInput
 {
     public int Id { get; set; }

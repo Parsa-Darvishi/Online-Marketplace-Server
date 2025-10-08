@@ -2,8 +2,8 @@
 
 namespace OnlineMarketplace.Application.Inputs;
 
-[InputObjectType]
-public class CreateNewProductInput
+//[InputObjectType]
+public record CreateNewProductInput
 {
     public string Title { get; set; } = default!;
     public string Description { get; set; } = default!;
@@ -13,8 +13,8 @@ public class CreateNewProductInput
     public ICollection<int> TagIds { get; set; } = [];
 }
 
-[InputObjectType]
-public class UpdateProductInput
+//[InputObjectType]
+public record UpdateProductInput
 {
     public int Id { get; set; }
     public string Title { get; set; } = default!;

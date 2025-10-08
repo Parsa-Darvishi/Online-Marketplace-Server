@@ -13,6 +13,9 @@
     <PackageReference Include="HotChocolate" Version="15.1.10" />
     <PackageReference Include="HotChocolate.Data.AutoMapper" Version="15.1.10" />
     <PackageReference Include="HotChocolate.Data.EntityFramework" Version="15.1.10" />
+    <PackageReference Include="HotChocolate.Types" Version="15.1.10" />
+    <PackageReference Include="HotChocolate.Types.Analyzers" Version="15.1.10" />
+    <PackageReference Include="Microsoft.AspNetCore.Http" Version="2.3.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Proxies" Version="9.0.9" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="9.0.9" />
   </ItemGroup>

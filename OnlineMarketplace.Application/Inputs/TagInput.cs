@@ -3,14 +3,14 @@ using OnlineMarketplace.Domain.Enums;
 
 namespace OnlineMarketplace.Application.Inputs;
 
-[InputObjectType]
+//[InputObjectType]
 public class CreateNewTagInput
 {
     public string Name { get; set; } = default!;
     public ActiveStatus Status { get; set; } = ActiveStatus.Active;
 }
 
-[InputObjectType]
+//[InputObjectType]
 public class UpdateTagInput
 {
     public int Id { get; set; }
