@@ -9,7 +9,7 @@ public class ProductDTO : BaseDTO
     public string Description { get; set; } = default!;
     public string Slug { get; set; } = default!;
 
-    public virtual ICollection<ProductFeatureDTO> Features { get; set; } = [];
+    public virtual ICollection<ProductFeatureDTO> Features { get; set; } = new List<ProductFeatureDTO>();
 
     public int CategoryId { get; set; }
     public virtual ProductCategoryDTO Category { get; set; } = default!;

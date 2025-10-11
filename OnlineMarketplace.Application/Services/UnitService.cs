@@ -144,13 +144,11 @@ public class UnitService(
             throw new InvalidStringTypeException(nameof(input.UnitName));
 
         var entity = await unitRepository.GetAll()
-          .FirstOrDefaultAsync(x => x.Id == input.Id, ct);
-
-        if (entity == null)
-            throw new NotFoundException(entityName: nameof(Unit), entityId: input.Id);
+            .FirstOrDefaultAsync(x => x.Id == input.Id, ct)
+            ?? throw new NotFoundException(nameof(Unit), input.Id);
 
         var dto = mapper.Map<UnitDTO>(input);
-        entity =  mapper.Map<Unit>(dto);
+        mapper.Map(dto, entity);
 
         unitRepository.Update(entity);
 

@@ -16,6 +16,14 @@ public static class UnitQuery
      [Service] IUnitService service)
      => service.GetAll();
 
+    [UseProjection]
+    [UseFiltering]
+    [UseSorting]
+    [Authorize]
+    public static IQueryable<UnitDTO> GetAllUnitsNoPage(
+     [Service] IUnitService service)
+ => service.GetAll();
+
     [UseFirstOrDefault]
     [UseProjection]
     [UseFiltering]

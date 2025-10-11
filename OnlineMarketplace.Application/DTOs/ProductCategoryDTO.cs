@@ -1,6 +1,4 @@
-﻿using HotChocolate.Types;
-
-namespace OnlineMarketplace.Application.DTOs;
+﻿namespace OnlineMarketplace.Application.DTOs;
 
 [ObjectType]
 public class ProductCategoryDTO : BaseDTO

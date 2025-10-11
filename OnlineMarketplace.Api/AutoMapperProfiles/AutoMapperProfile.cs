@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using Microsoft.AspNetCore.Http;
 using OnlineMarketplace.Application.DTOs;
 using OnlineMarketplace.Application.Inputs;
 using OnlineMarketplace.Domain.DBModels;
@@ -11,7 +10,6 @@ public class AutoMapperProfile : Profile
 {
     public AutoMapperProfile()
     {
-
         CreateMap<CityDTO, City>()
             .ReverseMap();
 
@@ -28,6 +26,7 @@ public class AutoMapperProfile : Profile
             .ReverseMap();
 
         CreateMap<UnitDTO, Unit>()
+            .ForMember(dest => dest.Products, opt => opt.Ignore())
             .ReverseMap();
 
         CreateMap<UserDTO, User>()
@@ -46,10 +45,19 @@ public class AutoMapperProfile : Profile
             .ForMember(d => d.Children, opt => opt.MapFrom(s => s.Children));
 
         CreateMap<Product, ProductDTO>()
-           .ReverseMap();
+      .ForMember(dest => dest.Features, opt => opt.MapFrom(src => src.ProductFeatures));
 
         CreateMap<ProductFeature, ProductFeatureDTO>()
             .ReverseMap();
+
+        CreateMap<Feature, FeatureDTO>()
+            .ForMember(d => d.Id, opt => opt.MapFrom(s => s.Id))
+            .ForMember(d => d.Name, opt => opt.MapFrom(s => s.Name));
+
+
+        CreateMap<CreateNewFeatureInput, FeatureDTO>().ReverseMap();
+        CreateMap<UpdateFeatureInput, FeatureDTO>().ReverseMap(); 
+
 
         CreateMap<CreateNewProvinceInput, ProvinceDTO>();
         CreateMap<UpdateProvinceInput, ProvinceDTO>();

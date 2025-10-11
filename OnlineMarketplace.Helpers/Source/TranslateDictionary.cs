@@ -31,7 +31,7 @@ public static class TranslateDictionary
             { "Vendor", "فروشنده" },
             { "Product", "محصول" },
             { "ProductFeature", "ویژگی محصول" },
-            {"Id", "آیدی یا شناسه یکتا" },
+            { "Id", "آیدی یا شناسه یکتا" },
 
             {"ColorName", "نام رنگ" },
             {"ColorCode", "کد رنگ" },

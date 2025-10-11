@@ -22,7 +22,7 @@ public static class ProductQueries
     [Authorize]
     public static IQueryable<ProductDTO> GetAllProductsNoPage(
         [Service] IProductService service)
-        => service.GetAll();
+        =>  service.GetAll();
 
     [UseFirstOrDefault]
     [UseProjection]

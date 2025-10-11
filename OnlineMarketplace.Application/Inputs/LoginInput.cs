@@ -1,6 +1,4 @@
-﻿using HotChocolate.Types;
-
-namespace OnlineMarketplace.Application.Inputs;
+﻿namespace OnlineMarketplace.Application.Inputs;
 
 //[InputObjectType]
 public record LoginByUserNameInput

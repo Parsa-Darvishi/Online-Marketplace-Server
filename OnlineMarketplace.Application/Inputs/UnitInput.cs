@@ -9,6 +9,6 @@ public record CreateNewUnitInput
 //[InputObjectType]
 public record UpdateUnitInput
 {
-      public int Id { get; set; }
+   public int Id { get; set; }
     public string UnitName { get; set; } = default!;
 }

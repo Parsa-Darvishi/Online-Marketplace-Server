@@ -32,7 +32,8 @@ public class ProductFeatureService(
     }
 
     public IQueryable<ProductFeatureDTO> GetAll()
-        => productFeatureRepository.GetAll<ProductFeatureDTO>();
+         => productFeatureRepository.GetAll<ProductFeatureDTO>();
+
 
     public IQueryable<ProductFeatureDTO> GetById(int id)
         => productFeatureRepository.GetAll()

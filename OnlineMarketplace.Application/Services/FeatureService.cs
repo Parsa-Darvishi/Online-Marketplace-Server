@@ -56,8 +56,10 @@ public class FeatureService(
 
     public IQueryable<FeatureDTO> GetAll()
     {
+        //return featureRepository.GetAll()
+        //     .ProjectTo<FeatureDTO>(mapper.ConfigurationProvider);
         return featureRepository.GetAll()
-             .ProjectTo<FeatureDTO>(mapper.ConfigurationProvider);
+         .Select(f => new FeatureDTO { Id = f.Id, Name = f.Name });
     }
 
     public IQueryable<FeatureDTO> GetById(int id)

@@ -39,10 +39,10 @@ public class ProductService(
         if (imageService.GetFilePath(input.ThumbnailAddress) is null)
             throw new DependedObjectsNotFoundException(nameof(Product), nameof(dto.ThumbnailAddress));
 
-        foreach(var image in input.ImageAddresses)
+        foreach (var image in input.ImageAddresses)
         {
             if (imageService.GetFilePath(image) is null)
-                throw new DependedObjectsNotFoundException(nameof(Product),nameof(dto.ImageAddresses));
+                throw new DependedObjectsNotFoundException(nameof(Product), nameof(dto.ImageAddresses));
         }
 
         var entity = mapper.Map<Product>(dto);
@@ -107,7 +107,13 @@ public class ProductService(
     }
 
     public IQueryable<ProductDTO> GetAll()
-        => productRepository.GetAll<ProductDTO>();
+    =>productRepository.GetAll().ProjectTo<ProductDTO>(mapper.ConfigurationProvider);
+    //=> productRepository.GetAll()
+    //    .AsNoTracking()
+    //    .Include(p => p.ProductFeatures).ThenInclude(pf => pf.Feature)
+    //    .Include(p => p.Tags)
+    //    .Include(p => p.Category)
+    //    .ProjectTo<ProductDTO>(mapper.ConfigurationProvider);
 
     public IQueryable<ProductDTO> GetById(int id)
         => productRepository.GetAll().Where(x => x.Id == id)
