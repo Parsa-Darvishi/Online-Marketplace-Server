@@ -17,8 +17,6 @@ public class ProductFeatureService(
 {
     public async Task AddAsync(CreateNewProductFeatureInput input, CancellationToken ct)
     {
-        //if (string.IsNullOrWhiteSpace(input.Name))
-        //    throw new InvalidNameException();
         if (string.IsNullOrWhiteSpace(input.Value))
             throw new InvalidStringTypeException(input.Value);
 
@@ -41,8 +39,6 @@ public class ProductFeatureService(
 
     public async Task<int> UpdateAsync(UpdateProductFeatureInput input, CancellationToken ct)
     {
-        //if (string.IsNullOrWhiteSpace(input.Name))
-        //    throw new InvalidNameException();
         if (string.IsNullOrWhiteSpace(input.Value))
             throw new InvalidStringTypeException(input.Value);
 

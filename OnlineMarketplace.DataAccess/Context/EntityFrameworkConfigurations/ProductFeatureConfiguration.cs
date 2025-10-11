@@ -13,17 +13,17 @@ public class ProductFeatureConfiguration : IEntityTypeConfiguration<ProductFeatu
                .HasMaxLength(256);
 
         builder.HasOne(pf => pf.Product)
-       .WithMany(p => p.Features)
-       .HasForeignKey(pf => pf.ProductId)
-       .OnDelete(DeleteBehavior.Restrict);
+               .WithMany(p => p.ProductFeatures)
+               .HasForeignKey(pf => pf.ProductId)
+               .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasOne(pf => pf.Feature)
-       .WithMany(f => f.ProductFeatures)
-       .HasForeignKey(pf => pf.FeatureId)
-       .OnDelete(DeleteBehavior.Cascade);
+               .WithMany(f => f.ProductFeatures)
+               .HasForeignKey(pf => pf.FeatureId)
+               .OnDelete(DeleteBehavior.Cascade);
 
         builder.HasIndex(pf => new { pf.ProductId, pf.FeatureId })
-       .IsUnique();
+                .IsUnique();
 
         builder.HasIndex(pf => pf.Value);
     }

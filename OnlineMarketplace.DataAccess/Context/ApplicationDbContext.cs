@@ -20,6 +20,7 @@ public class ApplicationDbContext : DbContext
     public DbSet<ProductCategory> ProductCategories { get; set; }
     public DbSet<Product> Products { get; set; }
     public DbSet<ProductFeature> ProductFeatures { get; set; }
+    public DbSet<Feature> Features { get; set; }
 
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

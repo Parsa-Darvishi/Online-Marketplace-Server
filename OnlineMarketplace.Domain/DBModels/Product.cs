@@ -6,7 +6,7 @@ public class Product : BaseModel
     public string Description { get; set; } = default!;
     public string Slug { get; set; } = default!;
 
-    public virtual ICollection<ProductFeature> Features { get; set; } = [];
+    public virtual ICollection<ProductFeature> ProductFeatures { get; set; } = [];
 
     public int CategoryId { get; set; }
     public virtual ProductCategory Category { get; set; } = default!;
