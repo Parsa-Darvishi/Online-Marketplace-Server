@@ -5,14 +5,14 @@ using OnlineMarketplace.Application.Interfaces;
 namespace OnlineMarketplace.Api.GraphQL.Queries;
 
 [QueryType]
-public class FeatureQueries
+public static class FeatureQueries
 {
     [Authorize]
     [UsePaging]
     [UseProjection]
     [UseFiltering]
     [UseSorting]
-    public static IQueryable<FeatureDTO> GetAllCities(
+    public static IQueryable<FeatureDTO> GetAllFeatures(
        [Service] IFeatureService service)
        => service.GetAll();
 
@@ -20,7 +20,7 @@ public class FeatureQueries
     [UseProjection]
     [UseFiltering]
     [UseSorting]
-    public static IQueryable<FeatureDTO> GetAllCitiesNoPage(
+    public static IQueryable<FeatureDTO> GetAllFeaturesNoPage(
         [Service] IFeatureService service)
         => service.GetAll();
 

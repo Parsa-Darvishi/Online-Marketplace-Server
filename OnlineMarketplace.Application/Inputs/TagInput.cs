@@ -1,17 +1,16 @@
-﻿using HotChocolate.Types;
-using OnlineMarketplace.Domain.Enums;
+﻿using OnlineMarketplace.Domain.Enums;
 
 namespace OnlineMarketplace.Application.Inputs;
 
 //[InputObjectType]
-public class CreateNewTagInput
+public record CreateNewTagInput
 {
     public string Name { get; set; } = default!;
     public ActiveStatus Status { get; set; } = ActiveStatus.Active;
 }
 
 //[InputObjectType]
-public class UpdateTagInput
+public record UpdateTagInput
 {
     public int Id { get; set; }
     public string Name { get; set; } = default!;

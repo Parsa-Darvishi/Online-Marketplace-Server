@@ -1,5 +1,4 @@
 ﻿using HotChocolate.Types;
-using OnlineMarketplace.Domain.DBModels;
 using OnlineMarketplace.Domain.Enums;
 
 namespace OnlineMarketplace.Application.DTOs;

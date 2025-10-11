@@ -1,16 +1,14 @@
-﻿using HotChocolate.Types;
-
-namespace OnlineMarketplace.Application.Inputs;
+﻿namespace OnlineMarketplace.Application.Inputs;
 
 //[InputObjectType]
-public class CreateNewCityInput
+public record CreateNewCityInput
 {
     public int ProvinceId { get; set; }
     public string Name { get; set; } = default!;
 }
 
 //[InputObjectType]
-public class UpdateCityInput
+public record UpdateCityInput
 {
     public int Id { get; set; }
     public int ProvinceId { get; set; }

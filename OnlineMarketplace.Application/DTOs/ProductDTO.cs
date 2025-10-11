@@ -1,5 +1,8 @@
-﻿namespace OnlineMarketplace.Application.DTOs;
+﻿using HotChocolate.Types;
 
+namespace OnlineMarketplace.Application.DTOs;
+
+[ObjectType]
 public class ProductDTO : BaseDTO
 {
     public string Title { get; set; } = default!;

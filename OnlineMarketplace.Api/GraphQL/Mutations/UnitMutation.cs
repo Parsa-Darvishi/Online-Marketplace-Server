@@ -11,8 +11,8 @@ public static class UnitMutation
 {
 
     [UseMutationConvention(
-        InputTypeName = nameof(CreateNewUnitInput),
-        PayloadFieldName = "result")]
+       InputTypeName = nameof(CreateNewUnitInput),
+       PayloadFieldName = "result")]
     [Error<UnknownError>]
     [Error<NotFoundError>]
     [Authorize]
@@ -38,7 +38,7 @@ public static class UnitMutation
 
     [UseMutationConvention(
        InputTypeName = nameof(UpdateUnitInput),
-        PayloadFieldName = "result")]
+       PayloadFieldName = "result")]
     [Error<UnknownError>]
     [Error<NotFoundError>]
     [Authorize]

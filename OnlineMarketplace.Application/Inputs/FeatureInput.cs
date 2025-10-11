@@ -1,11 +1,11 @@
 ﻿namespace OnlineMarketplace.Application.Inputs;
 
-public class CreateNewFeatureInput
+public record CreateNewFeatureInput
 {
     public string Name { get; set; } = default!;
 }
 
-public class UpdateFeatureInput
+public record UpdateFeatureInput
 {
     public int Id { get; set; }
     public string Name { get; set; } = default!;

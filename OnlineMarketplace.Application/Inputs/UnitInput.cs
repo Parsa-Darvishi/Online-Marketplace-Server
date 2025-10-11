@@ -1,15 +1,13 @@
-﻿using HotChocolate.Types;
-
-namespace OnlineMarketplace.Application.Inputs;
+﻿namespace OnlineMarketplace.Application.Inputs;
 
 //[InputObjectType]
-public class CreateNewUnitInput
+public record CreateNewUnitInput
 {
     public string UnitName { get; set; } = default!;
 }
 
 //[InputObjectType]
-public class UpdateUnitInput
+public record UpdateUnitInput
 {
       public int Id { get; set; }
     public string UnitName { get; set; } = default!;
