@@ -136,7 +136,7 @@ namespace OnlineMarketplace.DataAccess.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.PrimitiveCollection<string>("ImageAdresses")
+                    b.PrimitiveCollection<string>("ImageAddresses")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -620,7 +620,7 @@ namespace OnlineMarketplace.DataAccess.Migrations
                         .IsRequired();
 
                     b.HasOne("OnlineMarketplace.Domain.DBModels.Product", "Product")
-                        .WithMany("Features")
+                        .WithMany("ProductFeatures")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -698,7 +698,7 @@ namespace OnlineMarketplace.DataAccess.Migrations
 
             modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.Product", b =>
                 {
-                    b.Navigation("Features");
+                    b.Navigation("ProductFeatures");
                 });
 
             modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.ProductCategory", b =>

@@ -19,7 +19,7 @@ public class Product : BaseModel
 
     public virtual ICollection<Tag> Tags { get; set; } = default!;
 
-    public ICollection<string> ImageAdresses { get; set; } = [];
+    public ICollection<string> ImageAddresses { get; set; } = [];
 
     public string ThumbnailAddress { get; set; } = default!;
 

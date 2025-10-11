@@ -22,7 +22,7 @@ public class ProductDTO : BaseDTO
 
     public virtual ICollection<TagDTO> Tags { get; set; } = default!;
 
-    public ICollection<string> ImageAdresses { get; set; } = [];
+    public ICollection<string> ImageAddresses { get; set; } = [];
 
     public string ThumbnailAddress { get; set; } = default!;
 }

@@ -42,7 +42,7 @@ public class ProductService(
         foreach(var image in input.ImageAddresses)
         {
             if (imageService.GetFilePath(image) is null)
-                throw new DependedObjectsNotFoundException(nameof(Product),nameof(dto.ImageAdresses));
+                throw new DependedObjectsNotFoundException(nameof(Product),nameof(dto.ImageAddresses));
         }
 
         var entity = mapper.Map<Product>(dto);
@@ -144,7 +144,7 @@ public class ProductService(
         foreach (var image in input.ImageAddresses)
         {
             if (imageService.GetFilePath(image) is null)
-                throw new DependedObjectsNotFoundException(nameof(Product), nameof(dto.ImageAdresses));
+                throw new DependedObjectsNotFoundException(nameof(Product), nameof(dto.ImageAddresses));
         }
 
         var product = mapper.Map<Product>(dto);
@@ -190,7 +190,7 @@ public class ProductService(
         if (product is null)
             throw new NotFoundException(nameof(Product), id);
 
-        product.ImageAdresses.Add(ImageAdress);
+        product.ImageAddresses.Add(ImageAdress);
         productRepository.Update(product);
         await productRepository.SaveChangesAsync(ct);
         return id;
@@ -206,7 +206,7 @@ public class ProductService(
         if (product is null)
             throw new NotFoundException(nameof(City), id);
 
-        foreach (var address in product.ImageAdresses)
+        foreach (var address in product.ImageAddresses)
         {
             imageService.DeleteImage(address);
         }
