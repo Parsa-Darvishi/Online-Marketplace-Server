@@ -31,7 +31,7 @@ public class ProductCategoryService(
         {
             if (current.Id == categoryId)
                 throw new RestrictedUpdateException(RestrictedUpdateReason.CycleJoin);
-            if (current.ParentId == null) break;
+            if (current.ParentId == null) return;
             current = await productCategoryRepository.GetAll()
                 .Where(x => x.Id == current.ParentId.Value)
                 .FirstOrDefaultAsync(cancellationToken);
@@ -261,6 +261,7 @@ public class ProductCategoryService(
             .Where(x => x.Id == id).FirstOrDefaultAsync(ct);
         if (productCategory is null)
             throw new NotFoundException(nameof(ProductCategory), id);
+        Console.WriteLine($"deleting category {productCategory.Id} {productCategory.Children.ToList().Count}");
         productCategoryRepository.Delete(productCategory);
         try
         {
@@ -269,7 +270,14 @@ public class ProductCategoryService(
         catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx
                                            && sqlEx.Number == 547)
         {
-            throw new RestrictedDeleteException(nameof(ProductCategory), nameof(ProductCategory));
+            var dependedName = "Unknown";
+            if (sqlEx.Message.Contains("ProductCategory"))
+                dependedName = "ProductCategory";
+            else if (sqlEx.Message.Contains("Product"))
+                dependedName = "Product";
+
+
+            throw new RestrictedDeleteException(nameof(ProductCategory), dependedName);
         }
         return id;
     }
