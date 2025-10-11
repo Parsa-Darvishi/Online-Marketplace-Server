@@ -2,6 +2,7 @@
 using OnlineMarketplace.Api.GraphQL.Commons;
 using OnlineMarketplace.Application.Inputs;
 using OnlineMarketplace.Application.Interfaces;
+using OnlineMarketplace.Domain.DBModels;
 using OnlineMarketplace.Helpers.Errors;
 
 namespace OnlineMarketplace.Api.GraphQL.Mutations;
@@ -111,18 +112,13 @@ public static class ProductMutations
         }
     }
 
-    //[Error<FileExtensionNotAllowedException>]
-    [Error<NotFoundError>]
-<<<<<<< HEAD
-    [Error<UnknownError>]
-=======
     [Error<UniqueFieldValueError>]
     [Error<UnknownError>]
+    [Error<NotFoundError>]
     [UseMutationConvention(
         InputArgumentName = "input",
         PayloadFieldName = "result")]
     [Authorize]
->>>>>>> adb7c453ed75b63382f9f179f33277c803dcf648
     public static async Task<FieldResult<ResultIdPayload>> UploadProductImageAsync(
         int id,
         IFile file,
@@ -133,15 +129,15 @@ public static class ProductMutations
 
         try
         {
-
+            var product = productService.GetById(id).FirstOrDefault();
+            if (product is null)
+            {
+                throw new NotFoundException(nameof(Product), id);
+            }
             await using var stream = file.OpenReadStream();
-<<<<<<< HEAD
             product.ImageAdresses.Add(await imageStorage.SaveImageAsync(file.Name, stream, ct));
-           // await productService.UpdateAsync(product, ct);
-=======
             var imageAdress = await imageStorage.SaveImageAsync(file.Name, stream, ct);
             await productService.AddImageAsync(imageAdress, id, ct);
->>>>>>> adb7c453ed75b63382f9f179f33277c803dcf648
             return new ResultIdPayload(id);
         }
         catch (UniqueIndexValidationException ex)

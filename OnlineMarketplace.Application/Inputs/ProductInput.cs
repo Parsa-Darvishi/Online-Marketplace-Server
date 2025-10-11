@@ -1,10 +1,9 @@
-﻿using HotChocolate.Types;
-
-namespace OnlineMarketplace.Application.Inputs;
+﻿namespace OnlineMarketplace.Application.Inputs;
 
 //[InputObjectType]
 public record CreateNewProductInput
 {
+    public IFile Thumbnail { get; set; } = default!;
     public string Title { get; set; } = default!;
     public string Description { get; set; } = default!;
     public int CategoryId { get; set; }

@@ -11,13 +11,15 @@ using OnlineMarketplace.Domain.DBModels;
 using OnlineMarketplace.Helpers.Errors;
 using OnlineMarketplace.Helpers.Source;
 using System.Text.RegularExpressions;
+using Tag = OnlineMarketplace.Domain.DBModels.Tag;
 
 namespace OnlineMarketplace.Application.Services;
 
 public class ProductService(
     IMapper mapper,
     IGenericRepository<Product> productRepository,
-    IGenericRepository<Tag> tagRepository) : IProductService
+    IGenericRepository<Tag> tagRepository,
+    IImageStorageService imageService) : IProductService
 {
     public async Task AddAsync(CreateNewProductInput input, CancellationToken ct)
     {
@@ -29,6 +31,10 @@ public class ProductService(
         var dto = mapper.Map<ProductDTO>(input);
 
         dto.Slug = SlugHelper.GenerateSlug(name: dto.Title);
+
+
+        await using var stream = input.Thumbnail.OpenReadStream();
+        dto.ThumbnailAddress = await imageService.SaveImageAsync(input.Thumbnail.Name, stream, ct);
 
         var entity = mapper.Map<Product>(dto);
 
@@ -52,6 +58,7 @@ public class ProductService(
         }
         catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx && sqlEx.Number == 547)
         {
+            imageService.DeleteImage(dto.ThumbnailAddress);
             var dependedObject = "Unknown";
             if (sqlEx.Message.Contains("Unit"))
                 dependedObject = "Unit";
@@ -65,6 +72,8 @@ public class ProductService(
         catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx &&
         (sqlEx.Number == 2601 || sqlEx.Number == 2627))
         {
+            imageService.DeleteImage(dto.ThumbnailAddress);
+
             var message = sqlEx.Message;
             var match = Regex.Match(message, @"with unique index '(.+?)'");
 
@@ -80,6 +89,11 @@ public class ProductService(
                 indexName = "Unknown";
 
             throw new UniqueIndexValidationException(nameof(CityDTO), indexName);
+        }
+        catch
+        {
+            imageService.DeleteImage(dto.ThumbnailAddress);
+            throw;
         }
     }
 
@@ -116,8 +130,6 @@ public class ProductService(
         product.Tags = tagEntities;
 
         product.Slug = SlugHelper.GenerateSlug(product.Title);
-
-        product.ThumbnailAddress = "";
 
         productRepository.Update(product);
 
@@ -164,11 +176,20 @@ public class ProductService(
 
     public async Task<int> DeleteAsync(int id, CancellationToken ct)
     {
-        var province = await productRepository.GetAll()
+        var product = await productRepository.GetAll()
             .FirstOrDefaultAsync(x => x.Id == id, ct);
-        if (province is null)
+
+
+        if (product is null)
             throw new NotFoundException(nameof(City), id);
-        productRepository.Delete(province);
+        foreach (var address in product.ImageAdresses)
+        {
+            imageService.DeleteImage(address);
+        }
+
+        imageService.DeleteImage(product.ThumbnailAddress);
+
+        productRepository.Delete(product);
 
         try
         {
@@ -183,7 +204,7 @@ public class ProductService(
             else if (sqlEx.Message.Contains("Feature"))
                 dependedObject = nameof(ProductFeature);
 
-            throw new RestrictedDeleteException(nameof(productRepository), nameof(dependedObject));
+            throw new RestrictedDeleteException(nameof(Product),dependedObject);
         }
 
         return id;

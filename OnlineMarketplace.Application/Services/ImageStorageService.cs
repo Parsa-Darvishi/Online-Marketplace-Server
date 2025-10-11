@@ -1,12 +1,12 @@
-﻿using eShop.Catalog.Services.Errors;
-using OnlineMarketplace.Application.Interfaces;
+﻿using OnlineMarketplace.Application.Interfaces;
+using OnlineMarketplace.Helpers.Errors;
 
 namespace OnlineMarketplace.Application.Services;
 
 public class ImageStorageService : IImageStorageService
 {
     private readonly string _imageDirectory =
-        Path.Combine(Directory.GetCurrentDirectory(), "Images");
+        System.IO.Path.Combine(Directory.GetCurrentDirectory(), "/wwwroot/images");
     private readonly HashSet<string> _safeExtensions =
         [".jpg", ".jpeg", ".png", ".gif", ".bmp", ".tiff", ".webp",];
 
@@ -18,7 +18,7 @@ public class ImageStorageService : IImageStorageService
         ArgumentException.ThrowIfNullOrEmpty(name);
         ArgumentNullException.ThrowIfNull(stream);
 
-        var extension = Path.GetExtension(name);
+        var extension = System.IO.Path.GetExtension(name);
         if (!_safeExtensions.Contains(extension))
         {
             throw new FileExtensionNotAllowedException(extension);
@@ -29,8 +29,8 @@ public class ImageStorageService : IImageStorageService
             Directory.CreateDirectory(_imageDirectory);
         }
 
-        var fileName = $"{Guid.NewGuid():N}{Path.GetExtension(name)}";
-        var filePath = Path.Combine(_imageDirectory, fileName);
+        var fileName = $"{Guid.NewGuid():N}{System.IO.Path.GetExtension(name)}";
+        var filePath = System.IO.Path.Combine(_imageDirectory, fileName);
 
         await using var fileStream = File.Create(filePath);
         stream.Seek(0, SeekOrigin.Begin);
@@ -41,12 +41,21 @@ public class ImageStorageService : IImageStorageService
 
     public string? GetFilePath(string name)
     {
-        var filePath = Path.Combine(_imageDirectory, name);
+        var filePath = System.IO.Path.Combine(_imageDirectory, name);
         if (File.Exists(filePath))
         {
             return filePath;
         }
 
         return null;
+    }
+
+    public void DeleteImage(string name)
+    {
+        var filePath = System.IO.Path.Combine(_imageDirectory, name);
+        if (File.Exists(filePath))
+        {
+            File.Delete(filePath);
+        }
     }
 }

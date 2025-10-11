@@ -1,4 +1,4 @@
-namespace eShop.Catalog.Services.Errors;
+namespace OnlineMarketplace.Helpers.Errors;
 
 public class FileExtensionNotAllowedException(string extension)
     : Exception($"The file extension {extension} is not allowed.")

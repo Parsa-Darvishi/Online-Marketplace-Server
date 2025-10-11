@@ -6,6 +6,6 @@ public interface IImageStorageService
     string name,
     Stream stream,
     CancellationToken cancellationToken);
-
     public string? GetFilePath(string name);
+    void DeleteImage(string name);
 }
