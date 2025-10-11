@@ -37,6 +37,24 @@ public class ProductCategoryService(
         }
     }
 
+    private async Task<int> ComputeLevelAsync(int? parentId, CancellationToken ct)
+    {
+        if (parentId.HasValue)
+        {
+            var level = await productCategoryRepository.GetAll()
+                .Where(x => x.Id == parentId.Value)
+                .Select(x => x.Level)
+                .FirstOrDefaultAsync(ct);
+
+            Console.WriteLine($"level is {level}");
+            return level + 1;
+        }
+        else
+        {
+            return 1;
+        }
+    }
+
     /// <summary>
     /// Adds a new product category to the system.
     /// </summary>
@@ -58,20 +76,7 @@ public class ProductCategoryService(
         dto.Name = input.Name.Trim();
         dto.Slug = SlugHelper.GenerateSlug(name: input.Name);
 
-        if (input.ParentId.HasValue)
-        {
-            var level = await productCategoryRepository.GetAll()
-                .Where(x => x.Id == dto.ParentId)
-                .Select(x => x.Level)
-                .FirstOrDefaultAsync(ct);
-
-            Console.WriteLine($"level is {level}");
-            dto.Level = ++level;
-        }
-        else
-        {
-            dto.Level = 1;
-        }
+        dto.Level = await ComputeLevelAsync(input.ParentId, ct);
 
         var entity = mapper.Map<ProductCategory>(dto);
 
@@ -184,25 +189,16 @@ public class ProductCategoryService(
 
         if (string.IsNullOrWhiteSpace(input.Name))
             throw new InvalidNameException();
+
         input.Name = input.Name.Trim();
+
+        await EnsureNoCycleAsync(input.Id, input.ParentId, ct);
 
         var dto = mapper.Map<ProductCategoryDTO>(input);
         dto.Slug = SlugHelper.GenerateSlug(dto.Name);
 
-        if (input.ParentId.HasValue)
-        {
-            await EnsureNoCycleAsync(input.Id, input.ParentId, ct);
-            var level = await productCategoryRepository.GetAll()
-                .Where(x => x.Id == dto.ParentId)
-                .Select(x => x.Level)
-                .FirstOrDefaultAsync(ct);
+        dto.Level = await ComputeLevelAsync(input.ParentId, ct);
 
-            dto.Level = ++level;
-        }
-        else
-        {
-            dto.Level = 1;
-        }
         Console.WriteLine(dto.Level);
         var entity = mapper.Map<ProductCategory>(dto);
         productCategoryRepository.Update(entity);
