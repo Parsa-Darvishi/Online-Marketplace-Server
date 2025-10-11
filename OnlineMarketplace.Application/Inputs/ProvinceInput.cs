@@ -3,7 +3,7 @@
 namespace OnlineMarketplace.Application.Inputs;
 
 //[InputObjectType]
-public class CreateNewProvinceInput
+public record CreateNewProvinceInput
 {
     public string Name { get; set; } = default!;
     public string PrefixNumber { get; set; } = default!;
@@ -11,10 +11,9 @@ public class CreateNewProvinceInput
 }
 
 //[InputObjectType]
-public class UpdateProvinceInput
+public record UpdateProvinceInput
 {
     public int Id { get; set; }
     public string Name { get; set; } = default!;
     public string PrefixNumber { get; set; } = default!;
-
 }

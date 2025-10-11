@@ -3,7 +3,7 @@
 namespace OnlineMarketplace.Application.Inputs;
 
 //[InputObjectType]
-public class CreateNewProductCategoryInput
+public record CreateNewProductCategoryInput
 {
     public string Name { get; set; } = default!;
 
@@ -13,7 +13,7 @@ public class CreateNewProductCategoryInput
 }
 
 //[InputObjectType]
-public class UpdateProductCategoryInput
+public record UpdateProductCategoryInput
 {
     public int Id { get; set; }
 

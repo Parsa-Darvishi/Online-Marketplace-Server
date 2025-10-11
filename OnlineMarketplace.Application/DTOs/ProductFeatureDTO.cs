@@ -1,5 +1,8 @@
-﻿namespace OnlineMarketplace.Application.DTOs;
+﻿using HotChocolate.Types;
 
+namespace OnlineMarketplace.Application.DTOs;
+
+[ObjectType]
 public class ProductFeatureDTO : BaseDTO
 {
     public int ProductId { get; set; }

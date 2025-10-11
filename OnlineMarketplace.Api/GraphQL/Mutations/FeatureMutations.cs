@@ -7,7 +7,7 @@ using OnlineMarketplace.Helpers.Errors;
 namespace OnlineMarketplace.Api.GraphQL.Mutations;
 
 [MutationType]
-public class FeatureMutations
+public static class FeatureMutations
 {
     [UseMutationConvention(
   InputTypeName = nameof(CreateNewFeatureInput),

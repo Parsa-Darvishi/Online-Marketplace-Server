@@ -1,12 +1,12 @@
 ﻿namespace OnlineMarketplace.Application.Inputs;
 
-public class CreateNewColorInput
+public record CreateNewColorInput
 {
     public string ColorName { get; set; } = default!;
     public string ColorCode { get; set; } = default!;
 }
 
-public class UpdateColorInput
+public record UpdateColorInput
 {
     public int Id { get; set; }
     public string ColorName { get; set; } = default!;
