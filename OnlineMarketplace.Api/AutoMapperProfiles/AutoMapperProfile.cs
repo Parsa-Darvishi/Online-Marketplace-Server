@@ -42,7 +42,7 @@ public class AutoMapperProfile : Profile
 
         CreateMap<ProductCategory, ProductCategoryTreeDTO>()
             .IncludeBase<ProductCategory, ProductCategoryDTO>()
-            .ForMember(d => d.Children, opt => opt.MapFrom(s => s.Children));
+            .ForMember(d => d.Children, opt => opt.Ignore());
 
         CreateMap<Product, ProductDTO>()
       .ForMember(dest => dest.Features, opt => opt.MapFrom(src => src.ProductFeatures));

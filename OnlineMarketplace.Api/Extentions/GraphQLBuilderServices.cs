@@ -42,7 +42,7 @@ public static class GraphQLBuilderServices
         });
 
         // کویری های تو در تو 
-        builder.AddMaxExecutionDepthRule(10);
+        builder.AddMaxExecutionDepthRule(100);
 
         builder
             //.AddGlobalObjectIdentification()

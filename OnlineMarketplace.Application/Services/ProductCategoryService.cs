@@ -9,6 +9,7 @@ using OnlineMarketplace.DataAccess.Interfaces;
 using OnlineMarketplace.Domain.DBModels;
 using OnlineMarketplace.Helpers.Errors;
 using OnlineMarketplace.Helpers.Source;
+using System.Reflection.Metadata.Ecma335;
 using System.Text.RegularExpressions;
 using System.Threading;
 
@@ -119,32 +120,19 @@ public class ProductCategoryService(
     /// Retrieves all product categories from the system.
     /// </summary>
     /// <returns>An IQueryable containing ProductCategoryDTO objects representing all product categories.</returns>
-    public async Task<List<ProductCategoryTreeDTO>> GetAllTreeAsync(CancellationToken ct)
+    public async Task<List<ProductCategoryTreeDTO>> GetTreeAsync(CancellationToken cancellationToken)
     {
-        var entities = await productCategoryRepository.GetAll()
-            .AsNoTracking()
-            .OrderBy(c => c.Level)
-            .ThenBy(c => c.Name)
-            .ToListAsync(ct);
+        var items = await productCategoryRepository.GetAll()
+                        .OrderBy(c => c.Level).ThenBy(c => c.Name)
+                        .ToListAsync(cancellationToken);
 
-        var flatDtos = mapper.Map<List<ProductCategoryTreeDTO>>(entities);
+        var dict = items.ToDictionary(i => i.Id, mapper.Map<ProductCategoryTreeDTO>);
 
-        var dict = flatDtos.ToDictionary(d => d.Id);
+        foreach (var it in dict.Values)
+            if (it.ParentId != null && dict.TryGetValue(it.ParentId.Value, out var p))
+                p.Children.Add(it);
 
-        //foreach (var node in flatDtos)
-        //{
-        //    if (node.ParentId.HasValue && dict.TryGetValue(node.ParentId.Value, out var parent))
-        //    {
-        //        parent.Children.Add(node);
-        //    }
-        //}
-
-        var roots = dict.Values
-            .Where(x => x.ParentId == null)
-            .OrderBy(x => x.Name)
-            .ToList();
-
-        return roots;
+        return dict.Values.Where(x => x.ParentId == null).ToList();
     }
 
     /// <summary>

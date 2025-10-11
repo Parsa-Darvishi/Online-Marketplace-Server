@@ -31,7 +31,7 @@ public static class ProductCategoryQueries
     public static async Task<List<ProductCategoryTreeDTO>> GetAllProductCategoryTree(
         [Service] IProductCategoryService service,
         CancellationToken ct)
-        => await service.GetAllTreeAsync(ct);
+        => await service.GetTreeAsync(ct);
 
     [UseFirstOrDefault]
     [UseProjection]
