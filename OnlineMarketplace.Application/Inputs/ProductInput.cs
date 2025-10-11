@@ -3,7 +3,8 @@
 //[InputObjectType]
 public record CreateNewProductInput
 {
-    public IFile Thumbnail { get; set; } = default!;
+    public ICollection<string> ImageAddresses { get; set; } = [];
+    public string ThumbnailAddress { get; set; } = default!;
     public string Title { get; set; } = default!;
     public string Description { get; set; } = default!;
     public int CategoryId { get; set; }
@@ -16,6 +17,8 @@ public record CreateNewProductInput
 public record UpdateProductInput
 {
     public int Id { get; set; }
+    public ICollection<string> ImageAddresses { get; set; } = [];
+    public string ThumbnailAddress { get; set; } = default!;
     public string Title { get; set; } = default!;
     public string Description { get; set; } = default!;
     public int CategoryId { get; set; }

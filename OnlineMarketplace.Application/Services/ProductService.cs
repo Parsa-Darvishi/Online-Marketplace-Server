@@ -28,13 +28,22 @@ public class ProductService(
         if (string.IsNullOrWhiteSpace(input.Description))
             throw new InvalidStringTypeException(input.Title);
 
+        if (input.ImageAddresses.Count < 1)
+            throw new Exception();
+
         var dto = mapper.Map<ProductDTO>(input);
 
         dto.Slug = SlugHelper.GenerateSlug(name: dto.Title);
 
 
-        await using var stream = input.Thumbnail.OpenReadStream();
-        dto.ThumbnailAddress = await imageService.SaveImageAsync(input.Thumbnail.Name, stream, ct);
+        if (imageService.GetFilePath(input.ThumbnailAddress) is null)
+            throw new DependedObjectsNotFoundException(nameof(Product), nameof(dto.ThumbnailAddress));
+
+        foreach(var image in input.ImageAddresses)
+        {
+            if (imageService.GetFilePath(image) is null)
+                throw new DependedObjectsNotFoundException(nameof(Product),nameof(dto.ImageAdresses));
+        }
 
         var entity = mapper.Map<Product>(dto);
 
@@ -111,6 +120,9 @@ public class ProductService(
         if (string.IsNullOrWhiteSpace(input.Description))
             throw new InvalidStringTypeException(nameof(input.Description));
 
+        if (input.ImageAddresses.Count < 1)
+            throw new Exception();
+
         if (!await productRepository.GetAll()
             .Where(x => x.Id == input.Id).AnyAsync(ct))
             throw new NotFoundException(nameof(Product), input.Id);
@@ -125,6 +137,16 @@ public class ProductService(
             throw new DependedObjectsNotFoundException(nameof(Tag), $"تگ ها پیدا نشدند: {string.Join(",", missingTagIds)}");
 
         var dto = mapper.Map<ProductDTO>(input);
+
+        if (imageService.GetFilePath(input.ThumbnailAddress) is null)
+            throw new DependedObjectsNotFoundException(nameof(Product), nameof(dto.ThumbnailAddress));
+
+        foreach (var image in input.ImageAddresses)
+        {
+            if (imageService.GetFilePath(image) is null)
+                throw new DependedObjectsNotFoundException(nameof(Product), nameof(dto.ImageAdresses));
+        }
+
         var product = mapper.Map<Product>(dto);
 
         product.Tags = tagEntities;
@@ -174,6 +196,7 @@ public class ProductService(
         return id;
     }
 
+
     public async Task<int> DeleteAsync(int id, CancellationToken ct)
     {
         var product = await productRepository.GetAll()
@@ -182,6 +205,7 @@ public class ProductService(
 
         if (product is null)
             throw new NotFoundException(nameof(City), id);
+
         foreach (var address in product.ImageAdresses)
         {
             imageService.DeleteImage(address);
@@ -204,7 +228,7 @@ public class ProductService(
             else if (sqlEx.Message.Contains("Feature"))
                 dependedObject = nameof(ProductFeature);
 
-            throw new RestrictedDeleteException(nameof(Product),dependedObject);
+            throw new RestrictedDeleteException(nameof(Product), dependedObject);
         }
 
         return id;

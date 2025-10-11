@@ -111,46 +111,4 @@ public static class ProductMutations
             return new(new UnknownError(ex.Message));
         }
     }
-
-    [Error<UniqueFieldValueError>]
-    [Error<UnknownError>]
-    [Error<NotFoundError>]
-    [UseMutationConvention(
-        InputArgumentName = "input",
-        PayloadFieldName = "result")]
-    [Authorize]
-    public static async Task<FieldResult<ResultIdPayload>> UploadProductImageAsync(
-        int id,
-        IFile file,
-        [Service] IProductService productService,
-        [Service] IImageStorageService imageStorage,
-        CancellationToken ct)
-    {
-
-        try
-        {
-            var product = productService.GetById(id).FirstOrDefault();
-            if (product is null)
-            {
-                throw new NotFoundException(nameof(Product), id);
-            }
-            await using var stream = file.OpenReadStream();
-            product.ImageAdresses.Add(await imageStorage.SaveImageAsync(file.Name, stream, ct));
-            var imageAdress = await imageStorage.SaveImageAsync(file.Name, stream, ct);
-            await productService.AddImageAsync(imageAdress, id, ct);
-            return new ResultIdPayload(id);
-        }
-        catch (UniqueIndexValidationException ex)
-        {
-            return new(new UniqueFieldValueError(ex.Message));
-        }
-        catch (NotFoundException ex)
-        {
-            return new(new NotFoundError(ex.Message));
-        }
-        catch (Exception ex)
-        {
-            return new(new UnknownError(ex.Message));
-        }
-    }
 }
