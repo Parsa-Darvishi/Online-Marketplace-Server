@@ -9,12 +9,15 @@ public class FeatureConfiguration : IEntityTypeConfiguration<Feature>
     public void Configure(EntityTypeBuilder<Feature> builder)
     {
         builder.Property(f => f.Name)
-            .IsRequired();
+                    .IsRequired()
+                    .HasMaxLength(256);
 
-        builder.HasIndex(f => f.Name);
+        builder.HasIndex(f => f.Name)
+               .IsUnique();
 
         builder.HasMany(f => f.ProductFeatures)
-            .WithOne(f => f.Feature)
+            .WithOne(pf => pf.Feature)
+            .HasForeignKey(pf => pf.FeatureId)
             .OnDelete(DeleteBehavior.Restrict);
     }
 }

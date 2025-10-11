@@ -8,6 +8,23 @@ public class ProductFeatureConfiguration : IEntityTypeConfiguration<ProductFeatu
 {
     public void Configure(EntityTypeBuilder<ProductFeature> builder)
     {
-        builder.HasIndex(x => x.Value).IsUnique();
+        builder.Property(pf => pf.Value)
+               .IsRequired()
+               .HasMaxLength(256);
+
+        builder.HasOne(pf => pf.Product)
+       .WithMany(p => p.Features)
+       .HasForeignKey(pf => pf.ProductId)
+       .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasOne(pf => pf.Feature)
+       .WithMany(f => f.ProductFeatures)
+       .HasForeignKey(pf => pf.FeatureId)
+       .OnDelete(DeleteBehavior.Cascade);
+
+        builder.HasIndex(pf => new { pf.ProductId, pf.FeatureId })
+       .IsUnique();
+
+        builder.HasIndex(pf => pf.Value);
     }
 }
