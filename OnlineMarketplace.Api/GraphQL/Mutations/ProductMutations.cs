@@ -113,16 +113,12 @@ public static class ProductMutations
 
     //[Error<FileExtensionNotAllowedException>]
     [Error<NotFoundError>]
-<<<<<<< HEAD
-    [Error<UnknownError>]
-=======
     [Error<UniqueFieldValueError>]
     [Error<UnknownError>]
     [UseMutationConvention(
         InputArgumentName = "input",
         PayloadFieldName = "result")]
     [Authorize]
->>>>>>> adb7c453ed75b63382f9f179f33277c803dcf648
     public static async Task<FieldResult<ResultIdPayload>> UploadProductImageAsync(
         int id,
         IFile file,
@@ -135,13 +131,8 @@ public static class ProductMutations
         {
 
             await using var stream = file.OpenReadStream();
-<<<<<<< HEAD
-            product.ImageAdresses.Add(await imageStorage.SaveImageAsync(file.Name, stream, ct));
-           // await productService.UpdateAsync(product, ct);
-=======
             var imageAdress = await imageStorage.SaveImageAsync(file.Name, stream, ct);
             await productService.AddImageAsync(imageAdress, id, ct);
->>>>>>> adb7c453ed75b63382f9f179f33277c803dcf648
             return new ResultIdPayload(id);
         }
         catch (UniqueIndexValidationException ex)
