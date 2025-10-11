@@ -52,8 +52,8 @@ public class AutoMapperProfile : Profile
 
         CreateMap<Feature, FeatureDTO>()
             .ForMember(d => d.Id, opt => opt.MapFrom(s => s.Id))
-            .ForMember(d => d.Name, opt => opt.MapFrom(s => s.Name));
-
+            .ForMember(d => d.Name, opt => opt.MapFrom(s => s.Name))
+            .ReverseMap();
 
         CreateMap<CreateNewFeatureInput, FeatureDTO>().ReverseMap();
         CreateMap<UpdateFeatureInput, FeatureDTO>().ReverseMap(); 

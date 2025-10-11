@@ -49,7 +49,7 @@ public static class FeatureMutations
         try
         {
             await service.UpdateAsync(input,ct);
-            return new FieldResult<ResultIdPayload>(0);
+            return new FieldResult<ResultIdPayload>(new ResultIdPayload(0));
         }
         catch (DependedObjectsNotFoundException ex)
         {

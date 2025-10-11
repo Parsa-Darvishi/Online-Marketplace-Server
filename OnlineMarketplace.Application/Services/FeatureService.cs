@@ -79,7 +79,7 @@ public class FeatureService(
             ?? throw new NotFoundException(nameof(Feature), input.Id);
 
         var dto = mapper.Map<FeatureDTO>(input);
-        entity = mapper.Map<Feature>(dto);
+        mapper.Map(dto, entity);
 
         featureRepository.Update(entity);
         try

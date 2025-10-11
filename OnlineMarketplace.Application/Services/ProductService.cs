@@ -108,12 +108,6 @@ public class ProductService(
 
     public IQueryable<ProductDTO> GetAll()
     =>productRepository.GetAll().ProjectTo<ProductDTO>(mapper.ConfigurationProvider);
-    //=> productRepository.GetAll()
-    //    .AsNoTracking()
-    //    .Include(p => p.ProductFeatures).ThenInclude(pf => pf.Feature)
-    //    .Include(p => p.Tags)
-    //    .Include(p => p.Category)
-    //    .ProjectTo<ProductDTO>(mapper.ConfigurationProvider);
 
     public IQueryable<ProductDTO> GetById(int id)
         => productRepository.GetAll().Where(x => x.Id == id)

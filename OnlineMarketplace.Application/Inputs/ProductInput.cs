@@ -26,3 +26,9 @@ public record UpdateProductInput
     public int ColorId { get; set; }
     public ICollection<int> TagIds { get; set; } = [];
 }
+
+public record ProductInput 
+{
+    public string Title { get; set; } = default!;
+    public string Description { get; set; } = default!;
+}
