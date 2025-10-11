@@ -120,11 +120,19 @@ public class ProductCategoryService(
     /// Retrieves all product categories from the system.
     /// </summary>
     /// <returns>An IQueryable containing ProductCategoryDTO objects representing all product categories.</returns>
-    public async Task<List<ProductCategoryTreeDTO>> GetAllTreeAsync(CancellationToken ct)
+    public async Task<List<ProductCategoryTreeDTO>> GetTreeAsync(CancellationToken cancellationToken)
     {
-        var entities = productCategoryRepository.GetAll()
-            .ProjectTo<ProductCategoryTreeDTO>(mapper.ConfigurationProvider);
-        return await entities.ToListAsync(ct);
+        var items = await productCategoryRepository.GetAll()
+                        .OrderBy(c => c.Level).ThenBy(c => c.Name)
+                        .ToListAsync(cancellationToken);
+
+        var dict = items.ToDictionary(i => i.Id, mapper.Map<ProductCategoryTreeDTO>);
+
+        foreach (var it in dict.Values)
+            if (it.ParentId != null && dict.TryGetValue(it.ParentId.Value, out var p))
+                p.Children.Add(it);
+
+        return dict.Values.Where(x => x.ParentId == null).ToList();
     }
 
     /// <summary>

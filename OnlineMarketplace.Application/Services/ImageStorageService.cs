@@ -51,8 +51,7 @@ public class ImageStorageService : IImageStorageService
         await using var fileStream = File.Create(filePath);
         stream.Seek(0, SeekOrigin.Begin);
         await stream.CopyToAsync(fileStream, cancellationToken);
-
-        return fileName;
+        return fileName;  
     }
 
     public string? GetFilePath(string name)
