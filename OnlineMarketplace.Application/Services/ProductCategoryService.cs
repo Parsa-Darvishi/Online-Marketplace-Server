@@ -9,9 +9,7 @@ using OnlineMarketplace.DataAccess.Interfaces;
 using OnlineMarketplace.Domain.DBModels;
 using OnlineMarketplace.Helpers.Errors;
 using OnlineMarketplace.Helpers.Source;
-using System.Reflection.Metadata.Ecma335;
 using System.Text.RegularExpressions;
-using System.Threading;
 
 namespace OnlineMarketplace.Application.Services;
 
@@ -72,7 +70,7 @@ public class ProductCategoryService(
         }
         else
         {
-            dto.Level = 0;
+            dto.Level = 1;
         }
 
         var entity = mapper.Map<ProductCategory>(dto);
@@ -203,7 +201,7 @@ public class ProductCategoryService(
         }
         else
         {
-            dto.Level = 0;
+            dto.Level = 1;
         }
         Console.WriteLine(dto.Level);
         var entity = mapper.Map<ProductCategory>(dto);
