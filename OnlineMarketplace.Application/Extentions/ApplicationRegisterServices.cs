@@ -20,6 +20,7 @@ public static class ApplicationRegisterServices
             .AddScoped<IProvinceService, ProvinceService>()
             .AddScoped<IImageStorageService, ImageStorageService>()
             .AddScoped<IProductFeatureService, ProductFeatureService>()
+            .AddScoped<IFeatureService,FeatureService>()
             .AddScoped<IProductCategoryService, ProductCategoryService>();
 
         return services;

@@ -40,9 +40,8 @@ public class FeatureService(
     public async Task<int> DeleteAsync(int id, CancellationToken ct)
     {
         var feature = await featureRepository.GetAll()
-                     .FirstOrDefaultAsync(c => c.Id == id, ct);
-        if (feature is null)
-            throw new NotFoundException(entityName: nameof(Feature), entityId: id);
+                     .FirstOrDefaultAsync(c => c.Id == id, ct)
+                      ?? throw new NotFoundException(entityName: nameof(Feature), entityId: id);
         featureRepository.Delete(feature);
         try
         {
@@ -74,11 +73,8 @@ public class FeatureService(
             throw new InvalidStringTypeException(nameof(input.Name));
 
         var entity = await featureRepository.GetAll()
-                    .Where(x => x.Id == input.Id)
-                    .FirstOrDefaultAsync(ct);
-
-        if (entity is null)
-            throw new NotFoundException(nameof(Feature), input.Id);
+            .FirstOrDefaultAsync(x => x.Id == input.Id, ct)
+            ?? throw new NotFoundException(nameof(Feature), input.Id);
 
         var dto = mapper.Map<FeatureDTO>(input);
         entity = mapper.Map<Feature>(dto);
