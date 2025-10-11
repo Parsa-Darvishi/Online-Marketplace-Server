@@ -2,5 +2,5 @@
 
 public enum UploadKind
 {
-    Product,
+    ProductImage,
 }

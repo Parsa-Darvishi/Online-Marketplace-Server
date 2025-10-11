@@ -9,6 +9,7 @@ using OnlineMarketplace.DataAccess.Interfaces;
 using OnlineMarketplace.Domain.DBModels;
 using OnlineMarketplace.Helpers.Errors;
 using OnlineMarketplace.Helpers.Source;
+using System.Reflection.Metadata.Ecma335;
 using System.Text.RegularExpressions;
 using System.Threading;
 
@@ -121,30 +122,9 @@ public class ProductCategoryService(
     /// <returns>An IQueryable containing ProductCategoryDTO objects representing all product categories.</returns>
     public async Task<List<ProductCategoryTreeDTO>> GetAllTreeAsync(CancellationToken ct)
     {
-        var entities = await productCategoryRepository.GetAll()
-            .AsNoTracking()
-            .OrderBy(c => c.Level)
-            .ThenBy(c => c.Name)
-            .ToListAsync(ct);
-
-        var flatDtos = mapper.Map<List<ProductCategoryTreeDTO>>(entities);
-
-        var dict = flatDtos.ToDictionary(d => d.Id);
-
-        //foreach (var node in flatDtos)
-        //{
-        //    if (node.ParentId.HasValue && dict.TryGetValue(node.ParentId.Value, out var parent))
-        //    {
-        //        parent.Children.Add(node);
-        //    }
-        //}
-
-        var roots = dict.Values
-            .Where(x => x.ParentId == null)
-            .OrderBy(x => x.Name)
-            .ToList();
-
-        return roots;
+        var entities = productCategoryRepository.GetAll()
+            .ProjectTo<ProductCategoryTreeDTO>(mapper.ConfigurationProvider);
+        return await entities.ToListAsync(ct);
     }
 
     /// <summary>

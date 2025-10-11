@@ -8,7 +8,7 @@ namespace OnlineMarketplace.Application.Services;
 public class ImageStorageService : IImageStorageService
 {
     private readonly string _imageDirectory =
-        Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/images");
+        Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
     private readonly HashSet<string> _safeExtensions =
         [".jpg", ".jpeg", ".png", ".gif", ".bmp", ".tiff", ".webp",];
 
@@ -27,14 +27,25 @@ public class ImageStorageService : IImageStorageService
             throw new FileExtensionNotAllowedException(extension);
         }
 
-        var currentDirectory = Path.Combine(_imageDirectory, kind.ToString());
+        string path;
+        switch (kind)
+        {
+            case UploadKind.ProductImage:
+                path = "images/Products";
+                break;
+            default:
+                path = "Unknown";
+                break;
+        }
+
+        var currentDirectory = Path.Combine(_imageDirectory, path);
 
         if (!Directory.Exists(currentDirectory))
         {
             Directory.CreateDirectory(currentDirectory);
         }
 
-        var fileName = $"{kind.ToString()}/{Guid.NewGuid():N}{Path.GetExtension(name)}";
+        var fileName = $"{path}/{Guid.NewGuid():N}{Path.GetExtension(name)}";
         var filePath = Path.Combine(_imageDirectory, fileName);
 
         await using var fileStream = File.Create(filePath);
