@@ -8,7 +8,6 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
 {
     public void Configure(EntityTypeBuilder<Product> builder)
     {
-
         builder.HasOne(x => x.Unit)
             .WithMany(x => x.Products)
             .HasForeignKey(x => x.UnitId)
@@ -27,7 +26,7 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
         builder.HasMany(x => x.Tags)
             .WithMany(x => x.Products); 
 
-        builder.HasMany(x => x.Features)
+        builder.HasMany(x => x.ProductFeatures)
             .WithOne(x => x.Product)
             .HasForeignKey(x => x.ProductId)
             .OnDelete(DeleteBehavior.Restrict);

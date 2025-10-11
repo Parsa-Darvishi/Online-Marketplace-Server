@@ -88,6 +88,33 @@ namespace OnlineMarketplace.DataAccess.Migrations
                     b.ToTable("Colors");
                 });
 
+            modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.Feature", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime?>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Features");
+                });
+
             modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.Product", b =>
                 {
                     b.Property<int>("Id")
@@ -213,26 +240,28 @@ namespace OnlineMarketplace.DataAccess.Migrations
                     b.Property<DateTime?>("CreatedDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("FeatureId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("ModifiedDate")
                         .HasColumnType("datetime2");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
 
                     b.Property<int>("ProductId")
                         .HasColumnType("int");
 
                     b.Property<string>("Value")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Name")
-                        .IsUnique();
+                    b.HasIndex("FeatureId");
 
-                    b.HasIndex("ProductId");
+                    b.HasIndex("Value");
+
+                    b.HasIndex("ProductId", "FeatureId")
+                        .IsUnique();
 
                     b.ToTable("ProductFeatures");
                 });
@@ -584,11 +613,19 @@ namespace OnlineMarketplace.DataAccess.Migrations
 
             modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.ProductFeature", b =>
                 {
+                    b.HasOne("OnlineMarketplace.Domain.DBModels.Feature", "Feature")
+                        .WithMany("ProductFeatures")
+                        .HasForeignKey("FeatureId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("OnlineMarketplace.Domain.DBModels.Product", "Product")
                         .WithMany("Features")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Feature");
 
                     b.Navigation("Product");
                 });
@@ -652,6 +689,11 @@ namespace OnlineMarketplace.DataAccess.Migrations
             modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.Color", b =>
                 {
                     b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.Feature", b =>
+                {
+                    b.Navigation("ProductFeatures");
                 });
 
             modelBuilder.Entity("OnlineMarketplace.Domain.DBModels.Product", b =>
