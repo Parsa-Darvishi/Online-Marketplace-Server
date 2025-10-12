@@ -1,6 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore.Storage.Json;
-
-namespace OnlineMarketplace.Application.Inputs;
+﻿namespace OnlineMarketplace.Application.Inputs;
 
 //[InputObjectType]
 public record CreateNewProductInput
@@ -28,7 +26,7 @@ public record UpdateProductInput
     public int ColorId { get; set; }
     public ICollection<int> TagIds { get; set; } = new List<int>();
     public ICollection<string> ImageAddresses { get; set; } = new List<string>();
-    public ICollection<ProductFeatureInput> ProductFeatures { get; init; } = new List<ProductFeatureInput>();
+    public ICollection<ProductFeatureInput> ProductFeatures { get; set; } = new List<ProductFeatureInput>();
 }
 
 public record ProductInput 

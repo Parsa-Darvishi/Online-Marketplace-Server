@@ -57,6 +57,7 @@ public static class TranslateDictionary
             { "Slug", "اسلاگ" },
             { "UnitName", "نام واحد" },
             {"ThumbnailAddress", "تصویر اصلی" },
+            {"image", "عکس" },
             {"Image", "عکس" },
 
             {"InvalidStringType", "این موجودیت '{0}' نمی‌تواند خالی یا نال باشد."},
@@ -64,9 +65,10 @@ public static class TranslateDictionary
             {"NotFound","برای این موجودیت '{0}' شناسه یکتا با این عدد '{1}' پیدا نشد." },
             {"UniqueIndexValidation", "مقدار این '{0}' برای '{1}' باید یکتا باشد." },
             {"RestrictedDelete", "برای حذف '{0}' ابتدا باید '{1}' حذف شود." },
-            {"DependedObjectNotFound", "این موجودیت '{0}' به دلیل وابستگی به '{1}' پیدا نشد." },
-            {"UniqueIndex", "برای '{0}' مقدار '{1}' باید یکتا باشد." }
-
+            {"DependedObjectNotFound", "'{0}' به دلیل وابستگی به '{1}' پیدا نشد" },
+            {"UniqueIndex", "برای '{0}' مقدار '{1}' باید یکتا باشد." },
+            {"DependedObjectCountMismatch", "تعداد '{0}' که برای '{1}' فرستاده شده ({2}) عدد می باشد. که با تعداد موجود در پایگاه داده ({3}) مطابقت ندارد. ابتدا موارد لازم را اضافه کنید."},
+            { "RequiredCollectionEmpty", "موجودیت '{0}' باید حداقل یک مورد یا یک آرایه خالی در '{1}' داشته باشد." }
 
 #endregion
         };

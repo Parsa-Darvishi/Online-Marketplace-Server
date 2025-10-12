@@ -51,5 +51,13 @@ namespace OnlineMarketplace.Helpers.Source
 
         public static string DeleteConflict(string entityName, int entityId)
             => string.Format(Template(), T(entityName), entityId);
+
+        public static string DependedObjectCountMismatch(string dependedEntity, string entity, int inputCount, int dbCount)
+            => string.Format(Template(), T(dependedEntity), T(entity), inputCount, dbCount);
+
+        public static string RequiredCollectionEmpty(string entityName, string collectionName)
+        {
+            return string.Format(Template(), T(entityName),T(collectionName));
+        }
     }
 }
