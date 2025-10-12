@@ -8,6 +8,6 @@ public class ProductFeature : BaseModel
     public virtual Product Product { get; set; } = default!;
 
     public int FeatureId { get; set; }
-    public virtual Feature Feature { get; set; } = default!; 
+    public virtual Feature Feature { get; set; } = default!;
 
 }

@@ -15,16 +15,21 @@ namespace OnlineMarketplace.Helpers.Source
 
             if (key.EndsWith("DTO", StringComparison.OrdinalIgnoreCase))
             {
-                var noDto = key.Substring(0, key.Length - 3);
+                var noDto = key[..^3];
                 if (dict.TryGetValue(noDto, out value))
                     return value;
             }
 
-            return key; 
+            return key;
         }
 
         private static string Template([CallerMemberName] string methodName = "")
-            => TranslateDictionary.EntityNameTranslations.GetValueOrDefault(methodName, methodName);
+        {
+            var dict = TranslateDictionary.EntityNameTranslations;
+            return dict.TryGetValue(methodName, out var template)
+                ? template
+                : methodName;
+        }
 
         public static string UniqueIndex(string entity, string property)
             => string.Format(Template(), T(entity), T(property));

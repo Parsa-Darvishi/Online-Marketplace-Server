@@ -19,7 +19,7 @@ public static class TranslateDictionary
             { "ProductCategoryDTO", "دسته بندی محصول" },
             { "ProductDTO", "محصول" },
             { "ProductFeatureDTO", "ویژگی محصول" },
-        
+
 
             { "City", "شهر" },
             { "Color", "رنگ" },
@@ -56,11 +56,13 @@ public static class TranslateDictionary
             {"UnknownIndex", "شاخص یا ایندکس نا‌آشنا"},
             { "Slug", "اسلاگ" },
             { "UnitName", "نام واحد" },
+            {"ThumbnailAddress", "تصویر اصلی" },
+            {"Image", "عکس" },
 
             {"InvalidStringType", "این موجودیت '{0}' نمی‌تواند خالی یا نال باشد."},
             {"DeleteConflict", "این موجودیت '{0}' با این شناسه '{1}' نمی‌تواند حذف شود زیرا در جای دیگری اضافه شده."},
             {"NotFound","برای این موجودیت '{0}' شناسه یکتا با این عدد '{1}' پیدا نشد." },
-            {"UniqueIndexValidation", "مقدار این موجودیت '{0}' برای '{1}' باید یکتا باشد." },
+            {"UniqueIndexValidation", "مقدار این '{0}' برای '{1}' باید یکتا باشد." },
             {"RestrictedDelete", "برای حذف '{0}' ابتدا باید '{1}' حذف شود." },
             {"DependedObjectNotFound", "این موجودیت '{0}' به دلیل وابستگی به '{1}' پیدا نشد." },
             {"UniqueIndex", "برای '{0}' مقدار '{1}' باید یکتا باشد." }
