@@ -8,6 +8,7 @@ using OnlineMarketplace.Application.Interfaces;
 using OnlineMarketplace.DataAccess.Interfaces;
 using OnlineMarketplace.Domain.DBModels;
 using OnlineMarketplace.Helpers.Errors;
+using OnlineMarketplace.Helpers.Source;
 using System.Text.RegularExpressions;
 
 namespace OnlineMarketplace.Application.Services;
@@ -34,6 +35,8 @@ public class CityService(
     {
         if (string.IsNullOrEmpty(input.Name))
             throw new InvalidStringTypeException(nameof(input.Name));
+
+        input.Name = input.Name.TrimAll();
 
         var dto = mapper.Map<CityDTO>(input);
         var entity = mapper.Map<City>(dto);
@@ -91,6 +94,8 @@ public class CityService(
     {
         if (string.IsNullOrEmpty(input.Name))
             throw new InvalidStringTypeException(nameof(input.Name));
+
+        input.Name = input.Name.TrimAll();
 
         var entity = await cityRepository.GetAll()
             .Where(x => x.Id == input.Id)

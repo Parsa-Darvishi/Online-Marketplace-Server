@@ -71,9 +71,10 @@ public class ProductCategoryService(
         if (string.IsNullOrEmpty(input.Name))
             throw new InvalidStringTypeException(nameof(input.Name));
 
+        input.Name = input.Name.TrimAll();
+
         var dto = mapper.Map<ProductCategoryDTO>(input);
 
-        dto.Name = input.Name.Trim();
         dto.Slug = SlugHelper.GenerateSlug(name: input.Name);
 
         dto.Level = await ComputeLevelAsync(input.ParentId, ct);
@@ -190,7 +191,7 @@ public class ProductCategoryService(
         if (string.IsNullOrWhiteSpace(input.Name))
             throw new InvalidNameException();
 
-        input.Name = input.Name.Trim();
+        input.Name = input.Name.TrimAll();
 
         await EnsureNoCycleAsync(input.Id, input.ParentId, ct);
 

@@ -10,6 +10,7 @@ using OnlineMarketplace.Application.Interfaces;
 using OnlineMarketplace.DataAccess.Interfaces;
 using OnlineMarketplace.Domain.DBModels;
 using OnlineMarketplace.Helpers.Errors;
+using OnlineMarketplace.Helpers.Source;
 
 namespace OnlineMarketplace.Application.Services;
 
@@ -35,9 +36,11 @@ public class ColorService(
             throw new InvalidStringTypeException(nameof(input.ColorName));
 
         if (string.IsNullOrEmpty(input.ColorCode))
-        {
             throw new InvalidStringTypeException(nameof(input.ColorCode));
-        }
+
+        input.ColorCode = input.ColorCode.TrimAll();
+        input.ColorName = input.ColorName.TrimAll();
+
         var dto = mapper.Map<ColorDTO>(input);
         var entity = mapper.Map<Color>(dto);
         await colorRepository.AddAsync(entity, ct);
@@ -138,11 +141,12 @@ public class ColorService(
         if (string.IsNullOrEmpty(input.ColorName))
             throw new InvalidStringTypeException(nameof(input.ColorName));
 
-
         if (string.IsNullOrEmpty(input.ColorCode))
-        {
             throw new InvalidStringTypeException(nameof(input.ColorCode));
-        }
+
+        input.ColorCode = input.ColorCode.TrimAll();
+        input.ColorName = input.ColorName.TrimAll();
+
         var entity = await colorRepository.GetAll()
             .Where(x => x.Id == input.Id)
             .FirstOrDefaultAsync(ct);

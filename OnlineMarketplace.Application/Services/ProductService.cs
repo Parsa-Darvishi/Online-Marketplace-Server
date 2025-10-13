@@ -31,7 +31,7 @@ public class ProductService(
     //    if (input.ImageAddresses.Count < 1)
     //        throw new Exception();
 
-    //    var dto = mapper.Map<ProductDTO>(input);
+    //    var dto = mapper.Map<ProductDTO>(input);   
 
     //    dto.Slug = SlugHelper.GenerateSlug(name: dto.Title);
 
@@ -297,6 +297,8 @@ public class ProductService(
         if (input.ImageAddresses == null || input.ImageAddresses.Count < 1)
             throw new RequiredCollectionEmptyException(nameof(ProductDTO), nameof(input.ImageAddresses));
 
+        input.Title = input.Title.TrimAll();
+
         input.ProductFeatures ??= new List<ProductFeatureInput>();
         input.TagIds ??= new List<int>();
 
@@ -492,6 +494,8 @@ public class ProductService(
             throw new InvalidStringTypeException(nameof(input.Description));
         if (input.ImageAddresses == null || input.ImageAddresses.Count < 1)
             throw new RequiredCollectionEmptyException(nameof(ProductDTO), nameof(input.ImageAddresses));
+
+        input.Title = input.Title.TrimAll();
 
         input.ProductFeatures ??= new List<ProductFeatureInput>();
         input.TagIds ??= new List<int>();

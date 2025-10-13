@@ -8,6 +8,7 @@ using OnlineMarketplace.Application.Interfaces;
 using OnlineMarketplace.DataAccess.Interfaces;
 using OnlineMarketplace.Domain.DBModels;
 using OnlineMarketplace.Helpers.Errors;
+using OnlineMarketplace.Helpers.Source;
 using System.Text.RegularExpressions;
 
 namespace OnlineMarketplace.Application.Services;
@@ -32,6 +33,10 @@ public class ProvinceService(
             throw new InvalidStringTypeException(input.Name);
         if (string.IsNullOrWhiteSpace(input.PrefixNumber))
             throw new InvalidStringTypeException(input.PrefixNumber);
+
+        input.Name = input.Name.TrimAll();
+        input.PrefixNumber = input.PrefixNumber.TrimAll();
+
         var dto = mapper.Map<ProvinceDTO>(input);
         var entity = mapper.Map<Province>(dto);
         await provinceRepository.AddAsync(entity, ct);
@@ -92,6 +97,9 @@ public class ProvinceService(
             throw new InvalidStringTypeException(input.Name);
         if (string.IsNullOrWhiteSpace(input.PrefixNumber))
             throw new InvalidStringTypeException(input.PrefixNumber);
+
+        input.Name = input.Name.TrimAll();
+        input.PrefixNumber = input.PrefixNumber.TrimAll();
 
         var entity = await provinceRepository.GetAll()
                     .Where(x => x.Id == input.Id)

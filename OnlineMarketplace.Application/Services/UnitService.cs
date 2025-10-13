@@ -10,6 +10,7 @@ using OnlineMarketplace.Application.Interfaces;
 using OnlineMarketplace.DataAccess.Interfaces;
 using OnlineMarketplace.Domain.DBModels;
 using OnlineMarketplace.Helpers.Errors;
+using OnlineMarketplace.Helpers.Source;
 
 namespace OnlineMarketplace.Application.Services;
 
@@ -33,6 +34,8 @@ public class UnitService(
     {
         if (string.IsNullOrEmpty(input.UnitName))
             throw new InvalidStringTypeException(nameof(input.UnitName));
+
+        input.UnitName = input.UnitName.TrimAll();
 
         var dto = mapper.Map<UnitDTO>(input);
         var entity = mapper.Map<Unit>(dto);
@@ -142,6 +145,8 @@ public class UnitService(
     {
         if (string.IsNullOrEmpty(input.UnitName))
             throw new InvalidStringTypeException(nameof(input.UnitName));
+
+        input.UnitName = input.UnitName.TrimAll();
 
         var entity = await unitRepository.GetAll()
             .FirstOrDefaultAsync(x => x.Id == input.Id, ct)

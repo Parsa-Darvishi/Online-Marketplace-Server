@@ -9,6 +9,7 @@ using OnlineMarketplace.Application.Interfaces;
 using OnlineMarketplace.DataAccess.Interfaces;
 using OnlineMarketplace.Domain.DBModels;
 using OnlineMarketplace.Helpers.Errors;
+using OnlineMarketplace.Helpers.Source;
 
 namespace OnlineMarketplace.Application.Services;
 
@@ -47,6 +48,8 @@ public class ProductFeatureService(
     {
         if (string.IsNullOrWhiteSpace(input.Value))
             throw new InvalidStringTypeException(input.Value);
+
+        input.Value = input.Value.TrimAll();
 
         var productExists = await productRepository.GetAll()
             .AnyAsync(x => x.Id == input.ProductId, ct);
@@ -107,6 +110,8 @@ public class ProductFeatureService(
         if (!await productRepository.GetAll()
             .Where(x => x.Id == input.ProductId).AnyAsync(ct))
             throw new DependedObjectsNotFoundException(nameof(ProductFeature), nameof(Product));
+
+        input.Value = input.Value.TrimAll();
 
         var dto = mapper.Map<ProductFeatureDTO>(input);
         var entity = mapper.Map<ProductFeature>(dto);

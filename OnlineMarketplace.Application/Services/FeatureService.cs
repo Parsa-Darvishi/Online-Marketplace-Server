@@ -9,6 +9,7 @@ using OnlineMarketplace.Application.Interfaces;
 using OnlineMarketplace.DataAccess.Interfaces;
 using OnlineMarketplace.Domain.DBModels;
 using OnlineMarketplace.Helpers.Errors;
+using OnlineMarketplace.Helpers.Source;
 
 namespace OnlineMarketplace.Application.Services;
 
@@ -21,6 +22,8 @@ public class FeatureService(
     {
         if (string.IsNullOrEmpty(input.Name))
             throw new InvalidStringTypeException(nameof(input.Name));
+
+        input.Name = input.Name.TrimAll();
 
         var dto = mapper.Map<FeatureDTO>(input);
         var entity = mapper.Map<Feature>(dto);
@@ -37,22 +40,6 @@ public class FeatureService(
         }
     }
 
-    public async Task<int> DeleteAsync(int id, CancellationToken ct)
-    {
-        var feature = await featureRepository.GetAll()
-                     .FirstOrDefaultAsync(c => c.Id == id, ct)
-                      ?? throw new NotFoundException(entityName: nameof(Feature), entityId: id);
-        featureRepository.Delete(feature);
-        try
-        {
-            await featureRepository.SaveChangesAsync(ct);
-        }
-        catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx && sqlEx.Number == 547)
-        {
-            throw new DeleteConflictException(entityName: nameof(Feature), entityId: id);
-        }
-        return id;
-    }
 
     public IQueryable<FeatureDTO> GetAll()
     {
@@ -73,6 +60,8 @@ public class FeatureService(
     {
         if (string.IsNullOrEmpty(input.Name))
             throw new InvalidStringTypeException(nameof(input.Name));
+
+        input.Name = input.Name.TrimAll();
 
         var entity = await featureRepository.GetAll()
             .FirstOrDefaultAsync(x => x.Id == input.Id, ct)
@@ -96,4 +85,22 @@ public class FeatureService(
 
         return input.Id;
     }
+
+    public async Task<int> DeleteAsync(int id, CancellationToken ct)
+    {
+        var feature = await featureRepository.GetAll()
+                     .FirstOrDefaultAsync(c => c.Id == id, ct)
+                      ?? throw new NotFoundException(entityName: nameof(Feature), entityId: id);
+        featureRepository.Delete(feature);
+        try
+        {
+            await featureRepository.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sqlEx && sqlEx.Number == 547)
+        {
+            throw new DeleteConflictException(entityName: nameof(Feature), entityId: id);
+        }
+        return id;
+    }
+
 }
