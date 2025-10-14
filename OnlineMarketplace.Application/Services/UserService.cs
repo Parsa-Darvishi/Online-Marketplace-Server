@@ -1,10 +1,8 @@
-﻿using AutoMapper;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using OnlineMarketplace.Application.DTOs;
 using OnlineMarketplace.Application.Inputs;
 using OnlineMarketplace.Application.Interfaces;
 using OnlineMarketplace.DataAccess.Interfaces;
-using OnlineMarketplace.DataAccess.Migrations;
 using OnlineMarketplace.Domain.DBModels;
 using OnlineMarketplace.Helpers.Errors;
 using OnlineMarketplace.Helpers.Security;
@@ -15,7 +13,6 @@ public class UserService(
     IJwtService jwtService,
     IGenericRepository<User> userRepo) : IUserService
 {
-
     public async Task<LoginResponse> LoginByUserNameAsync(LoginByUserNameInput request, CancellationToken ct)
     {
         if (string.IsNullOrWhiteSpace(request.UserName))
@@ -53,5 +50,4 @@ public class UserService(
 
         return new LoginResponse { Id = user.Id, Success = true, Token = token };
     }
-
 }

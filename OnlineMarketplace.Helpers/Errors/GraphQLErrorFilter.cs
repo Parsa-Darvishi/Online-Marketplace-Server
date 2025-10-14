@@ -34,7 +34,11 @@ public class GraphQLErrorFilter : IErrorFilter
         {
             return error.WithMessage(InvEx.Message);
         }
+        else if (error.Exception is InvalidEnumValueException invValEx)
+        {
+            return error.WithMessage(invValEx.Message);
+        }
 
-        return error;
+            return error;
     }
 }
