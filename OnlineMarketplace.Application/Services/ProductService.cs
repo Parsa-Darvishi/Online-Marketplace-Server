@@ -568,8 +568,6 @@ public class ProductService(
 
         dto.Slug = SlugHelper.GenerateSlug(name: string.IsNullOrWhiteSpace(dto.Slug) ? dto.Title : dto.Slug);
 
-        dto.Slug = await productRepository.EnsureUniqueSlugAsync(dto.Slug, existingProduct.Id, ct);
-
         mapper.Map(dto, existingProduct);
 
         existingProduct.Title = input.Title;

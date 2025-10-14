@@ -175,9 +175,6 @@ public class TagService : ITagService
 
         input.Name = input.Name.TrimAll();
 
-        if (!Enum.IsDefined(typeof(ActiveStatus), input.Status))
-            throw new InvalidEnumValueException(nameof(ActiveStatus), input.Status.ToString());
-
         var entity = await _tagRepository.GetAll()
             .AsNoTracking()
             .FirstOrDefaultAsync(x => x.Id == input.Id, ct);
