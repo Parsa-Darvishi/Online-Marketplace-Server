@@ -35,6 +35,6 @@ public class GraphQLErrorFilter : IErrorFilter
             return error.WithMessage(InvEx.Message);
         }
 
-        return error;
+            return error;
     }
 }

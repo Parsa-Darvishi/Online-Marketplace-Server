@@ -8,6 +8,7 @@ using OnlineMarketplace.Application.Inputs;
 using OnlineMarketplace.Application.Interfaces;
 using OnlineMarketplace.DataAccess.Interfaces;
 using OnlineMarketplace.Domain.DBModels;
+using OnlineMarketplace.Domain.Enums;
 using OnlineMarketplace.Helpers.Errors;
 using OnlineMarketplace.Helpers.Source;
 using Tag = OnlineMarketplace.Domain.DBModels.Tag;
@@ -175,6 +176,7 @@ public class TagService : ITagService
         input.Name = input.Name.TrimAll();
 
         var entity = await _tagRepository.GetAll()
+            .AsNoTracking()
             .FirstOrDefaultAsync(x => x.Id == input.Id, ct);
 
         if (entity == null)
@@ -199,4 +201,5 @@ public class TagService : ITagService
 
         return input.Id;
     }
+
 }
