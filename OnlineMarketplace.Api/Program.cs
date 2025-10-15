@@ -1,5 +1,4 @@
 using AutoMapper.Extensions.ExpressionMapping;
-using HotChocolate.AspNetCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using OnlineMarketplace.Api.AutoMapperProfiles;

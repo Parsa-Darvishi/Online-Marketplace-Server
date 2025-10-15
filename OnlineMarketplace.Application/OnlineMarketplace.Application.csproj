@@ -8,6 +8,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Inputs\NewFolder\**" />
+    <EmbeddedResource Remove="Inputs\NewFolder\**" />
+    <None Remove="Inputs\NewFolder\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="AutoMapper" Version="15.0.1" />
     <PackageReference Include="AutoMapper.Extensions.ExpressionMapping" Version="9.0.1" />
     <PackageReference Include="HotChocolate" Version="15.1.10" />

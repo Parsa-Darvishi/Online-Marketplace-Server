@@ -3,12 +3,16 @@
 //[InputObjectType]
 public record CreateNewUnitInput
 {
-    public string UnitName { get; set; } = default!;
+    public string Name { get; set; } = default!;
+    public DateTime CreateAt { get; set; }
+    public DateTime UpdateAt { get; set; }
 }
 
 //[InputObjectType]
 public record UpdateUnitInput
 {
-   public int Id { get; set; }
-    public string UnitName { get; set; } = default!;
+    public int UnitId { get; set; }
+    public string Name { get; set; } = default!;
+    public DateTime CreateAt { get; set; }
+    public DateTime UpdateAt { get; set; }
 }

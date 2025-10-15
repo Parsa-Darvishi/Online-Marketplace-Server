@@ -20,7 +20,6 @@ public interface ICityService
     ///</exception>
     Task AddAsync(CreateNewCityInput input, CancellationToken ct);
 
-
     /// <summary>
     /// Retrieves all cities from the system.
     /// </summary>

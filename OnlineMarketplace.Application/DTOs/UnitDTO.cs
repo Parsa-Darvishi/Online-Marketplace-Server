@@ -5,7 +5,8 @@ namespace OnlineMarketplace.Application.DTOs;
 [ObjectType]
 public class UnitDTO : BaseDTO
 {
-    public string UnitName { get; set; } = default!;
-    public ICollection<ProductDTO> Products { get; set; } = [];
-
+    public int UnitId { get; set; }
+    public string Name { get; set; } = default!;
+    public DateTime CreateAt { get; set; }
+    public DateTime UpdateAt { get; set; }
 }
