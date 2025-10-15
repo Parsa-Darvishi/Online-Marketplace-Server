@@ -8,22 +8,30 @@ namespace OnlineMarketplace.Application.DTOs;
 [ObjectType]
 public class UserDTO : BaseDTO
 {
-    public UserTypeEnum UserType { get; set; }
-    public GenderEnum Gender { get; set; }
-    public string? FirstName { get; set; }
-    public string? LastName { get; set; }
-    public string? UserName { get; set; }
-    public string? Password { get; set; }
+    public string Name { get; set; } = default!;
+    public string? NameFa { get; set; } = default!;
+
     public string? Email { get; set; }
-    public bool EmailConfirmed { get; set; }
-    [Length(minimumLength: 11, maximumLength: 11)]
-    public string? MobilePhone { get; set; } = default!;
-    public bool MobilePhoneConfirmed { get; set; }
-    public int AccessFailedCount { get; set; }
-    public bool IsActive { get; set; } = true;
-    public bool RequiredChangePassword { get; set; } = true;
-    public DateOnly? DateOfBirth { get; set; }
-    public virtual ICollection<Role> UserRoles { get; set; } = [];
-    public virtual VendorDTO? Vendor { get; set; } = default!;
-    public int? VendorId { get; set; }
+    public string MobilePhone { get; set; } = default!;
+
+    public string? OTPCode { get; set; } = default!;
+    public DateTime? OTPExpiry { get; set; }
+
+    public UserActiveStatus Status { get; set; }
+
+    public DateTime? LastLogin { get; set; }
+
+    public virtual ICollection<LoginHistoryDTO> LoginHistories { get; set; } = [];
+
+    public ICollection<UserRoleDTO> UserRoles { get; set; } = [];
+
+    public int UserProfileId { get; set; }
+    public UserProfileDTO UserProfile { get; set; } = default!;
+
+    public int UserSettingId { get; set; }
+    public UserSettingDTO UserSetting { get; set; } = default!;
+
+    public ICollection<SystemLogDTO> SystemLogs { get; set; } = [];
+    public ICollection<NotificationDTO> Notifications { get; set; } = [];
+    public ICollection<AddressDTO> Addresses { get; set; } = [];    
 }

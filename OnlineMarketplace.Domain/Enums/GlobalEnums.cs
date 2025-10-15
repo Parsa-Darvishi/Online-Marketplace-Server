@@ -8,9 +8,22 @@ public enum UserTypeEnum : byte
     Admin = 16,
 }
 
+public enum RegisterType : byte
+{
+    Self,
+    Admin,
+    System
+}
+
+public enum Theme : byte
+{
+    Light,
+    Dark,
+}
+
 public enum GenderEnum: byte
 {
-    Unknown = 0,
+    Other = 0,
     Male = 1,
     Female = 2,
 }
@@ -30,5 +43,30 @@ public enum VendorStatus
 public enum ActiveStatus : byte
 {
     Active,
-    Inactive
+    Inactive,
+}
+
+public enum UserActiveStatus
+{
+    Active,
+    Inactive,
+    Banned
+}
+
+public enum Actions : byte
+{
+    Create = 1,
+    Read = 2,
+    Update = 4,
+    Delete = 8,
+    Approve = 16,
+    Export = 32,
+}
+
+public enum NotificationType : byte
+{
+    Info,
+    Success,
+    Warning,
+    Error
 }

@@ -8,6 +8,6 @@ public class UnitConfiguration : IEntityTypeConfiguration<Unit>
 {
     public void Configure(EntityTypeBuilder<Unit> builder)
     {
-        builder.HasIndex(u=> u.UnitName);
+        builder.HasIndex(u=> u.UnitName).IsUnique();
     }
 }
