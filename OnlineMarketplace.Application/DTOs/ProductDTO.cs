@@ -1,7 +1,19 @@
-﻿using HotChocolate.Types;
-using Microsoft.Identity.Client;
+﻿namespace OnlineMarketplace.Application.DTOs;
 
-namespace OnlineMarketplace.Application.DTOs;
+[ObjectType]
+public class ProductDTO
+{
+    public int Id { get; set; }
+    public int CategoryId {  get; set; }
+    public int BrandId { get; set; }
+    public string Name { get; set; }
+    public string NameFa {  get; set; }
+    public string Description { get; set; }
+    public bool IsReturnable { get; set; }
+    public DateTime Createt { get; set; }
+    public DateTime UpdateAt { get; set; }
+}
+
 
 //[ObjectType]
 //public class ProductDTO : BaseDTO
@@ -27,15 +39,3 @@ namespace OnlineMarketplace.Application.DTOs;
 
 //    public string ThumbnailAddress { get; set; } = default!;
 //}
-
-public class ProductDTO
-{
-    public int CategoryId {  get; set; }
-    public int BrandId { get; set; }
-    public string Name { get; set; }
-    public string NameFa {  get; set; }
-    public string Description { get; set; }
-    public bool IsReturnable { get; set; }
-    public DateTime Createt { get; set; }
-    public DateTime UpdateAt { get; set; }
-}

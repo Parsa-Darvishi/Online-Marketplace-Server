@@ -12,7 +12,7 @@ public class CreateNewProductDetailsInput
     public DateTime ManufactureDate { get; set; }
     public DateTime ModelNumber { get; set; }
     public decimal Price { get; set; }
-    public Enum Status { get; set; }
+    public string Status { get; set; }
     public string Warranty { get; set; }
     public DateTime CreatedAt { get; set; }
     public DateTime UpdateAt { get; set; }
@@ -30,7 +30,7 @@ public class UpdateProductDetailsInput
     public DateTime ManufactureDate { get; set; }
     public DateTime ModelNumber { get; set; }
     public decimal Price { get; set; }
-    public Enum Status { get; set; }
+    public string Status { get; set; }
     public string Warranty { get; set; }
     public DateTime CreatedAt { get; set; }
     public DateTime UpdateAt { get; set; }

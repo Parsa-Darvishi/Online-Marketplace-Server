@@ -1,6 +1,6 @@
 ﻿namespace OnlineMarketplace.Application.Inputs;
 
-internal class ProductImageInput
+public class ProductImageInput
 {
 }
 

@@ -3,7 +3,6 @@ using OnlineMarketplace.Domain.DBModels;
 
 namespace OnlineMarketplace.DataAccess.Context;
 
-
 public class ApplicationDbContext : DbContext
 {
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)

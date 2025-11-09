@@ -167,7 +167,6 @@ public class ColorService(
                                           (sqlEx.Number == 2601 || sqlEx.Number == 2627))
         {
             var userMessage = SqlExceptionHelper.ParseUniqueIndexError(sqlEx);
-
             throw new UniqueIndexValidationException(entityName: nameof(Color), propertyName: userMessage);
         }
 

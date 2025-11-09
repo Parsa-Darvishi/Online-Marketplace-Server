@@ -1,19 +1,141 @@
-﻿using AutoMapper;
-using AutoMapper.QueryableExtensions;
-using Microsoft.Data.SqlClient;
-using Microsoft.EntityFrameworkCore;
-using OnlineMarketplace.Application.DTOs;
-using OnlineMarketplace.Application.Helper;
+﻿using OnlineMarketplace.Application.DTOs;
 using OnlineMarketplace.Application.Inputs;
 using OnlineMarketplace.Application.Interfaces;
-using OnlineMarketplace.DataAccess.Interfaces;
 using OnlineMarketplace.Domain.DBModels;
 using OnlineMarketplace.Helpers.Errors;
-using OnlineMarketplace.Helpers.Source;
-using Tag = OnlineMarketplace.Domain.DBModels.Tag;
 
 namespace OnlineMarketplace.Application.Services;
 
+public class ProductService : IProductService
+{
+
+    private readonly List<Product> _products = new()
+{
+    new Product { CategoryId = 1, BrandId = 1, Name = "Laptop", NameFa = "لپ‌تاپ", Description = "High performance laptop", IsReturnable = true, CreatedAt = DateTime.Now.AddDays(-10), UpdatedAt = DateTime.Now.AddDays(-1) },
+    new Product { CategoryId = 2, BrandId = 2, Name = "Shirt", NameFa = "پیراهن", Description = "Cotton shirt", IsReturnable = false, CreatedAt = DateTime.Now.AddDays(-5), UpdatedAt = DateTime.Now },
+    new Product { CategoryId = 1, BrandId = 3, Name = "Smartphone", NameFa = "گوشی هوشمند", Description = "Latest model smartphone", IsReturnable = true, CreatedAt = DateTime.Now.AddDays(-8), UpdatedAt = DateTime.Now.AddDays(-2) },
+    new Product { CategoryId = 3, BrandId = 4, Name = "Refrigerator", NameFa = "یخچال", Description = "Double door refrigerator", IsReturnable = true, CreatedAt = DateTime.Now.AddDays(-15), UpdatedAt = DateTime.Now.AddDays(-1) }
+};
+
+    public Task AddAsync(CreateNewProductInput input, CancellationToken ct)
+    {
+        if (input == null) throw new ArgumentNullException(nameof(input));
+
+        var dto = new ProductDTO
+        {
+            CategoryId = input.CategoryId,
+            BrandId = input.BrandId,
+            Name = input.Name,
+            NameFa = input.NameFa,
+            Description = input.Description,
+            IsReturnable = input.IsReturnable,
+            Createt = input.Createt,
+            UpdateAt = input.UpdateAt
+        };
+
+        var entity = new Product
+        {
+            CategoryId = dto.CategoryId,
+            BrandId = dto.BrandId,
+            Name = dto.Name,
+            NameFa = dto.NameFa,
+            Description = dto.Description,
+            IsReturnable = dto.IsReturnable,
+            CreatedAt = dto.Createt,
+            UpdatedAt = dto.UpdateAt
+        };
+
+        _products.Add(entity);
+
+        return Task.CompletedTask;
+    }
+
+    public Task<int> AddImageAsync(string ImageAdress, int id, CancellationToken ct)
+    {
+        return Task.FromResult(1);
+    }
+
+    public Task<int> DeleteAsync(int id, CancellationToken ct)
+    {
+        var product = _products.FirstOrDefault(p => p.Id == id);
+        if (product == null) throw new DeleteConflictException(nameof(product),id);
+
+        _products.Remove(product);
+        return Task.FromResult(1);
+    }
+
+    public IQueryable<ProductDTO> GetAll()
+    {
+        var dtos = _products.Select(p => new ProductDTO
+        {
+            Id = p.Id,
+            CategoryId = p.CategoryId,
+            BrandId = p.BrandId,
+            Name = p.Name,
+            NameFa = p.NameFa,
+            Description = p.Description,
+            IsReturnable = p.IsReturnable,
+            Createt = p.CreatedAt,
+            UpdateAt = p.UpdatedAt
+        });
+
+        return dtos.AsQueryable();
+    }
+
+    public IQueryable<ProductDTO> GetById(int id)
+    {
+        var dtos = _products
+                 .Where(p => p.Id == id)
+                 .Select(p => new ProductDTO
+                 {
+                     CategoryId = p.CategoryId,
+                     BrandId = p.BrandId,
+                     Name = p.Name,
+                     NameFa = p.NameFa,
+                     Description = p.Description,
+                     IsReturnable = p.IsReturnable,
+                     Createt = p.CreatedAt,
+                     UpdateAt = p.UpdatedAt
+                 });
+
+        return dtos.AsQueryable();
+    }
+
+    public Task<int> UpdateAsync(UpdateProductInput input, CancellationToken ct)
+    {
+        if (input == null) throw new ArgumentNullException(nameof(input));
+
+        var entity = _products.FirstOrDefault(p=> p.BrandId == input.BrandId);
+        if (entity == null) return Task.FromResult(0);
+        
+        var dto = new ProductDTO
+        {
+            CategoryId = input.CategoryId,
+            BrandId = input.BrandId,
+            Name = input.Name,
+            NameFa = input.NameFa,
+            Description = input.Description,
+            IsReturnable = input.IsReturnable,
+            Createt = input.Createt,
+            UpdateAt = input.UpdateAt
+        };
+
+        entity.CategoryId = dto.CategoryId;
+        entity.BrandId = dto.BrandId;
+        entity.Name = dto.Name;
+        entity.NameFa = dto.NameFa;
+        entity.Description = dto.Description;
+        entity.IsReturnable = dto.IsReturnable;
+        entity.CreatedAt = dto.Createt;
+        entity.UpdatedAt = dto.UpdateAt;
+
+        return Task.FromResult(1);
+    }
+}
+
+
+#region [Before_ProductService]
+/*
 public class ProductService(
     IMapper mapper,
     IGenericRepository<Product> productRepository,
@@ -670,3 +792,6 @@ public class ProductService(
         return id;
     }
 }
+
+*/
+#endregion
